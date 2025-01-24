@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 func Test_stackAmendCmd(t *testing.T) {
@@ -64,7 +64,7 @@ func Test_stackAmendCmd(t *testing.T) {
 			f := cmdtest.InitFactory(ios, nil)
 
 			dir := git.InitGitRepoWithCommit(t)
-			err := git.SetLocalConfig("glab.currentstack", "cool-test-feature")
+			err := git.SetLocalConfig("ksoft.currentstack", "cool-test-feature")
 			require.Nil(t, err)
 
 			createTemporaryFiles(t, dir, tc.files)

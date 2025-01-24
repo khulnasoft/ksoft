@@ -6,10 +6,10 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, isTTY bool, args string) (*test.CmdOut, error) {

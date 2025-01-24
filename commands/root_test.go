@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func TestMain(m *testing.M) {
@@ -24,7 +24,7 @@ func TestRootVersion(t *testing.T) {
 
 	out := test.ReturnBuffer(old, r, w)
 
-	assert.Equal(t, "Current glab version: 1.0.0 (2020-01-01)\n", out)
+	assert.Equal(t, "Current ksoft version: 1.0.0 (2020-01-01)\n", out)
 }
 
 func TestRootNoArg(t *testing.T) {
@@ -36,9 +36,9 @@ func TestRootNoArg(t *testing.T) {
 
 	out := test.ReturnBuffer(old, r, w)
 
-	assert.Contains(t, out, "GLab is an open source GitLab CLI tool that brings GitLab to your command line.\n")
+	assert.Contains(t, out, "KSoft is an open source KhulnaSoft CLI tool that brings KhulnaSoft to your command line.\n")
 	assert.Contains(t, out, `USAGE
-  glab <command> <subcommand> [flags]
+  ksoft <command> <subcommand> [flags]
 
 CORE COMMANDS`)
 }

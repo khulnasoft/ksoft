@@ -5,8 +5,8 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 func NewCmdTransfer(f *cmdutils.Factory) *cobra.Command {
@@ -14,7 +14,7 @@ func NewCmdTransfer(f *cmdutils.Factory) *cobra.Command {
 		Use:   "transfer [repo] [flags]",
 		Short: `Transfer a repository to a new namespace.`,
 		Example: heredoc.Doc(`
-			glab repo transfer profclems/glab --target-namespace notprofclems
+			ksoft repo transfer profclems/ksoft --target-namespace notprofclems
 		`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -6,18 +6,18 @@ import (
 	"strconv"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
 )
 
 type CloneOptions struct {
@@ -62,29 +62,29 @@ func NewCmdClone(f *cmdutils.Factory, runE func(*CloneOptions, *ContextOpts) err
 
 	repoCloneCmd := &cobra.Command{
 		Use:   "clone <repo> [flags] [<dir>] [-- [<gitflags>...]]",
-		Short: `Clone a GitLab repository or project.`,
+		Short: `Clone a KhulnaSoft repository or project.`,
 		Example: heredoc.Doc(`
-	$ glab repo clone profclems/glab
+	$ ksoft repo clone profclems/ksoft
 
-	$ glab repo clone https://gitlab.com/profclems/glab
+	$ ksoft repo clone https://gitlab.com/profclems/ksoft
 
 	# Clones repository into 'mydirectory'
-	$ glab repo clone profclems/glab mydirectory
+	$ ksoft repo clone profclems/ksoft mydirectory
 
-	# Clones repository 'glab' for current user
-	$ glab repo clone glab
+	# Clones repository 'ksoft' for current user
+	$ ksoft repo clone ksoft
 
 	# Finds the project by the ID provided and clones it
-	$ glab repo clone 4356677
+	$ ksoft repo clone 4356677
 
 	# Clones all repos in a group
-	$ glab repo clone -g everyonecancontribute --paginate
+	$ ksoft repo clone -g everyonecancontribute --paginate
 
 	# Clones all non-archived repos in a group
-	$ glab repo clone -g everyonecancontribute --archived=false --paginate
+	$ ksoft repo clone -g everyonecancontribute --archived=false --paginate
 
 	# Clones from a self-hosted instance
-	$ GITLAB_HOST=salsa.debian.org glab repo clone myrepo
+	$ KHULNASOFT_HOST=salsa.debian.org ksoft repo clone myrepo
 	`),
 		Long: heredoc.Doc(`
 		Clone supports these shorthand references:

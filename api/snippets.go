@@ -1,7 +1,7 @@
 package api
 
 import (
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 // CreateSnippet for the user inside the users snippets

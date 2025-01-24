@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cast"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 )
 
 var tp *TablePrinter

@@ -2,17 +2,17 @@ package ssh
 
 import (
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	cmdAdd "gitlab.com/gitlab-org/cli/commands/ssh-key/add"
-	cmdDelete "gitlab.com/gitlab-org/cli/commands/ssh-key/delete"
-	cmdGet "gitlab.com/gitlab-org/cli/commands/ssh-key/get"
-	cmdList "gitlab.com/gitlab-org/cli/commands/ssh-key/list"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	cmdAdd "gitlab.com/khulnasoft-org/cli/commands/ssh-key/add"
+	cmdDelete "gitlab.com/khulnasoft-org/cli/commands/ssh-key/delete"
+	cmdGet "gitlab.com/khulnasoft-org/cli/commands/ssh-key/get"
+	cmdList "gitlab.com/khulnasoft-org/cli/commands/ssh-key/list"
 )
 
 func NewCmdSSHKey(f *cmdutils.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "ssh-key <command>",
-		Short: "Manage SSH keys registered with your GitLab account.",
+		Short: "Manage SSH keys registered with your KhulnaSoft account.",
 		Long:  "",
 	}
 

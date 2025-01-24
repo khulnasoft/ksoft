@@ -11,17 +11,17 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
 
 	"github.com/google/shlex"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 )
 
 func doesFileExist(fileName string) bool {
@@ -121,7 +121,7 @@ func createSymlinkZip(t *testing.T) (string, string) {
 	immutableFile, err := os.CreateTemp(tempPath, "immutable_file*.txt")
 	require.NoError(t, err)
 
-	immutableText := "Immutable text! GitLab is cool"
+	immutableText := "Immutable text! KhulnaSoft is cool"
 	_, err = immutableFile.WriteString(immutableText)
 	require.NoError(t, err)
 

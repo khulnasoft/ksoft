@@ -6,8 +6,8 @@ import (
 	"io"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 func GetValue(value string, ios *iostreams.IOStreams, args []string) (string, error) {

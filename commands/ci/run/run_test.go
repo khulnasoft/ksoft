@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 type ResponseJSON struct {

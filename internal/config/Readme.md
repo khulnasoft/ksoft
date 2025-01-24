@@ -15,12 +15,12 @@ To add a new configuration to `config.yaml.lock`:
    new_key: default_value
    ```
 
-1. Add any configuration that is specific to a hostname or GitLab instance to the
+1. Add any configuration that is specific to a hostname or KhulnaSoft instance to the
    `hosts` section, in the `gitlab.com` subsection:
 
    ```yaml
    ...
-   # This configuration is specifically for GitLab instances
+   # This configuration is specifically for KhulnaSoft instances
    hosts:
      gitlab.com:
        ...
@@ -35,7 +35,7 @@ To add a new configuration to `config.yaml.lock`:
    ...
    # Head comment
    new_key: default_value
-   # Configuration specific for GitLab instances
+   # Configuration specific for KhulnaSoft instances
    hosts:
      gitlab.com:
    ...

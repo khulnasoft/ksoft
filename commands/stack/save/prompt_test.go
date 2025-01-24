@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 func getMockEditor(input string, prompts *[]string) cmdutils.GetTextUsingEditor {

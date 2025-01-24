@@ -8,15 +8,15 @@ import (
 	"regexp"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/google/shlex"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 type request struct {
@@ -72,7 +72,7 @@ func NewCmdAsk(f *cmdutils.Factory) *cobra.Command {
 			Generate Git commands from natural language.
 		`),
 		Example: heredoc.Doc(`
-			$ glab duo ask list last 10 commit titles
+			$ ksoft duo ask list last 10 commit titles
 
 			# => A list of Git commands to show the titles of the latest 10 commits with an explanation and an option to execute the commands.
 		`),

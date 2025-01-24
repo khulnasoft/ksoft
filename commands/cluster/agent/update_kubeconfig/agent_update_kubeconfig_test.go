@@ -4,18 +4,18 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
 )
 
-func TestAgent_UpdateKubeConfig_GlabExec(t *testing.T) {
+func TestAgent_UpdateKubeConfig_KsoftExec(t *testing.T) {
 	// GIVEN
 	startingConfig := clientcmdapi.NewConfig()
 
 	// WHEN
 	params := updateKubeconfigParams{
 		startingConfig: *startingConfig,
-		glabExecutable: "glab",
+		ksoftExecutable: "ksoft",
 		glHost:         "gitlab.example.com",
 		glUser:         "gitlab-user",
 		kasK8sProxyURL: "https://kas.gitlab.example.com/k8s-proxy",
@@ -32,7 +32,7 @@ func TestAgent_UpdateKubeConfig_GlabExec(t *testing.T) {
 	assert.Contains(t, modifiedConfig.AuthInfos, "gitlab_example_com-42")
 	actualExec := modifiedConfig.AuthInfos["gitlab_example_com-42"].Exec
 	assert.Equal(t, k8sAuthInfoExecApiVersion, actualExec.APIVersion)
-	assert.Equal(t, "glab", actualExec.Command)
+	assert.Equal(t, "ksoft", actualExec.Command)
 	assert.Equal(t, []string{"cluster", "agent", "get-token", "--agent", "42"}, actualExec.Args)
 	assert.Equal(t, clientcmdapi.NeverExecInteractiveMode, actualExec.InteractiveMode)
 	assert.Empty(t, modifiedConfig.AuthInfos["gitlab_example_com-42"].Token)

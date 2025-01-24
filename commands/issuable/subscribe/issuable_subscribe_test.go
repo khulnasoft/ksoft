@@ -8,14 +8,14 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/google/shlex"
 	"github.com/stretchr/testify/require"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/test"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, issuableID string, issueType issuable.IssueType) (*test.CmdOut, error) {
@@ -147,7 +147,7 @@ func TestIssuableSubscribe(t *testing.T) {
 
 		output, err := runCommand(fakeHTTP, fmt.Sprint(iid), issuable.TypeIncident)
 
-		wantOutput := "Incident not found, but an issue with the provided ID exists. Run `glab issue subscribe <id>` to subscribe.\n"
+		wantOutput := "Incident not found, but an issue with the provided ID exists. Run `ksoft issue subscribe <id>` to subscribe.\n"
 		require.NoErrorf(t, err, "error running command `incident subscribe %d`", iid)
 		require.Contains(t, output.String(), wantOutput)
 		require.Empty(t, output.Stderr())

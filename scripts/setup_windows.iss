@@ -1,18 +1,18 @@
-; This script is the inno setup script for glab. 
+; This script is the inno setup script for ksoft. 
 ; Must be executed after `make build` which creates an executable in the ./bin directory
 ;
 ; `iscc /dVersion="<version_here>" "setup_windows.iss"`
 
-#define MyAppName "glab"
-#define MyAppPublisher "GitLab"
-#define MyAppURL "https://gitlab.com/gitlab-org/cli"
+#define MyAppName "ksoft"
+#define MyAppPublisher "KhulnaSoft"
+#define MyAppURL "https://gitlab.com/khulnasoft-org/cli"
 
 #ifndef Version
   #define Version "DEV"
 #endif
 
 #ifndef ExeName
-  #define ExeName "glab.exe"
+  #define ExeName "ksoft.exe"
 #endif
 
 [Setup]
@@ -34,7 +34,7 @@ LicenseFile=LICENSE
 ;PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=commandline
 OutputDir=bin
-OutputBaseFilename=glab_{#Version}_Windows_x86_64_installer
+OutputBaseFilename=ksoft_{#Version}_Windows_x86_64_installer
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern

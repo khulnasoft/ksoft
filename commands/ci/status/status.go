@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/ci/ciutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/dbg"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/ci/ciutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/dbg"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
@@ -23,16 +23,16 @@ func NewCmdStatus(f *cmdutils.Factory) *cobra.Command {
 		Short:   `View a running CI/CD pipeline on current or other branch specified.`,
 		Aliases: []string{"stats"},
 		Example: heredoc.Doc(`
-	glab ci status --live
+	ksoft ci status --live
 
 	# A more compact view
-	glab ci status --compact
+	ksoft ci status --compact
 
 	# Get the pipeline for the main branch
-	glab ci status --branch=main
+	ksoft ci status --branch=main
 
 	# Get the pipeline for the current branch
-	glab ci status
+	ksoft ci status
 	`),
 		Long: ``,
 		Args: cobra.ExactArgs(0),

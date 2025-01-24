@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
 	"github.com/MakeNowJust/heredoc/v2"
 )
@@ -47,7 +47,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "too few arguments",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab"},
+				argv:   []string{"ksoft"},
 			},
 			wantExpanded: []string(nil),
 			wantIsShell:  false,
@@ -57,7 +57,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "no expansion",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "mr", "status"},
+				argv:   []string{"ksoft", "mr", "status"},
 			},
 			wantExpanded: []string{"mr", "status"},
 			wantIsShell:  false,
@@ -67,7 +67,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "simple expansion",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "co"},
+				argv:   []string{"ksoft", "co"},
 			},
 			wantExpanded: []string{"mr", "checkout"},
 			wantIsShell:  false,
@@ -77,7 +77,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "adding arguments after expansion",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "co", "123"},
+				argv:   []string{"ksoft", "co", "123"},
 			},
 			wantExpanded: []string{"mr", "checkout", "123"},
 			wantIsShell:  false,
@@ -87,7 +87,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "not enough arguments for expansion",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "il"},
+				argv:   []string{"ksoft", "il"},
 			},
 			wantExpanded: []string{},
 			wantIsShell:  false,
@@ -97,7 +97,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "not enough arguments for expansion 2",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "il", "vilmibm"},
+				argv:   []string{"ksoft", "il", "vilmibm"},
 			},
 			wantExpanded: []string{},
 			wantIsShell:  false,
@@ -107,7 +107,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "satisfy expansion arguments",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "il", "vilmibm", "help wanted"},
+				argv:   []string{"ksoft", "il", "vilmibm", "help wanted"},
 			},
 			wantExpanded: []string{"issue", "list", "--author=vilmibm", "--label=help wanted"},
 			wantIsShell:  false,
@@ -117,7 +117,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "mixed positional and non-positional arguments",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "il", "vilmibm", "epic", "-R", "monalisa/testing"},
+				argv:   []string{"ksoft", "il", "vilmibm", "epic", "-R", "monalisa/testing"},
 			},
 			wantExpanded: []string{"issue", "list", "--author=vilmibm", "--label=epic", "-R", "monalisa/testing"},
 			wantIsShell:  false,
@@ -127,7 +127,7 @@ func TestExpandAlias(t *testing.T) {
 			name: "dollar in expansion",
 			args: args{
 				config: cfg,
-				argv:   []string{"glab", "ia", "$coolmoney$"},
+				argv:   []string{"ksoft", "ia", "$coolmoney$"},
 			},
 			wantExpanded: []string{"issue", "list", "--author=$coolmoney$", "--assignee=$coolmoney$"},
 			wantIsShell:  false,

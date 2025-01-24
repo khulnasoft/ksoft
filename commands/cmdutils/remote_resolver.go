@@ -6,10 +6,10 @@ import (
 	"sort"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
 )
 
 type remoteResolver struct {
@@ -69,8 +69,8 @@ func (rr *remoteResolver) Resolver(hostOverride string) func() (glrepo.Remotes, 
 			}
 
 			if len(cachedRemotes) == 0 {
-				remotesError = errors.New("none of the git remotes configured for this repository correspond to the GITLAB_HOST environment variable. Try adding a matching remote or unsetting the variable.\n\n" +
-					"GITLAB_HOST is currently set to " + hostOverride + "\n\nConfigured remotes: " + resolvedRemotes.UniqueHosts())
+				remotesError = errors.New("none of the git remotes configured for this repository correspond to the KHULNASOFT_HOST environment variable. Try adding a matching remote or unsetting the variable.\n\n" +
+					"KHULNASOFT_HOST is currently set to " + hostOverride + "\n\nConfigured remotes: " + resolvedRemotes.UniqueHosts())
 				return nil, remotesError
 			}
 
@@ -90,7 +90,7 @@ func (rr *remoteResolver) Resolver(hostOverride string) func() (glrepo.Remotes, 
 		}
 
 		if len(cachedRemotes) == 0 {
-			remotesError = errors.New("none of the git remotes configured for this repository point to a known GitLab host. Please use `glab auth login` to authenticate and configure a new host for glab.\n\n" +
+			remotesError = errors.New("none of the git remotes configured for this repository point to a known KhulnaSoft host. Please use `ksoft auth login` to authenticate and configure a new host for ksoft.\n\n" +
 				"Configured remotes: " + resolvedRemotes.UniqueHosts())
 			return nil, remotesError
 		}

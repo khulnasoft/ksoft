@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 const recoverDir = "recover"

@@ -15,7 +15,7 @@ const {
 } = process.env;
 
 const urlSemanticRelease =
-  'https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md#commit-messages';
+  'https://gitlab.com/khulnasoft-org/cli/-/blob/main/CONTRIBUTING.md#commit-messages';
 
 const customRules = {
   'header-max-length': [2, 'always', maximumLineLength],
@@ -53,7 +53,7 @@ async function lintMr() {
   if (!mr.squash || commits.length === 1) {
     console.log(
       "INFO: Either the merge request isn't set to squash commits, or contains only one commit. Every commit message must use conventional commits.\n" +
-        'INFO: For help, read https://gitlab.com/gitlab-org/gitlab-vscode-extension/-/blob/main/docs/developer/commits.md',
+        'INFO: For help, read https://gitlab.com/khulnasoft-org/gitlab-vscode-extension/-/blob/main/docs/developer/commits.md',
     );
     return Promise.all(commits.map(isConventional));
   }

@@ -8,20 +8,20 @@ import (
 	"regexp"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/auth/authutils"
+	"gitlab.com/khulnasoft-org/cli/commands/auth/authutils"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 	"github.com/zalando/go-keyring"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
-	"gitlab.com/gitlab-org/cli/pkg/oauth2"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/oauth2"
 )
 
 type LoginOptions struct {
@@ -54,30 +54,30 @@ func NewCmdLogin(f *cmdutils.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "login",
 		Args:  cobra.ExactArgs(0),
-		Short: "Authenticate with a GitLab instance.",
+		Short: "Authenticate with a KhulnaSoft instance.",
 		Long: heredoc.Docf(`
-			Authenticate with a GitLab instance.
+			Authenticate with a KhulnaSoft instance.
 			You can pass in a token on standard input by using %[1]s--stdin%[1]s.
 			The minimum required scopes for the token are: %[1]sapi%[1]s, %[1]swrite_repository%[1]s.
-			Configuration and credentials are stored in the global configuration file (Default: %[1]s~/.config/glab-cli/config.yml%[1]s)
+			Configuration and credentials are stored in the global configuration file (Default: %[1]s~/.config/ksoft-cli/config.yml%[1]s)
 		`, "`"),
 		Example: heredoc.Docf(`
 			# Start interactive setup
-			$ glab auth login
+			$ ksoft auth login
 
 			# Authenticate against %[1]sgitlab.com%[1]s by reading the token from a file
-			$ glab auth login --stdin < myaccesstoken.txt
+			$ ksoft auth login --stdin < myaccesstoken.txt
 
-			# Authenticate with a self-hosted GitLab instance
-			$ glab auth login --hostname salsa.debian.org
+			# Authenticate with a self-hosted KhulnaSoft instance
+			$ ksoft auth login --hostname salsa.debian.org
 
 			# Non-interactive setup
-			$ glab auth login --hostname gitlab.example.org --token glpat-xxx --api-host gitlab.example.org:3443 --api-protocol https --git-protocol ssh
+			$ ksoft auth login --hostname gitlab.example.org --token glpat-xxx --api-host gitlab.example.org:3443 --api-protocol https --git-protocol ssh
 
 			# Non-interactive setup reading token from a file
-			$ glab auth login --hostname gitlab.example.org --api-host gitlab.example.org:3443 --api-protocol https --git-protocol ssh  --stdin < myaccesstoken.txt
+			$ ksoft auth login --hostname gitlab.example.org --api-host gitlab.example.org:3443 --api-protocol https --git-protocol ssh  --stdin < myaccesstoken.txt
 			# non-interactive job token setup
-			$ glab auth login --hostname gitlab.example.org --job-token $CI_JOB_TOKEN
+			$ ksoft auth login --hostname gitlab.example.org --job-token $CI_JOB_TOKEN
 		`, "`"),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if !opts.IO.PromptEnabled() && !tokenStdin && opts.Token == "" && opts.JobToken == "" {
@@ -127,8 +127,8 @@ func NewCmdLogin(f *cmdutils.Factory) *cobra.Command {
 		},
 	}
 
-	cmd.Flags().StringVarP(&opts.Hostname, "hostname", "h", "", "The hostname of the GitLab instance to authenticate with.")
-	cmd.Flags().StringVarP(&opts.Token, "token", "t", "", "Your GitLab access token.")
+	cmd.Flags().StringVarP(&opts.Hostname, "hostname", "h", "", "The hostname of the KhulnaSoft instance to authenticate with.")
+	cmd.Flags().StringVarP(&opts.Token, "token", "t", "", "Your KhulnaSoft access token.")
 	cmd.Flags().StringVarP(&opts.JobToken, "job-token", "j", "", "CI job token.")
 	cmd.Flags().BoolVar(&tokenStdin, "stdin", false, "Read token from standard input.")
 	cmd.Flags().BoolVar(&opts.UseKeyring, "use-keyring", false, "Store token in your operating system's keyring.")
@@ -152,7 +152,7 @@ func loginRun(opts *LoginOptions) error {
 		}
 
 		if opts.UseKeyring {
-			return keyring.Set("glab:"+opts.Hostname, "", opts.Token)
+			return keyring.Set("ksoft:"+opts.Hostname, "", opts.Token)
 		} else {
 			err := cfg.Set(opts.Hostname, "token", opts.Token)
 			if err != nil {
@@ -160,7 +160,7 @@ func loginRun(opts *LoginOptions) error {
 			}
 
 			if token := config.GetFromEnv("token"); token != "" {
-				fmt.Fprintf(opts.IO.StdErr, "%s One of %s environment variables is set. If you don't want to use it for glab, unset it.\n", c.Yellow("WARNING:"), strings.Join(config.EnvKeyEquivalence("token"), ", "))
+				fmt.Fprintf(opts.IO.StdErr, "%s One of %s environment variables is set. If you don't want to use it for ksoft, unset it.\n", c.Yellow("WARNING:"), strings.Join(config.EnvKeyEquivalence("token"), ", "))
 			}
 			if opts.ApiHost != "" {
 				err = cfg.Set(opts.Hostname, "api_host", opts.ApiHost)
@@ -194,7 +194,7 @@ func loginRun(opts *LoginOptions) error {
 		}
 
 		if opts.UseKeyring {
-			return keyring.Set("glab:"+opts.Hostname, "", opts.JobToken)
+			return keyring.Set("ksoft:"+opts.Hostname, "", opts.JobToken)
 		} else {
 			err := cfg.Set(opts.Hostname, "job_token", opts.JobToken)
 			if err != nil {
@@ -239,10 +239,10 @@ func loginRun(opts *LoginOptions) error {
 	if hostname == "" {
 		var hostType int
 		err := survey.AskOne(&survey.Select{
-			Message: "What GitLab instance do you want to log into?",
+			Message: "What KhulnaSoft instance do you want to log into?",
 			Options: []string{
 				defaultHostname,
-				"GitLab Self-hosted Instance",
+				"KhulnaSoft Self-hosted Instance",
 			},
 		}, &hostType)
 		if err != nil {
@@ -255,7 +255,7 @@ func loginRun(opts *LoginOptions) error {
 		apiHostname = hostname
 		if isSelfHosted {
 			err := survey.AskOne(&survey.Input{
-				Message: "GitLab hostname:",
+				Message: "KhulnaSoft hostname:",
 			}, &hostname, survey.WithValidator(hostnameValidator))
 			if err != nil {
 				return fmt.Errorf("could not prompt: %w", err)
@@ -276,7 +276,7 @@ func loginRun(opts *LoginOptions) error {
 	fmt.Fprintf(opts.IO.StdErr, "- Logging into %s\n", hostname)
 
 	if token := config.GetFromEnv("token"); token != "" {
-		fmt.Fprintf(opts.IO.StdErr, "%s One of %s environment variables is set. If you don't want to use it for glab, unset it.\n", c.Yellow("WARNING:"), strings.Join(config.EnvKeyEquivalence("token"), ", "))
+		fmt.Fprintf(opts.IO.StdErr, "%s One of %s environment variables is set. If you don't want to use it for ksoft, unset it.\n", c.Yellow("WARNING:"), strings.Join(config.EnvKeyEquivalence("token"), ", "))
 	}
 	existingToken, _, _ := cfg.GetWithSource(hostname, "token", false)
 
@@ -336,7 +336,7 @@ func loginRun(opts *LoginOptions) error {
 	}
 
 	if opts.UseKeyring {
-		err = keyring.Set("glab:"+hostname, "", token)
+		err = keyring.Set("ksoft:"+hostname, "", token)
 		if err != nil {
 			return err
 		}
@@ -359,11 +359,11 @@ func loginRun(opts *LoginOptions) error {
 	gitProtocol := "https"
 	apiProtocol := "https"
 
-	glabExecutable := "glab"
+	ksoftExecutable := "ksoft"
 	if exe, err := os.Executable(); err == nil {
-		glabExecutable = exe
+		ksoftExecutable = exe
 	}
-	credentialFlow := &authutils.GitCredentialFlow{Executable: glabExecutable}
+	credentialFlow := &authutils.GitCredentialFlow{Executable: ksoftExecutable}
 
 	if opts.Interactive {
 		err = survey.AskOne(&survey.Select{
@@ -402,7 +402,7 @@ func loginRun(opts *LoginOptions) error {
 			apiProtocol = strings.ToLower(apiProtocol)
 		}
 
-		fmt.Fprintf(opts.IO.StdErr, "- glab config set -h %s git_protocol %s\n", hostname, gitProtocol)
+		fmt.Fprintf(opts.IO.StdErr, "- ksoft config set -h %s git_protocol %s\n", hostname, gitProtocol)
 		err = cfg.Set(hostname, "git_protocol", gitProtocol)
 		if err != nil {
 			return err
@@ -410,7 +410,7 @@ func loginRun(opts *LoginOptions) error {
 
 		fmt.Fprintf(opts.IO.StdErr, "%s Configured Git protocol.\n", c.GreenCheck())
 
-		fmt.Fprintf(opts.IO.StdErr, "- glab config set -h %s api_protocol %s\n", hostname, apiProtocol)
+		fmt.Fprintf(opts.IO.StdErr, "- ksoft config set -h %s api_protocol %s\n", hostname, apiProtocol)
 		err = cfg.Set(hostname, "api_protocol", apiProtocol)
 		if err != nil {
 			return err

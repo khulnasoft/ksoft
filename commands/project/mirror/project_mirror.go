@@ -6,11 +6,11 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type MirrorOptions struct {
@@ -140,7 +140,7 @@ func createPushMirror(opts *MirrorOptions) error {
 	greenCheck := opts.IO.Color().Green("✓")
 	fmt.Fprintf(
 		opts.IO.StdOut,
-		"%s Created push mirror for %s (%d) on GitLab at %s (%d).\n",
+		"%s Created push mirror for %s (%d) on KhulnaSoft at %s (%d).\n",
 		greenCheck, pm.URL, pm.ID, opts.BaseRepo.FullName(), opts.ProjectID,
 	)
 	return err
@@ -163,7 +163,7 @@ func createPullMirror(opts *MirrorOptions) error {
 	greenCheck := opts.IO.Color().Green("✓")
 	fmt.Fprintf(
 		opts.IO.StdOut,
-		"%s Created pull mirror for %s on GitLab at %s (%d).\n",
+		"%s Created pull mirror for %s on KhulnaSoft at %s (%d).\n",
 		greenCheck, opts.URL, opts.BaseRepo.FullName(), opts.ProjectID,
 	)
 	return err

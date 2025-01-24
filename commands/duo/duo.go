@@ -1,8 +1,8 @@
 package duo
 
 import (
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	duoAskCmd "gitlab.com/gitlab-org/cli/commands/duo/ask"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	duoAskCmd "gitlab.com/khulnasoft-org/cli/commands/duo/ask"
 
 	"github.com/spf13/cobra"
 )

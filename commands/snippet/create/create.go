@@ -8,11 +8,11 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type CreateOpts struct {
@@ -50,11 +50,11 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"new"},
 		Example: heredoc.Doc(`
-			glab snippet create script.py --title "Title of the snippet"
-			echo "package main" | glab snippet new --title "Title of the snippet" --filename "main.go"
-			glab snippet create main.go -t Title -f "different.go" -d Description
-			glab snippet create main.go -t Title -f "different.go" -d Description --filename different.go
-			glab snippet create script.py --personal --title "Personal snippet"
+			ksoft snippet create script.py --title "Title of the snippet"
+			echo "package main" | ksoft snippet new --title "Title of the snippet" --filename "main.go"
+			ksoft snippet create main.go -t Title -f "different.go" -d Description
+			ksoft snippet create main.go -t Title -f "different.go" -d Description --filename different.go
+			ksoft snippet create script.py --personal --title "Personal snippet"
 		`),
 		PreRunE: func(cmd *cobra.Command, args []string) error {
 			opts.IO = f.IO
@@ -101,7 +101,7 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 	}
 
 	snippetCreateCmd.Flags().StringVarP(&opts.Title, "title", "t", "", "Title of the snippet.")
-	snippetCreateCmd.Flags().StringVarP(&opts.DisplayFilename, "filename", "f", "", "Filename of the snippet in GitLab.")
+	snippetCreateCmd.Flags().StringVarP(&opts.DisplayFilename, "filename", "f", "", "Filename of the snippet in KhulnaSoft.")
 	snippetCreateCmd.Flags().StringVarP(&opts.Description, "description", "d", "", "Description of the snippet.")
 	snippetCreateCmd.Flags().StringVarP(&opts.Visibility, "visibility", "v", "private", "Limit by visibility: 'public', 'internal', or 'private'")
 	snippetCreateCmd.Flags().BoolVarP(&opts.Personal, "personal", "p", false, "Create a personal snippet.")
@@ -147,13 +147,13 @@ func runCreate(client *gitlab.Client, repo glrepo.Interface, opts *CreateOpts) e
 	return nil
 }
 
-// FIXME: Adding more then one file can't be done right now because the GitLab API library
+// FIXME: Adding more then one file can't be done right now because the KhulnaSoft API library
 //
 //	Doesn't support it yet.
 //
 //	See for the API reference: https://docs.gitlab.com/ee/api/snippets.html#create-new-snippet
-//	See for the library docs: https://pkg.go.dev/gitlab.com/gitlab-org/api/client-go#CreateSnippetOptions
-//	See for GitHub issue: https://gitlab.com/gitlab-org/api/client-go/issues/1372
+//	See for the library docs: https://pkg.go.dev/gitlab.com/khulnasoft-org/api/client-go#CreateSnippetOptions
+//	See for GitHub issue: https://gitlab.com/khulnasoft-org/api/client-go/issues/1372
 func readSnippetsContent(opts *CreateOpts) (string, error) {
 	if opts.isSnippetFromFile() {
 		return readFromFile(opts.FilePath)

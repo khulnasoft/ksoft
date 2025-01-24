@@ -6,18 +6,18 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/test"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/google/shlex"
 
 	"github.com/acarl005/stripansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 func TestNewCmdUpdate_Integration(t *testing.T) {
@@ -77,7 +77,7 @@ func TestNewCmdUpdate_Integration(t *testing.T) {
 		},
 		{
 			Name:  "Issue Exists on different repo",
-			Issue: `1 -R glab_cli/test`,
+			Issue: `1 -R ksoft_cli/test`,
 			ExpectedMsg: []string{
 				"- Updating issue #1",
 				"✓ updated title to \"New Title\"",

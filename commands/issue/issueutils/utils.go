@@ -8,17 +8,17 @@ import (
 	"strconv"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 	"golang.org/x/sync/errgroup"
 
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func DisplayIssueList(streams *iostreams.IOStreams, issues []*gitlab.Issue, projectID string) string {
@@ -28,7 +28,7 @@ func DisplayIssueList(streams *iostreams.IOStreams, issues []*gitlab.Issue, proj
 	for _, issue := range issues {
 		table.AddCell(streams.Hyperlink(IssueState(c, issue), issue.WebURL))
 		// list of MR closing issues doesn't contain references
-		// https://gitlab.com/gitlab-org/cli/-/merge_requests/1092
+		// https://gitlab.com/khulnasoft-org/cli/-/merge_requests/1092
 		if issue.References != nil {
 			table.AddCell(issue.References.Full)
 		}

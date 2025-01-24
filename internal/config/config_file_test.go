@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/test"
 	"gopkg.in/yaml.v3"
 )
 
@@ -250,7 +250,7 @@ func Test_ParseConfigFilePermissions(t *testing.T) {
 }
 
 func Test_parseConfigHostEnv(t *testing.T) {
-	t.Setenv("GITLAB_URI", "https://gitlab.mycompany.env")
+	t.Setenv("KHULNASOFT_URI", "https://gitlab.mycompany.env")
 
 	defer StubConfig(`---
 host: https://gitlab.mycompany.global

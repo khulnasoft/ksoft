@@ -9,11 +9,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, isTTY bool, cli string) (*test.CmdOut, error) {
@@ -358,7 +358,7 @@ func TestReleaseCreateWithPublishToCatalog(t *testing.T) {
 					]
 				}
 			}`,
-			wantOutput: `• Publishing release tag=0.0.1 to the GitLab CI/CD catalog for repo=OWNER/REPO...
+			wantOutput: `• Publishing release tag=0.0.1 to the KhulnaSoft CI/CD catalog for repo=OWNER/REPO...
 ✓ Release published: url=https://gitlab.example.com/explore/catalog/my-namespace/my-component-project`,
 		},
 	}

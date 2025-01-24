@@ -4,16 +4,16 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdFor(f *cmdutils.Factory) *cobra.Command {
@@ -24,13 +24,13 @@ func NewCmdFor(f *cmdutils.Factory) *cobra.Command {
 		Aliases: []string{"new-for", "create-for", "for-issue"},
 		Example: heredoc.Doc(`
 	# Create merge request for issue 34
-	$ glab mr for 34
+	$ ksoft mr for 34
 
 	# Create merge request for issue 34 and mark as work in progress
-	$ glab mr for 34 --wip
+	$ ksoft mr for 34 --wip
 
-	$ glab mr new-for 34
-	$ glab mr create-for 34
+	$ ksoft mr new-for 34
+	$ ksoft mr create-for 34
 	`),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -156,7 +156,7 @@ func NewCmdFor(f *cmdutils.Factory) *cobra.Command {
 	mrForCmd.Flags().StringP("target-branch", "b", "", "The target or base branch into which you want your code merged.")
 	mrForCmd.Flags().BoolP("with-labels", "", false, "Copy labels from issue to the merge request.")
 
-	mrForCmd.Deprecated = "use `glab mr create --related-issue <issueID>`"
+	mrForCmd.Deprecated = "use `ksoft mr create --related-issue <issueID>`"
 
 	return mrForCmd
 }

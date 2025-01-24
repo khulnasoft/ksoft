@@ -7,7 +7,7 @@ import (
 
 func GroupOverride(cmd *cobra.Command) (string, error) {
 	// Bind cobra command persistent flags to env user viper
-	viper.SetEnvPrefix("GITLAB")
+	viper.SetEnvPrefix("KHULNASOFT")
 	err := viper.BindEnv("group")
 	if err != nil {
 		return "", err

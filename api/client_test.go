@@ -17,7 +17,7 @@ func Test_tlsConfig(t *testing.T) {
 		want []uint16
 	}{
 		{
-			name: "GitLab.com uses secure ciphers",
+			name: "KhulnaSoft.com uses secure ciphers",
 			args: args{
 				host: "gitlab.com",
 			},

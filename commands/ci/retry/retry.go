@@ -3,9 +3,9 @@ package retry
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/ci/ciutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/ci/ciutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
@@ -17,13 +17,13 @@ func NewCmdRetry(f *cmdutils.Factory) *cobra.Command {
 		Short:   `Retry a CI/CD job.`,
 		Aliases: []string{},
 		Example: heredoc.Doc(`
-		$ glab ci retry
+		$ ksoft ci retry
 		# Interactively select a job to retry.
 
-		$ glab ci retry 224356863
+		$ ksoft ci retry 224356863
 		# Retry job with ID 224356863
 
-		$ glab ci retry lint
+		$ ksoft ci retry lint
 		# Retry job with the name 'lint'
 `),
 		Long: ``,

@@ -7,9 +7,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(cli string, rt http.RoundTripper) (*test.CmdOut, error) {
@@ -34,7 +34,7 @@ func TestChangelogGenerate(t *testing.T) {
 	// TODO: mock the other optional attributes that we can pass to the endpoint.
 	fakeHTTP.RegisterResponder(http.MethodGet, "/api/v4/projects/37777023/repository/changelog?version=1.0.0",
 		httpmock.NewStringResponse(http.StatusOK, `{
-			"notes": "## 1.0.0 (2023-04-02)\n\n### FirstName LastName firstname@lastname.com (1 changes)\n\n- [inital commit](gitlab-org/cli@somehash ([merge request](gitlab-org/cli!1))\n"
+			"notes": "## 1.0.0 (2023-04-02)\n\n### FirstName LastName firstname@lastname.com (1 changes)\n\n- [inital commit](khulnasoft-org/cli@somehash ([merge request](khulnasoft-org/cli!1))\n"
 		}`))
 
 	output, err := runCommand("--version 1.0.0", fakeHTTP)
@@ -42,7 +42,7 @@ func TestChangelogGenerate(t *testing.T) {
 
 	assert.Empty(t, output.Stderr())
 
-	expectedStr := "## 1.0.0 (2023-04-02)\n\n### FirstName LastName firstname@lastname.com (1 changes)\n\n- [inital commit](gitlab-org/cli@somehash ([merge request](gitlab-org/cli!1))\n"
+	expectedStr := "## 1.0.0 (2023-04-02)\n\n### FirstName LastName firstname@lastname.com (1 changes)\n\n- [inital commit](khulnasoft-org/cli@somehash ([merge request](khulnasoft-org/cli!1))\n"
 	assert.Equal(t, expectedStr, output.String())
 }
 

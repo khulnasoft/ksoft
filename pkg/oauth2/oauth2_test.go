@@ -10,8 +10,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 func TestHandleAuthRedirect(t *testing.T) {

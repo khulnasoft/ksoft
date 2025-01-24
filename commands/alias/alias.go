@@ -1,10 +1,10 @@
 package alias
 
 import (
-	deleteCmd "gitlab.com/gitlab-org/cli/commands/alias/delete"
-	listCmd "gitlab.com/gitlab-org/cli/commands/alias/list"
-	setCmd "gitlab.com/gitlab-org/cli/commands/alias/set"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	deleteCmd "gitlab.com/khulnasoft-org/cli/commands/alias/delete"
+	listCmd "gitlab.com/khulnasoft-org/cli/commands/alias/list"
+	setCmd "gitlab.com/khulnasoft-org/cli/commands/alias/set"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
 )

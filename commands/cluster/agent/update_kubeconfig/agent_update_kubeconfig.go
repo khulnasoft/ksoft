@@ -9,10 +9,10 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cluster/agent/agentutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cluster/agent/agentutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 	"k8s.io/client-go/tools/clientcmd"
 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
 )
@@ -35,7 +35,7 @@ func NewCmdAgentUpdateKubeconfig(f *cmdutils.Factory) *cobra.Command {
 	agentUpdateKubeconfigCmd := &cobra.Command{
 		Use:   "update-kubeconfig [flags]",
 		Short: `Update selected kubeconfig.`,
-		Long: heredoc.Doc(`Update selected kubeconfig for use with a GitLab agent for Kubernetes.
+		Long: heredoc.Doc(`Update selected kubeconfig for use with a KhulnaSoft agent for Kubernetes.
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			agentID, err := cmd.Flags().GetInt(flagAgent)
@@ -77,7 +77,7 @@ func runUpdateKubeconfig(agentID int, configAccess clientcmd.ConfigAccess, useCo
 		return err
 	}
 	if !metadata.KAS.Enabled {
-		return fmt.Errorf("the GitLab agent server for Kubernetes is disabled on %s. Ask your administrator to enable and configure it.", repo.RepoHost())
+		return fmt.Errorf("the KhulnaSoft agent server for Kubernetes is disabled on %s. Ask your administrator to enable and configure it.", repo.RepoHost())
 	}
 	kasK8SProxyURL, err := agentutils.GetKasK8SProxyURL(metadata)
 	if err != nil {
@@ -96,8 +96,8 @@ func runUpdateKubeconfig(agentID int, configAccess clientcmd.ConfigAccess, useCo
 		return err
 	}
 
-	// Retrieve glab executable path for exec
-	glabExecutable, err := os.Executable()
+	// Retrieve ksoft executable path for exec
+	ksoftExecutable, err := os.Executable()
 	if err != nil {
 		return nil
 	}
@@ -109,7 +109,7 @@ func runUpdateKubeconfig(agentID int, configAccess clientcmd.ConfigAccess, useCo
 
 	params := updateKubeconfigParams{
 		startingConfig: *startingConfig,
-		glabExecutable: glabExecutable,
+		ksoftExecutable: ksoftExecutable,
 		glHost:         repo.RepoHost(),
 		glUser:         user.Username,
 		kasK8sProxyURL: kasK8SProxyURL,
@@ -135,7 +135,7 @@ func runUpdateKubeconfig(agentID int, configAccess clientcmd.ConfigAccess, useCo
 
 type updateKubeconfigParams struct {
 	startingConfig clientcmdapi.Config
-	glabExecutable string
+	ksoftExecutable string
 	glHost         string
 	glUser         string
 	kasK8sProxyURL string
@@ -159,7 +159,7 @@ func updateKubeconfig(params updateKubeconfigParams) (clientcmdapi.Config, strin
 	if !exists {
 		startingAuthInfo = clientcmdapi.NewAuthInfo()
 	}
-	config.AuthInfos[authInfoName] = modifyAuthInfo(*startingAuthInfo, params.glabExecutable, params.agent.ID)
+	config.AuthInfos[authInfoName] = modifyAuthInfo(*startingAuthInfo, params.ksoftExecutable, params.agent.ID)
 
 	// Updating `contexts` entry: `kubectl config set-context ...`
 	contextName := fmt.Sprintf("%s-%s-%s", clusterName, sanitizeForKubeconfig(params.agent.ConfigProject.PathWithNamespace), params.agent.Name)
@@ -177,20 +177,20 @@ func modifyCluster(cluster clientcmdapi.Cluster, server string) *clientcmdapi.Cl
 	return &cluster
 }
 
-func modifyAuthInfo(authInfo clientcmdapi.AuthInfo, glabExecutable string, agentID int) *clientcmdapi.AuthInfo {
+func modifyAuthInfo(authInfo clientcmdapi.AuthInfo, ksoftExecutable string, agentID int) *clientcmdapi.AuthInfo {
 	// Clear existing auth info
 	authInfo.Token = ""
 	authInfo.TokenFile = ""
 
 	authInfo.Exec = &clientcmdapi.ExecConfig{
 		APIVersion:      k8sAuthInfoExecApiVersion,
-		Command:         glabExecutable,
+		Command:         ksoftExecutable,
 		Args:            []string{"cluster", "agent", "get-token", "--agent", strconv.Itoa(agentID)},
 		InteractiveMode: clientcmdapi.NeverExecInteractiveMode,
 		InstallHint: heredoc.Doc(`
-			To authenticate to the current cluster, glab is required.
+			To authenticate to the current cluster, ksoft is required.
 
-			Follow the installation instructions at https://gitlab.com/gitlab-org/cli#installation.
+			Follow the installation instructions at https://gitlab.com/khulnasoft-org/cli#installation.
 		`),
 	}
 

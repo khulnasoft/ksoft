@@ -7,11 +7,11 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, isTTY bool, cli string) (*test.CmdOut, error) {

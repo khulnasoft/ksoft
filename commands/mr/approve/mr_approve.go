@@ -5,10 +5,10 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 )
 
 func NewCmdApprove(f *cmdutils.Factory) *cobra.Command {
@@ -17,13 +17,13 @@ func NewCmdApprove(f *cmdutils.Factory) *cobra.Command {
 		Short: `Approve merge requests.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			$ glab mr approve 235
-			$ glab mr approve 123 345
-			$ glab mr approve branch-1
-			$ glab mr approve branch-2 branch-3
+			$ ksoft mr approve 235
+			$ ksoft mr approve 123 345
+			$ ksoft mr approve branch-1
+			$ ksoft mr approve branch-2 branch-3
 
 			# Finds open merge request from current branch and approves it
-			$ glab mr approve
+			$ ksoft mr approve
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error

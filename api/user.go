@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 var CurrentUser = func(client *gitlab.Client) (*gitlab.User, error) {

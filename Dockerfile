@@ -10,7 +10,7 @@ apk add --no-cache \
         openssh
 SCRIPT
 
-COPY glab_*.apk /tmp/
-RUN apk add --allow-untrusted /tmp/glab_*.apk
+COPY ksoft_*.apk /tmp/
+RUN apk add --allow-untrusted /tmp/ksoft_*.apk
 
-CMD ["glab"]
+CMD ["ksoft"]

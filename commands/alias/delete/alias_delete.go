@@ -3,12 +3,12 @@ package delete
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 type DeleteOptions struct {

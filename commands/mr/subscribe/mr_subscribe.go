@@ -4,9 +4,9 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
 )
@@ -18,12 +18,12 @@ func NewCmdSubscribe(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"sub"},
 		Example: heredoc.Doc(`
-			$ glab mr subscribe 123
-			$ glab mr sub 123
-			$ glab mr subscribe branch
+			$ ksoft mr subscribe 123
+			$ ksoft mr sub 123
+			$ ksoft mr subscribe branch
 
 			# Subscribe to multiple merge requests
-			$ glab mr subscribe 123 branch
+			$ ksoft mr subscribe 123 branch
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error

@@ -243,7 +243,7 @@ func TestPtr(t *testing.T) {
 		name string
 		val  any
 	}{
-		{"string", "GitLab"},
+		{"string", "KhulnaSoft"},
 		{"int", 503},
 		{"float", 50.3},
 		{"time", time.Now()},

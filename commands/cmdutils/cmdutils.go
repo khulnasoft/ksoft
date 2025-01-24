@@ -10,20 +10,20 @@ import (
 	"strconv"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/AlecAivazis/survey/v2"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/pkg/surveyext"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/surveyext"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 const (
@@ -31,12 +31,12 @@ const (
 	MergeRequestTemplate = "merge_request_templates"
 )
 
-// LoadGitLabTemplate finds and loads the GitLab template from the working git directory
-// Follows the format officially supported by GitLab
+// LoadKhulnaSoftTemplate finds and loads the KhulnaSoft template from the working git directory
+// Follows the format officially supported by KhulnaSoft
 // https://docs.gitlab.com/ee/user/project/description_templates.html#setting-a-default-template-for-issues-and-merge-requests.
 //
 // TODO: load from remote repository if repo is overridden by -R flag
-func LoadGitLabTemplate(tmplType, tmplName string) (string, error) {
+func LoadKhulnaSoftTemplate(tmplType, tmplName string) (string, error) {
 	wdir, err := git.ToplevelDir()
 	if err != nil {
 		return "", err
@@ -65,7 +65,7 @@ func LoadGitLabTemplate(tmplType, tmplName string) (string, error) {
 // TODO: properly handle errors in this function.
 //
 //	For now, it returns nil and empty slice if there's an error
-func ListGitLabTemplates(tmplType string) ([]string, error) {
+func ListKhulnaSoftTemplates(tmplType string) ([]string, error) {
 	wdir, err := git.ToplevelDir()
 	if err != nil {
 		return []string{}, nil
@@ -99,7 +99,7 @@ func GetEditor(cf func() (config.Config, error)) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("could not read config: %w", err)
 	}
-	// will search in the order glab_editor, visual, editor first from the env before the config file
+	// will search in the order ksoft_editor, visual, editor first from the env before the config file
 	editorCommand, _ := cfg.Get("", "editor")
 
 	return editorCommand, nil
@@ -119,7 +119,7 @@ func EditorPrompt(response *string, question, templateContent, editorCommand str
 	qs := []*survey.Question{
 		{
 			Name: question,
-			Prompt: &surveyext.GLabEditor{
+			Prompt: &surveyext.KSoftEditor{
 				BlankAllowed:  true,
 				EditorCommand: editorCommand,
 				Editor: &survey.Editor{
@@ -510,7 +510,7 @@ func (ua *UserAssignments) UsersFromAddRemove(
 		if err != nil {
 			return nil, nil, err
 		}
-		// Work-around GitLab (the company's own instance, not all instances have this) bug
+		// Work-around KhulnaSoft (the company's own instance, not all instances have this) bug
 		// which causes a 500 Internal Error if duplicate `IDs` are used. Filter out any
 		// IDs that is already present
 		for i := range users {

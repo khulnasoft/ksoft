@@ -7,11 +7,11 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, isTTY bool, cli string) (*test.CmdOut, error) {
@@ -89,7 +89,7 @@ func TestReleaseView(t *testing.T) {
 											https://gitlab.com/OWNER/REPO/-/archive/0.0.1/REPO-0.0.1.zip
 											
 											
-											View this release on GitLab at https://gitlab.com/OWNER/REPO/-/releases/0.0.1
+											View this release on KhulnaSoft at https://gitlab.com/OWNER/REPO/-/releases/0.0.1
 											`), out)
 				assert.Empty(t, output.Stderr())
 			}

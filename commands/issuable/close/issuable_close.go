@@ -4,13 +4,13 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/api"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
 )
 
 var closingMessage = map[issuable.IssueType]string{
@@ -38,8 +38,8 @@ func NewCmdClose(f *cmdutils.Factory, issueType issuable.IssueType) *cobra.Comma
 		Long:    ``,
 		Aliases: aliases,
 		Example: heredoc.Doc(fmt.Sprintf(`
-			glab %[1]s close 123
-			glab %[1]s close https://gitlab.com/NAMESPACE/REPO/-/%s
+			ksoft %[1]s close 123
+			ksoft %[1]s close https://gitlab.com/NAMESPACE/REPO/-/%s
 		`, issueType, examplePath)),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

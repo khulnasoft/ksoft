@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	"github.com/AlecAivazis/survey/v2"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/pkg/surveyext"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/surveyext"
 )
 
 type EditorOptions struct {
@@ -24,13 +24,13 @@ type EditorOptions struct {
 func Editor(opts EditorOptions) string {
 	var container string
 
-	editor := &surveyext.GLabEditor{
+	editor := &surveyext.KSoftEditor{
 		EditorCommand: opts.EditorCommand,
 		Editor: &survey.Editor{
 			Renderer:      survey.Renderer{},
 			Message:       opts.Label,
 			Default:       opts.Default,
-			Help:          opts.Help + "Uses the editor defined in the glab config, override with the $VISUAL or $EDITOR environment variables. If neither of those are present, notepad (on Windows) or nano (Linux or Mac) is used",
+			Help:          opts.Help + "Uses the editor defined in the ksoft config, override with the $VISUAL or $EDITOR environment variables. If neither of those are present, notepad (on Windows) or nano (Linux or Mac) is used",
 			HideDefault:   opts.HideDefault,
 			AppendDefault: opts.AppendDefault,
 			FileName:      opts.FileName,

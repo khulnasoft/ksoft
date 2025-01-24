@@ -5,9 +5,9 @@ import (
 	"net/url"
 	"strings"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 // Remotes represents a set of git remotes
@@ -22,7 +22,7 @@ func (r Remotes) FindByName(names ...string) (*Remote, error) {
 			}
 		}
 	}
-	return nil, fmt.Errorf("no GitLab remotes found.")
+	return nil, fmt.Errorf("no KhulnaSoft remotes found.")
 }
 
 // UniqueHosts returns a string of unique hostnames
@@ -39,7 +39,7 @@ func (r Remotes) UniqueHosts() string {
 	return strings.Join(uniqueHosts, ", ")
 }
 
-// FindByRepo returns the first Remote that points to a specific GitLab repository
+// FindByRepo returns the first Remote that points to a specific KhulnaSoft repository
 func (r Remotes) FindByRepo(owner, name string) (*Remote, error) {
 	for _, rem := range r {
 		if strings.EqualFold(rem.RepoOwner(), owner) && strings.EqualFold(rem.RepoName(), name) {
@@ -69,7 +69,7 @@ func (r Remotes) Less(i, j int) bool {
 	return remoteNameSortScore(r[i].Name) > remoteNameSortScore(r[j].Name)
 }
 
-// Remote represents a git remote mapped to a GitLab repository
+// Remote represents a git remote mapped to a KhulnaSoft repository
 type Remote struct {
 	*git.Remote
 	Repo Interface
@@ -91,17 +91,17 @@ func (r Remote) FullName() string {
 	return r.Repo.FullName()
 }
 
-// RepoName is the name of the GitLab repository
+// RepoName is the name of the KhulnaSoft repository
 func (r Remote) RepoName() string {
 	return r.Repo.RepoName()
 }
 
-// RepoOwner is the name of the GitLab account that owns the repo
+// RepoOwner is the name of the KhulnaSoft account that owns the repo
 func (r Remote) RepoOwner() string {
 	return r.Repo.RepoOwner()
 }
 
-// RepoHost is the GitLab hostname that the remote points to
+// RepoHost is the KhulnaSoft hostname that the remote points to
 func (r Remote) RepoHost() string {
 	return r.Repo.RepoHost()
 }

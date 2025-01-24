@@ -4,22 +4,22 @@ import (
 	"fmt"
 	"os"
 
-	jobArtifactCmd "gitlab.com/gitlab-org/cli/commands/ci/artifact"
-	ciCancelCmd "gitlab.com/gitlab-org/cli/commands/ci/cancel"
-	ciConfigCmd "gitlab.com/gitlab-org/cli/commands/ci/config"
-	pipeDeleteCmd "gitlab.com/gitlab-org/cli/commands/ci/delete"
-	pipeGetCmd "gitlab.com/gitlab-org/cli/commands/ci/get"
-	legacyCICmd "gitlab.com/gitlab-org/cli/commands/ci/legacyci"
-	ciLintCmd "gitlab.com/gitlab-org/cli/commands/ci/lint"
-	pipeListCmd "gitlab.com/gitlab-org/cli/commands/ci/list"
-	pipeRetryCmd "gitlab.com/gitlab-org/cli/commands/ci/retry"
-	pipeRunCmd "gitlab.com/gitlab-org/cli/commands/ci/run"
-	pipeRunTrigCmd "gitlab.com/gitlab-org/cli/commands/ci/run_trig"
-	pipeStatusCmd "gitlab.com/gitlab-org/cli/commands/ci/status"
-	ciTraceCmd "gitlab.com/gitlab-org/cli/commands/ci/trace"
-	jobPlayCmd "gitlab.com/gitlab-org/cli/commands/ci/trigger"
-	ciViewCmd "gitlab.com/gitlab-org/cli/commands/ci/view"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	jobArtifactCmd "gitlab.com/khulnasoft-org/cli/commands/ci/artifact"
+	ciCancelCmd "gitlab.com/khulnasoft-org/cli/commands/ci/cancel"
+	ciConfigCmd "gitlab.com/khulnasoft-org/cli/commands/ci/config"
+	pipeDeleteCmd "gitlab.com/khulnasoft-org/cli/commands/ci/delete"
+	pipeGetCmd "gitlab.com/khulnasoft-org/cli/commands/ci/get"
+	legacyCICmd "gitlab.com/khulnasoft-org/cli/commands/ci/legacyci"
+	ciLintCmd "gitlab.com/khulnasoft-org/cli/commands/ci/lint"
+	pipeListCmd "gitlab.com/khulnasoft-org/cli/commands/ci/list"
+	pipeRetryCmd "gitlab.com/khulnasoft-org/cli/commands/ci/retry"
+	pipeRunCmd "gitlab.com/khulnasoft-org/cli/commands/ci/run"
+	pipeRunTrigCmd "gitlab.com/khulnasoft-org/cli/commands/ci/run_trig"
+	pipeStatusCmd "gitlab.com/khulnasoft-org/cli/commands/ci/status"
+	ciTraceCmd "gitlab.com/khulnasoft-org/cli/commands/ci/trace"
+	jobPlayCmd "gitlab.com/khulnasoft-org/cli/commands/ci/trigger"
+	ciViewCmd "gitlab.com/khulnasoft-org/cli/commands/ci/view"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
 )
@@ -27,7 +27,7 @@ import (
 func NewCmdCI(f *cmdutils.Factory) *cobra.Command {
 	ciCmd := &cobra.Command{
 		Use:     "ci <command> [flags]",
-		Short:   `Work with GitLab CI/CD pipelines and jobs.`,
+		Short:   `Work with KhulnaSoft CI/CD pipelines and jobs.`,
 		Long:    ``,
 		Aliases: []string{"pipe", "pipeline"},
 		Run: func(cmd *cobra.Command, args []string) {

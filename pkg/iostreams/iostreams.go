@@ -46,8 +46,8 @@ func Init() *IOStreams {
 	stderrIsTTY := IsTerminal(os.Stderr)
 
 	var pagerCommand string
-	if glabPager, glabPagerExists := os.LookupEnv("GLAB_PAGER"); glabPagerExists {
-		pagerCommand = glabPager
+	if ksoftPager, ksoftPagerExists := os.LookupEnv("KSOFT_PAGER"); ksoftPagerExists {
+		pagerCommand = ksoftPager
 	} else {
 		pagerCommand = os.Getenv("PAGER")
 	}

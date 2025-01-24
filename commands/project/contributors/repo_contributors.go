@@ -3,15 +3,15 @@ package contributors
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 type Options struct {
@@ -33,10 +33,10 @@ func NewCmdContributors(f *cmdutils.Factory) *cobra.Command {
 		Use:   "contributors",
 		Short: `Get repository contributors list.`,
 		Example: heredoc.Doc(`
-	$ glab repo contributors
+	$ ksoft repo contributors
 
 	# Supports overriding the repository.
-	$ glab repo contributors -R gitlab-com/www-gitlab-com
+	$ ksoft repo contributors -R gitlab-com/www-gitlab-com
 	`),
 		Args:    cobra.ExactArgs(0),
 		Aliases: []string{"users"},

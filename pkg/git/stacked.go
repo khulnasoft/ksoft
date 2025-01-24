@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
 )
 
 var StackLocation = filepath.Join(".git", "stacked")
@@ -46,7 +46,7 @@ func SetLocalConfig(key, value string) error {
 }
 
 func GetCurrentStackTitle() (title string, err error) {
-	title, err = Config("glab.currentstack")
+	title, err = Config("ksoft.currentstack")
 	return
 }
 

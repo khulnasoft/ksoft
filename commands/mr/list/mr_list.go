@@ -5,19 +5,19 @@ import (
 	"errors"
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/flag"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/flag"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 type ListOptions struct {
@@ -67,18 +67,18 @@ func NewCmdList(f *cmdutils.Factory, runE func(opts *ListOptions) error) *cobra.
 		Long:    ``,
 		Aliases: []string{"ls"},
 		Example: heredoc.Doc(`
-			glab mr list --all
-			glab mr ls -a
-			glab mr list --assignee=@me
-			glab mr list --reviewer=@me
-			glab mr list --source-branch=new-feature
-			glab mr list --target-branch=main
-			glab mr list --search "this adds feature X"
-			glab mr list --label needs-review
-			glab mr list --not-label waiting-maintainer-feedback,subsystem-x
-			glab mr list -M --per-page 10
-			glab mr list --draft
-			glab mr list --not-draft
+			ksoft mr list --all
+			ksoft mr ls -a
+			ksoft mr list --assignee=@me
+			ksoft mr list --reviewer=@me
+			ksoft mr list --source-branch=new-feature
+			ksoft mr list --target-branch=main
+			ksoft mr list --search "this adds feature X"
+			ksoft mr list --label needs-review
+			ksoft mr list --not-label waiting-maintainer-feedback,subsystem-x
+			ksoft mr list -M --per-page 10
+			ksoft mr list --draft
+			ksoft mr list --not-draft
 		`),
 		Args: cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -4,9 +4,9 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
 )
@@ -18,12 +18,12 @@ func NewCmdUnsubscribe(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"unsub"},
 		Example: heredoc.Doc(`
-			$ glab mr unsubscribe 123
-			$ glab mr unsub 123
-			$ glab mr unsubscribe branch
+			$ ksoft mr unsubscribe 123
+			$ ksoft mr unsub 123
+			$ ksoft mr unsubscribe branch
 
 			# Unsubscribe from multiple merge requests
-			$ glab mr unsubscribe 123 branch
+			$ ksoft mr unsubscribe 123 branch
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error

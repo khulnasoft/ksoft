@@ -7,13 +7,13 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, isTTY bool, cli string, issueType issuable.IssueType) (*test.CmdOut, error) {
@@ -69,8 +69,8 @@ func Test_NewCmdNote(t *testing.T) {
 				}
 			`, cc.issueType)))
 
-			// glab issue note 1 --message "Here is my note"
-			// glab incident note 1 --message "Here is my note"
+			// ksoft issue note 1 --message "Here is my note"
+			// ksoft incident note 1 --message "Here is my note"
 			output, err := runCommand(fakeHTTP, true, `1 --message "Here is my note"`, cc.issueType)
 			if err != nil {
 				t.Error(err)
@@ -88,8 +88,8 @@ func Test_NewCmdNote(t *testing.T) {
 				}
 			`))
 
-			// glab issue note 1 --message "Here is my note"
-			// glab incident note 1 --message "Here is my note"
+			// ksoft issue note 1 --message "Here is my note"
+			// ksoft incident note 1 --message "Here is my note"
 			_, err := runCommand(fakeHTTP, true, `122`, cc.issueType)
 			assert.NotNil(t, err)
 			assert.Equal(t, "404 Not Found", err.Error())
@@ -128,8 +128,8 @@ func Test_NewCmdNote_error(t *testing.T) {
 				}
 			`, cc.issueType)))
 
-			// glab issue note 1 --message "Here is my note"
-			// glab incident note 1 --message "Here is my note"
+			// ksoft issue note 1 --message "Here is my note"
+			// ksoft incident note 1 --message "Here is my note"
 			_, err := runCommand(fakeHTTP, true, `1 -m "Some message"`, cc.issueType)
 			assert.NotNil(t, err)
 			assert.Equal(t, "POST https://gitlab.com/api/v4/projects/OWNER/REPO/issues/1/notes: 401 {message: Unauthorized}", err.Error())
@@ -149,7 +149,7 @@ func Test_NewCmdNote_error(t *testing.T) {
 
 		output, err := runCommand(fakeHTTP, true, `1 -m "Some message"`, issuable.TypeIncident)
 		assert.Nil(t, err)
-		assert.Equal(t, "Incident not found, but an issue with the provided ID exists. Run `glab issue comment <id>` to comment.\n", output.String())
+		assert.Equal(t, "Incident not found, but an issue with the provided ID exists. Run `ksoft issue comment <id>` to comment.\n", output.String())
 	})
 }
 
@@ -193,8 +193,8 @@ func Test_IssuableNoteCreate_prompt(t *testing.T) {
 			defer teardown()
 			as.StubOne("some note message")
 
-			// glab issue note 1
-			// glab incident note 1
+			// ksoft issue note 1
+			// ksoft incident note 1
 			output, err := runCommand(fakeHTTP, true, `1`, cc.issueType)
 
 			// get the editor used

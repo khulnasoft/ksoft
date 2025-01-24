@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"sort"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 	"gopkg.in/yaml.v3"
 )
 
@@ -33,7 +33,7 @@ type publishToCatalogResponse struct {
 func Publish(io *iostreams.IOStreams, client *gitlab.Client, repoName string, tagName string) error {
 	color := io.Color()
 
-	io.Logf("%s Publishing release %s=%s to the GitLab CI/CD catalog for %s=%s...\n",
+	io.Logf("%s Publishing release %s=%s to the KhulnaSoft CI/CD catalog for %s=%s...\n",
 		color.ProgressIcon(),
 		color.Blue("tag"), tagName,
 		color.Blue("repo"), repoName)

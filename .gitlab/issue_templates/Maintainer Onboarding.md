@@ -20,9 +20,9 @@ Much like pair programming, pairing on code review is a great way to knowledge s
 
 A **private code review session** (unrecorded) involves one primary reviewer, and a shadow. If more than one shadow wishes to observe a private session, please consider obtaining consent from the merge request author.
 
-A **public code review session** involves a primary reviewer and one or more shadows in a recorded session that is released publicly, for example to GitLab Unfiltered.
+A **public code review session** involves a primary reviewer and one or more shadows in a recorded session that is released publicly, for example to KhulnaSoft Unfiltered.
 
-- If the merge request author is a GitLab team member, please consider obtaining consent from them.
+- If the merge request author is a KhulnaSoft team member, please consider obtaining consent from them.
 - If the merge request author is a community contributor, you **must** obtain consent from them.
 - Do **not** release reviews of security merge requests publicly.
 
@@ -38,5 +38,5 @@ that you feel is too complex or requires a second opinion.
 If you need assistance with any of the following steps, ask in either the `#f_cli` Slack channel.
 
 - [ ] Create a merge request updating [your team member entry](https://gitlab.com/gitlab-com/www-gitlab-com/blob/master/doc/team_database.md) proposing yourself as a maintainer for the `gitlab-cli` project, assigned to your manager.
-- [ ] Ask an existing maintainer to give you the Maintainer role in this GitLab project.
+- [ ] Ask an existing maintainer to give you the Maintainer role in this KhulnaSoft project.
 - [ ] Keep reviewing, start merging :metal:

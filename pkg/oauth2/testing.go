@@ -1,6 +1,6 @@
 package oauth2
 
-import "gitlab.com/gitlab-org/cli/internal/config"
+import "gitlab.com/khulnasoft-org/cli/internal/config"
 
 type stubConfig struct {
 	hosts map[string]map[string]string

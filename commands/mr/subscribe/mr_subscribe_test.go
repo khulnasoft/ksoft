@@ -5,18 +5,18 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/google/shlex"
 	"github.com/stretchr/testify/require"
 
 	"github.com/acarl005/stripansi"
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 func TestMain(m *testing.M) {
@@ -103,11 +103,11 @@ hosts:
 		},
 		{
 			Name:  "Issue on another repo",
-			Issue: "1 -R profclems/glab",
+			Issue: "1 -R profclems/ksoft",
 			ExpectedMsg: []string{
 				"- Subscribing to merge request !1",
 				"✓ You have successfully subscribed to merge request !1",
-				"https://gitlab.com/profclems/glab/-/merge_requests/1\n",
+				"https://gitlab.com/profclems/ksoft/-/merge_requests/1\n",
 			},
 		},
 		{

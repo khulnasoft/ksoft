@@ -5,22 +5,22 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdNote(f *cmdutils.Factory, issueType issuable.IssueType) *cobra.Command {
 	issueNoteCreateCmd := &cobra.Command{
 		Use:     fmt.Sprintf("note <%s-id>", issueType),
 		Aliases: []string{"comment"},
-		Short:   fmt.Sprintf("Comment on an %s in GitLab.", issueType),
+		Short:   fmt.Sprintf("Comment on an %s in KhulnaSoft.", issueType),
 		Long:    ``,
 		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -3,7 +3,7 @@ package lint
 import (
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 func TestMain(m *testing.M) {
@@ -12,7 +12,7 @@ func TestMain(m *testing.M) {
 
 func Test_pipelineCILint_Integration(t *testing.T) {
 	// TODO: This test is temporarily disabled because of
-	// https://gitlab.com/gitlab-org/cli/-/issues/1105
+	// https://gitlab.com/khulnasoft-org/cli/-/issues/1105
 
 	// glTestHost := test.GetHostOrSkip(t)
 	//
@@ -37,9 +37,9 @@ func Test_pipelineCILint_Integration(t *testing.T) {
 	// 	},
 	// 	{
 	// 		Name:   "with path specified as url",
-	// 		Args:   glTestHost + "/gitlab-org/cli/-/raw/main/.gitlab-ci.yml",
+	// 		Args:   glTestHost + "/khulnasoft-org/cli/-/raw/main/.gitlab-ci.yml",
 	// 		StdOut: "✓ CI/CD YAML is valid!\n",
-	// 		StdErr: "Getting contents in " + glTestHost + "/gitlab-org/cli/-/raw/main/.gitlab-ci.yml\nValidating...\n",
+	// 		StdErr: "Getting contents in " + glTestHost + "/khulnasoft-org/cli/-/raw/main/.gitlab-ci.yml\nValidating...\n",
 	// 	},
 	// }
 	//

@@ -4,12 +4,12 @@ import (
 	"bytes"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/google/shlex"
 	"github.com/stretchr/testify/assert"
 	"github.com/zalando/go-keyring"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 func TestMain(m *testing.M) {
@@ -202,7 +202,7 @@ func Test_NewCmdLogin(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			d := t.TempDir()
-			t.Setenv("GLAB_CONFIG_DIR", d)
+			t.Setenv("KSOFT_CONFIG_DIR", d)
 
 			io, stdin, _, _ := iostreams.Test()
 			f := cmdtest.StubFactory("https://gitlab.com/cli-automated-testing/test")
@@ -250,7 +250,7 @@ func Test_NewCmdLogin(t *testing.T) {
 
 func Test_hostnameValidator(t *testing.T) {
 	testMap := make(map[string]string)
-	testMap["profclems"] = "glab"
+	testMap["profclems"] = "ksoft"
 
 	testCases := []struct {
 		name     string
@@ -319,7 +319,7 @@ func Test_hostnameValidator(t *testing.T) {
 		{
 			name:     "invalid-with-map-type",
 			hostname: testMap,
-			expected: `invalid hostname "map[profclems:glab]"`,
+			expected: `invalid hostname "map[profclems:ksoft]"`,
 		},
 	}
 	for _, tC := range testCases {
@@ -337,7 +337,7 @@ func Test_hostnameValidator(t *testing.T) {
 func Test_keyringLogin(t *testing.T) {
 	keyring.MockInit()
 
-	token, err := keyring.Get("glab:gitlab.com", "")
+	token, err := keyring.Get("ksoft:gitlab.com", "")
 	assert.Error(t, err)
 	assert.Equal(t, "", token)
 
@@ -350,7 +350,7 @@ func Test_keyringLogin(t *testing.T) {
 	_, err = cmd.ExecuteC()
 	assert.Nil(t, err)
 
-	token, err = keyring.Get("glab:gitlab.com", "")
+	token, err = keyring.Get("ksoft:gitlab.com", "")
 	assert.NoError(t, err)
 	assert.Equal(t, "glpat-1234", token)
 }

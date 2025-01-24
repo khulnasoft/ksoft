@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func TestMain(m *testing.M) {
@@ -56,7 +56,7 @@ func Test_NewCmdNote(t *testing.T) {
 		}
 	`))
 
-		// glab mr note 1 --message "Here is my note"
+		// ksoft mr note 1 --message "Here is my note"
 		output, err := runCommand(fakeHTTP, true, `1 --message "Here is my note"`)
 		if err != nil {
 			t.Error(err)
@@ -74,7 +74,7 @@ func Test_NewCmdNote(t *testing.T) {
 		}
 	`))
 
-		// glab mr note 1 --message "Here is my note"
+		// ksoft mr note 1 --message "Here is my note"
 		_, err := runCommand(fakeHTTP, true, `122`)
 		assert.NotNil(t, err)
 		assert.Equal(t, "failed to get merge request 122: 404 Not Found", err.Error())
@@ -102,7 +102,7 @@ func Test_NewCmdNote_error(t *testing.T) {
 		}
 	`))
 
-		// glab mr note 1 --message "Here is my note"
+		// ksoft mr note 1 --message "Here is my note"
 		_, err := runCommand(fakeHTTP, true, `1 -m "Some message"`)
 		assert.NotNil(t, err)
 		assert.Equal(t, "POST https://gitlab.com/api/v4/projects/OWNER/REPO/merge_requests/1/notes: 401 {message: Unauthorized}", err.Error())
@@ -139,7 +139,7 @@ func Test_mrNoteCreate_prompt(t *testing.T) {
 		defer teardown()
 		as.StubOne("some note message")
 
-		// glab mr note 1
+		// ksoft mr note 1
 		output, err := runCommand(fakeHTTP, true, `1`)
 		if err != nil {
 			t.Error(err)
@@ -163,7 +163,7 @@ func Test_mrNoteCreate_prompt(t *testing.T) {
 		defer teardown()
 		as.StubOne("")
 
-		// glab mr note 1
+		// ksoft mr note 1
 		_, err := runCommand(fakeHTTP, true, `1`)
 		if err == nil {
 			t.Error("expected error")
@@ -200,7 +200,7 @@ func Test_mrNoteCreate_no_duplicate(t *testing.T) {
 		defer teardown()
 		as.StubOne("some note message")
 
-		// glab mr note 1
+		// ksoft mr note 1
 		output, err := runCommand(fakeHTTP, true, `1 --unique`)
 		if err != nil {
 			t.Error(err)

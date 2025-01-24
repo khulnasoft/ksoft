@@ -3,12 +3,12 @@ package create
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 var boardName string

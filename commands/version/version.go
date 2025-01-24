@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/spf13/cobra"
 )
@@ -12,7 +12,7 @@ import (
 func NewCmdVersion(s *iostreams.IOStreams, version, buildDate string) *cobra.Command {
 	versionCmd := &cobra.Command{
 		Use:     "version",
-		Short:   "Show version information for glab.",
+		Short:   "Show version information for ksoft.",
 		Long:    ``,
 		Aliases: []string{"v"},
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -30,5 +30,5 @@ func Scheme(version, buildDate string) string {
 		version = fmt.Sprintf("%s (%s)", version, buildDate)
 	}
 
-	return fmt.Sprintf("Current glab version: %s\n", version)
+	return fmt.Sprintf("Current ksoft version: %s\n", version)
 }

@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"github.com/mattn/go-isatty"
-	"gitlab.com/gitlab-org/cli/pkg/execext"
+	"gitlab.com/khulnasoft-org/cli/pkg/execext"
 	"golang.org/x/term"
 )
 

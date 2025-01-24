@@ -6,7 +6,7 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 var isGlobal bool
@@ -14,19 +14,19 @@ var isGlobal bool
 func NewCmdConfig(f *cmdutils.Factory) *cobra.Command {
 	configCmd := &cobra.Command{
 		Use:   "config [flags]",
-		Short: `Set and get glab settings.`,
+		Short: `Set and get ksoft settings.`,
 		Long: heredoc.Docf(`Get and set key/value strings.
 
 Current respected settings:
 
-- token: Your GitLab access token. Defaults to environment variables.
+- token: Your KhulnaSoft access token. Defaults to environment variables.
 - host: If unset, defaults to %[1]shttps://gitlab.com%[1]s.
 - browser: If unset, uses the default browser. Override with environment variable $BROWSER.
 - editor: If unset, uses the default editor. Override with environment variable $EDITOR.
 - visual: Takes precedence over 'editor'. If unset, uses the default editor. Override with environment variable $VISUAL.
 - glamour_style: Your desired Markdown renderer style. Options are dark, light, notty. Custom styles are available using [glamour](https://github.com/charmbracelet/glamour#styles).
-- glab_pager: Your desired pager command to use, such as 'less -R'.
-- check_update: If true, notifies of new versions of glab. Defaults to true.
+- ksoft_pager: Your desired pager command to use, such as 'less -R'.
+- check_update: If true, notifies of new versions of ksoft. Defaults to true.
 - display_hyperlinks: If true, and using a TTY, outputs hyperlinks for issues and merge request lists. Defaults to false.
 `, "`"),
 		Aliases: []string{"conf"},
@@ -48,9 +48,9 @@ func NewCmdConfigGet(f *cmdutils.Factory) *cobra.Command {
 		Short: "Prints the value of a given configuration key.",
 		Long:  ``,
 		Example: `
-  $ glab config get editor
+  $ ksoft config get editor
   vim
-  $ glab config get glamour_style
+  $ ksoft config get glamour_style
   notty
 `,
 		Args: cobra.ExactArgs(1),
@@ -73,7 +73,7 @@ func NewCmdConfigGet(f *cmdutils.Factory) *cobra.Command {
 	}
 
 	cmd.Flags().StringVarP(&hostname, "host", "h", "", "Get per-host setting.")
-	cmd.Flags().BoolP("global", "g", false, "Read from global config file (~/.config/glab-cli/config.yml). Default: checks 'Environment variables → Local → Global'.")
+	cmd.Flags().BoolP("global", "g", false, "Read from global config file (~/.config/ksoft-cli/config.yml). Default: checks 'Environment variables → Local → Global'.")
 
 	return cmd
 }
@@ -85,13 +85,13 @@ func NewCmdConfigSet(f *cmdutils.Factory) *cobra.Command {
 		Use:   "set <key> <value>",
 		Short: "Updates configuration with the value of a given key.",
 		Long: `Update the configuration by setting a key to a value.
-Use 'glab config set --global' to set a global config.
+Use 'ksoft config set --global' to set a global config.
 Specifying the '--hostname' flag also saves in the global configuration file.
 `,
 		Example: `
-  glab config set editor vim
-  glab config set token xxxxx -h gitlab.com
-  glab config set check_update false --global
+  ksoft config set editor vim
+  ksoft config set token xxxxx -h gitlab.com
+  ksoft config set check_update false --global
 `,
 		Args: cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -127,6 +127,6 @@ Specifying the '--hostname' flag also saves in the global configuration file.
 	}
 
 	cmd.Flags().StringVarP(&hostname, "host", "h", "", "Set per-host setting.")
-	cmd.Flags().BoolVarP(&isGlobal, "global", "g", false, "Write to global '~/.config/glab-cli/config.yml' file rather than the repository's '.git/glab-cli/config.yml' file.")
+	cmd.Flags().BoolVarP(&isGlobal, "global", "g", false, "Write to global '~/.config/ksoft-cli/config.yml' file rather than the repository's '.git/ksoft-cli/config.yml' file.")
 	return cmd
 }

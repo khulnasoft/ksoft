@@ -10,12 +10,12 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/flag"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/flag"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type ExportOpts struct {
@@ -52,10 +52,10 @@ func NewCmdExport(f *cmdutils.Factory, runE func(opts *ExportOpts) error) *cobra
 		Aliases: []string{"ex"},
 		Args:    cobra.ExactArgs(0),
 		Example: heredoc.Doc(`
-                        glab variable export
-                        glab variable export --per-page 1000 --page 1
-                        glab variable export --group gitlab-org
-                        glab variable export --group gitlab-org --per-page 1000 --page 1
+                        ksoft variable export
+                        ksoft variable export --per-page 1000 --page 1
+                        ksoft variable export --group khulnasoft-org
+                        ksoft variable export --group khulnasoft-org --per-page 1000 --page 1
                 `),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {
 			// Supports repo override

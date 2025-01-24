@@ -37,8 +37,8 @@ func Test_HelperFunctions(t *testing.T) {
 			assert.Equal(t, ios.promptDisabled, got.promptDisabled)
 			assert.Equal(t, ios.pagerCommand, got.pagerCommand)
 		})
-		t.Run("GLAB_PAGER=", func(t *testing.T) {
-			t.Setenv("GLAB_PAGER", "more")
+		t.Run("KSOFT_PAGER=", func(t *testing.T) {
+			t.Setenv("KSOFT_PAGER", "more")
 
 			got := Init()
 

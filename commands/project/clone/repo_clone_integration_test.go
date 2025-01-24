@@ -5,18 +5,18 @@ import (
 	"strings"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/stretchr/testify/assert"
 )
 
 func Test_repoClone_Integration(t *testing.T) {
 	glTestHost := test.GetHostOrSkip(t)
-	t.Setenv("GITLAB_HOST", glTestHost)
+	t.Setenv("KHULNASOFT_HOST", glTestHost)
 
 	io, stdin, stdout, stderr := iostreams.Test()
 	fac := &cmdutils.Factory{
@@ -34,7 +34,7 @@ func Test_repoClone_Integration(t *testing.T) {
 	defer restore()
 
 	cmd := NewCmdClone(fac, nil)
-	out, err := runCommand(cmd, "gitlab-org/cli", stdin, stdout, stderr)
+	out, err := runCommand(cmd, "khulnasoft-org/cli", stdin, stdout, stderr)
 	if err != nil {
 		t.Errorf("unexpected error: %q", err)
 		return
@@ -68,7 +68,7 @@ func repoCloneTest(t *testing.T, expectedRepoNames []string, expectedRepoUrls []
 	assert.Equal(t, len(expectedRepoNames), len(expectedRepoUrls))
 
 	glTestHost := test.GetHostOrSkip(t)
-	t.Setenv("GITLAB_HOST", glTestHost)
+	t.Setenv("KHULNASOFT_HOST", glTestHost)
 
 	io, stdin, stdout, stderr := iostreams.Test()
 	fac := &cmdutils.Factory{

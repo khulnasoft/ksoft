@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 // cleanDescription removes comments and trims space for all non-comment lines
@@ -38,7 +38,7 @@ func promptForCommit(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor, d
 		}
 		return defaultValue, nil
 	}
-	description, err = getText(editor, "glab-stack-save-description*.gitcommit", message)
+	description, err = getText(editor, "ksoft-stack-save-description*.gitcommit", message)
 	if err != nil {
 		return "", err
 	}

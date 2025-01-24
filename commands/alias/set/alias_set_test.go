@@ -6,11 +6,11 @@ import (
 	"testing"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
@@ -43,7 +43,7 @@ func runCommand(cfg config.Config, isTTY bool, cli string) (*test.CmdOut, error)
 	return cmdtest.ExecuteCommand(rootCmd, "set "+cli, stdout, stderr)
 }
 
-func TestAliasSet_glab_command(t *testing.T) {
+func TestAliasSet_ksoft_command(t *testing.T) {
 	defer config.StubWriteConfig(io.Discard, io.Discard)()
 
 	cfg := config.NewFromString(``)
@@ -51,7 +51,7 @@ func TestAliasSet_glab_command(t *testing.T) {
 	_, err := runCommand(cfg, true, "mr 'mr rebase'")
 
 	if assert.Error(t, err) {
-		assert.Equal(t, `could not create alias: "mr" is already a glab command.`, err.Error())
+		assert.Equal(t, `could not create alias: "mr" is already a ksoft command.`, err.Error())
 	}
 }
 
@@ -192,7 +192,7 @@ func TestAliasSet_invalid_command(t *testing.T) {
 
 	_, err := runCommand(cfg, true, "co 'pe checkout'")
 	if assert.Error(t, err) {
-		assert.Equal(t, "could not create alias: pe checkout does not correspond to a glab command.", err.Error())
+		assert.Equal(t, "could not create alias: pe checkout does not correspond to a ksoft command.", err.Error())
 	}
 }
 
@@ -202,14 +202,14 @@ func TestShellAlias_flag(t *testing.T) {
 
 	cfg := config.NewFromString(``)
 
-	output, err := runCommand(cfg, true, "--shell igrep 'glab issue list | grep'")
+	output, err := runCommand(cfg, true, "--shell igrep 'ksoft issue list | grep'")
 	if err != nil {
 		t.Fatalf("unexpected error: %s", err)
 	}
 
 	test.ExpectLines(t, output.Stderr(), "Adding alias for.*igrep.")
 
-	expected := `igrep: '!glab issue list | grep'
+	expected := `igrep: '!ksoft issue list | grep'
 `
 	assert.Equal(t, expected, mainBuf.String())
 }
@@ -220,12 +220,12 @@ func TestShellAlias_bang(t *testing.T) {
 
 	cfg := config.NewFromString(``)
 
-	output, err := runCommand(cfg, true, "igrep '!glab issue list | grep'")
+	output, err := runCommand(cfg, true, "igrep '!ksoft issue list | grep'")
 	require.NoError(t, err)
 
 	test.ExpectLines(t, output.Stderr(), "Adding alias for.*igrep.")
 
-	expected := `igrep: '!glab issue list | grep'
+	expected := `igrep: '!ksoft issue list | grep'
 `
 	assert.Equal(t, expected, mainBuf.String())
 }

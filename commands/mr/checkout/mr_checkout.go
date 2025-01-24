@@ -6,11 +6,11 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 type mrCheckoutConfig struct {
@@ -27,13 +27,13 @@ func NewCmdCheckout(f *cmdutils.Factory) *cobra.Command {
 		Short: "Check out an open merge request.",
 		Long:  ``,
 		Example: heredoc.Doc(`
-			$ glab mr checkout 1
-			$ glab mr checkout branch
-			$ glab mr checkout 12 --branch todo-fix
-			$ glab mr checkout new-feature --set-upstream-to=upstream/main
+			$ ksoft mr checkout 1
+			$ ksoft mr checkout branch
+			$ ksoft mr checkout 12 --branch todo-fix
+			$ ksoft mr checkout new-feature --set-upstream-to=upstream/main
 
 			# Uses the checked-out branch
-			$ glab mr checkout
+			$ ksoft mr checkout
 		`),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

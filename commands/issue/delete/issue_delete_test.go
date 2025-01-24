@@ -5,12 +5,12 @@ import (
 	"strings"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 func TestMain(m *testing.M) {
@@ -58,7 +58,7 @@ func TestNewCmdDelete(t *testing.T) {
 		},
 		{
 			name:    "delete on different repo",
-			args:    []string{"12", "-R", "profclems/glab"},
+			args:    []string{"12", "-R", "profclems/ksoft"},
 			wantErr: false,
 			assertFunc: func(t *testing.T, out string, stderr string) {
 				assert.Contains(t, stderr, "✓ Issue deleted.\n")

@@ -2,27 +2,27 @@ package mr
 
 import (
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	mrApproveCmd "gitlab.com/gitlab-org/cli/commands/mr/approve"
-	mrApproversCmd "gitlab.com/gitlab-org/cli/commands/mr/approvers"
-	mrCheckoutCmd "gitlab.com/gitlab-org/cli/commands/mr/checkout"
-	mrCloseCmd "gitlab.com/gitlab-org/cli/commands/mr/close"
-	mrCreateCmd "gitlab.com/gitlab-org/cli/commands/mr/create"
-	mrDeleteCmd "gitlab.com/gitlab-org/cli/commands/mr/delete"
-	mrDiffCmd "gitlab.com/gitlab-org/cli/commands/mr/diff"
-	mrForCmd "gitlab.com/gitlab-org/cli/commands/mr/for"
-	mrIssuesCmd "gitlab.com/gitlab-org/cli/commands/mr/issues"
-	mrListCmd "gitlab.com/gitlab-org/cli/commands/mr/list"
-	mrMergeCmd "gitlab.com/gitlab-org/cli/commands/mr/merge"
-	mrNoteCmd "gitlab.com/gitlab-org/cli/commands/mr/note"
-	mrRebaseCmd "gitlab.com/gitlab-org/cli/commands/mr/rebase"
-	mrReopenCmd "gitlab.com/gitlab-org/cli/commands/mr/reopen"
-	mrRevokeCmd "gitlab.com/gitlab-org/cli/commands/mr/revoke"
-	mrSubscribeCmd "gitlab.com/gitlab-org/cli/commands/mr/subscribe"
-	mrTodoCmd "gitlab.com/gitlab-org/cli/commands/mr/todo"
-	mrUnsubscribeCmd "gitlab.com/gitlab-org/cli/commands/mr/unsubscribe"
-	mrUpdateCmd "gitlab.com/gitlab-org/cli/commands/mr/update"
-	mrViewCmd "gitlab.com/gitlab-org/cli/commands/mr/view"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	mrApproveCmd "gitlab.com/khulnasoft-org/cli/commands/mr/approve"
+	mrApproversCmd "gitlab.com/khulnasoft-org/cli/commands/mr/approvers"
+	mrCheckoutCmd "gitlab.com/khulnasoft-org/cli/commands/mr/checkout"
+	mrCloseCmd "gitlab.com/khulnasoft-org/cli/commands/mr/close"
+	mrCreateCmd "gitlab.com/khulnasoft-org/cli/commands/mr/create"
+	mrDeleteCmd "gitlab.com/khulnasoft-org/cli/commands/mr/delete"
+	mrDiffCmd "gitlab.com/khulnasoft-org/cli/commands/mr/diff"
+	mrForCmd "gitlab.com/khulnasoft-org/cli/commands/mr/for"
+	mrIssuesCmd "gitlab.com/khulnasoft-org/cli/commands/mr/issues"
+	mrListCmd "gitlab.com/khulnasoft-org/cli/commands/mr/list"
+	mrMergeCmd "gitlab.com/khulnasoft-org/cli/commands/mr/merge"
+	mrNoteCmd "gitlab.com/khulnasoft-org/cli/commands/mr/note"
+	mrRebaseCmd "gitlab.com/khulnasoft-org/cli/commands/mr/rebase"
+	mrReopenCmd "gitlab.com/khulnasoft-org/cli/commands/mr/reopen"
+	mrRevokeCmd "gitlab.com/khulnasoft-org/cli/commands/mr/revoke"
+	mrSubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/mr/subscribe"
+	mrTodoCmd "gitlab.com/khulnasoft-org/cli/commands/mr/todo"
+	mrUnsubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/mr/unsubscribe"
+	mrUpdateCmd "gitlab.com/khulnasoft-org/cli/commands/mr/update"
+	mrViewCmd "gitlab.com/khulnasoft-org/cli/commands/mr/view"
 
 	"github.com/spf13/cobra"
 )
@@ -33,9 +33,9 @@ func NewCmdMR(f *cmdutils.Factory) *cobra.Command {
 		Short: `Create, view, and manage merge requests.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			glab mr create --fill --label bugfix
-			glab mr merge 123
-			glab mr note -m "needs to do X before it can be merged" branch-foo
+			ksoft mr create --fill --label bugfix
+			ksoft mr merge 123
+			ksoft mr note -m "needs to do X before it can be merged" branch-foo
 		`),
 		Annotations: map[string]string{
 			"help:arguments": heredoc.Doc(`

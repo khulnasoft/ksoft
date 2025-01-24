@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/spf13/cobra"
 )
@@ -29,7 +29,7 @@ func NewCmdCompletion(io *iostreams.IOStreams) *cobra.Command {
 		To load completions in your current shell session:
 
 		%[2]splaintext
-		source <(glab completion -s bash)
+		source <(ksoft completion -s bash)
 		%[2]s
 
 		To load completions for every new session, run this command one time:
@@ -37,13 +37,13 @@ func NewCmdCompletion(io *iostreams.IOStreams) *cobra.Command {
 		#### Linux
 
 		%[2]splaintext
-		glab completion -s bash > /etc/bash_completion.d/glab
+		ksoft completion -s bash > /etc/bash_completion.d/ksoft
 		%[2]s
 
 		#### macOS
 
 		%[2]splaintext
-		glab completion -s bash > /usr/local/etc/bash_completion.d/glab
+		ksoft completion -s bash > /usr/local/etc/bash_completion.d/ksoft
 		%[2]s
 
 		### Zsh
@@ -58,7 +58,7 @@ func NewCmdCompletion(io *iostreams.IOStreams) *cobra.Command {
 		To load completions in your current shell session:
 
 		%[2]splaintext
-		source <(glab completion -s zsh); compdef _glab glab
+		source <(ksoft completion -s zsh); compdef _ksoft ksoft
 		%[2]s
 
 		To load completions for every new session, run this command one time:
@@ -66,7 +66,7 @@ func NewCmdCompletion(io *iostreams.IOStreams) *cobra.Command {
 		#### Linux
 
 		%[2]splaintext
-		glab completion -s zsh > "${fpath[1]}/_glab"
+		ksoft completion -s zsh > "${fpath[1]}/_ksoft"
 		%[2]s
 
 		#### macOS
@@ -74,23 +74,23 @@ func NewCmdCompletion(io *iostreams.IOStreams) *cobra.Command {
 		For older versions of macOS, you might need this command:
 
 		%[2]splaintext
-		glab completion -s zsh > /usr/local/share/zsh/site-functions/_glab
+		ksoft completion -s zsh > /usr/local/share/zsh/site-functions/_ksoft
 		%[2]s
 
-		The Homebrew version of glab should install completions automatically.
+		The Homebrew version of ksoft should install completions automatically.
 
 		### fish
 
 		To load completions in your current shell session:
 
 		%[2]splaintext
-		glab completion -s fish | source
+		ksoft completion -s fish | source
 		%[2]s
 
 		To load completions for every new session, run this command one time:
 
 		%[2]splaintext
-		glab completion -s fish > ~/.config/fish/completions/glab.fish
+		ksoft completion -s fish > ~/.config/fish/completions/ksoft.fish
 		%[2]s
 
 		### PowerShell
@@ -98,13 +98,13 @@ func NewCmdCompletion(io *iostreams.IOStreams) *cobra.Command {
 		To load completions in your current shell session:
 
 		%[2]splaintext
-		glab completion -s powershell | Out-String | Invoke-Expression
+		ksoft completion -s powershell | Out-String | Invoke-Expression
 		%[2]s
 
 		To load completions for every new session, add the output of the above command
 		to your PowerShell profile.
 
-		When installing glab through a package manager, however, you might not need
+		When installing ksoft through a package manager, however, you might not need
 		more shell configuration to support completions.
 		For Homebrew, see [brew shell completion](https://docs.brew.sh/Shell-Completion)
 		`, "`", "```"),

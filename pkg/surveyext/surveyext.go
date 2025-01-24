@@ -1,5 +1,5 @@
 // this is a wrapper for https://github.com/AlecAivazis/survey package but with
-// additional extensions and customizations for glab
+// additional extensions and customizations for ksoft
 // adapted from https://github.com/cli/cli/blob/trunk/pkg/surveyext/editor.go
 package surveyext
 
@@ -14,7 +14,7 @@ import (
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/AlecAivazis/survey/v2/terminal"
 	"github.com/kballard/go-shellquote"
-	"gitlab.com/gitlab-org/cli/pkg/execext"
+	"gitlab.com/khulnasoft-org/cli/pkg/execext"
 )
 
 var (
@@ -41,13 +41,13 @@ func init() {
 }
 
 // EXTENDED to enable different prompting behavior
-type GLabEditor struct {
+type KSoftEditor struct {
 	*survey.Editor
 	EditorCommand string
 	BlankAllowed  bool
 }
 
-func (e *GLabEditor) editorCommand() string {
+func (e *KSoftEditor) editorCommand() string {
 	if e.EditorCommand == "" {
 		return defaultEditor
 	}
@@ -80,7 +80,7 @@ type EditorTemplateData struct {
 }
 
 // EXTENDED to augment prompt text and keypress handling
-func (e *GLabEditor) prompt(initialValue string, config *survey.PromptConfig) (interface{}, error) {
+func (e *KSoftEditor) prompt(initialValue string, config *survey.PromptConfig) (interface{}, error) {
 	err := e.Render(
 		EditorQuestionTemplate,
 		// EXTENDED to support printing editor in prompt and BlankAllowed
@@ -162,7 +162,7 @@ func (e *GLabEditor) prompt(initialValue string, config *survey.PromptConfig) (i
 }
 
 // EXTENDED This is straight copypasta from survey to get our overridden prompt called.;
-func (e *GLabEditor) Prompt(config *survey.PromptConfig) (interface{}, error) {
+func (e *KSoftEditor) Prompt(config *survey.PromptConfig) (interface{}, error) {
 	initialValue := ""
 	if e.Default != "" && e.AppendDefault {
 		initialValue = e.Default

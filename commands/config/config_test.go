@@ -4,13 +4,13 @@ import (
 	"errors"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 type configStub map[string]string

@@ -2,18 +2,18 @@ package issue
 
 import (
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	issueBoardCmd "gitlab.com/gitlab-org/cli/commands/issue/board"
-	issueCloseCmd "gitlab.com/gitlab-org/cli/commands/issue/close"
-	issueCreateCmd "gitlab.com/gitlab-org/cli/commands/issue/create"
-	issueDeleteCmd "gitlab.com/gitlab-org/cli/commands/issue/delete"
-	issueListCmd "gitlab.com/gitlab-org/cli/commands/issue/list"
-	issueNoteCmd "gitlab.com/gitlab-org/cli/commands/issue/note"
-	issueReopenCmd "gitlab.com/gitlab-org/cli/commands/issue/reopen"
-	issueSubscribeCmd "gitlab.com/gitlab-org/cli/commands/issue/subscribe"
-	issueUnsubscribeCmd "gitlab.com/gitlab-org/cli/commands/issue/unsubscribe"
-	issueUpdateCmd "gitlab.com/gitlab-org/cli/commands/issue/update"
-	issueViewCmd "gitlab.com/gitlab-org/cli/commands/issue/view"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	issueBoardCmd "gitlab.com/khulnasoft-org/cli/commands/issue/board"
+	issueCloseCmd "gitlab.com/khulnasoft-org/cli/commands/issue/close"
+	issueCreateCmd "gitlab.com/khulnasoft-org/cli/commands/issue/create"
+	issueDeleteCmd "gitlab.com/khulnasoft-org/cli/commands/issue/delete"
+	issueListCmd "gitlab.com/khulnasoft-org/cli/commands/issue/list"
+	issueNoteCmd "gitlab.com/khulnasoft-org/cli/commands/issue/note"
+	issueReopenCmd "gitlab.com/khulnasoft-org/cli/commands/issue/reopen"
+	issueSubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/issue/subscribe"
+	issueUnsubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/issue/unsubscribe"
+	issueUpdateCmd "gitlab.com/khulnasoft-org/cli/commands/issue/update"
+	issueViewCmd "gitlab.com/khulnasoft-org/cli/commands/issue/view"
 
 	"github.com/spf13/cobra"
 )
@@ -21,13 +21,13 @@ import (
 func NewCmdIssue(f *cmdutils.Factory) *cobra.Command {
 	issueCmd := &cobra.Command{
 		Use:   "issue [command] [flags]",
-		Short: `Work with GitLab issues.`,
+		Short: `Work with KhulnaSoft issues.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			glab issue list
-			glab issue create --label --confidential
-			glab issue view --web 123
-			glab issue note -m "closing because !123 was merged" <issue number>
+			ksoft issue list
+			ksoft issue create --label --confidential
+			ksoft issue view --web 123
+			ksoft issue note -m "closing because !123 was merged" <issue number>
 		`),
 		Annotations: map[string]string{
 			"help:arguments": heredoc.Doc(`

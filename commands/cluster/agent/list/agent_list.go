@@ -3,19 +3,19 @@ package list
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cluster/agent/agentutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cluster/agent/agentutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdAgentList(f *cmdutils.Factory) *cobra.Command {
 	agentListCmd := &cobra.Command{
 		Use:     "list [flags]",
-		Short:   `List GitLab Agents for Kubernetes in a project.`,
+		Short:   `List KhulnaSoft Agents for Kubernetes in a project.`,
 		Long:    ``,
 		Aliases: []string{"ls"},
 		Args:    cobra.MaximumNArgs(3),

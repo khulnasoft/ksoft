@@ -79,7 +79,7 @@ func TestNormalizeHostname(t *testing.T) {
 		want string
 	}{
 		{
-			host: "GitLab.com",
+			host: "KhulnaSoft.com",
 			want: "gitlab.com",
 		},
 		{

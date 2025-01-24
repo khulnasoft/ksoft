@@ -2,9 +2,9 @@ package rebase
 
 import (
 	"github.com/MakeNowJust/heredoc/v2"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
 )
@@ -23,13 +23,13 @@ func NewCmdRebase(f *cmdutils.Factory) *cobra.Command {
 		Long: heredoc.Doc(`If you don't have permission to push to the merge request's source branch, you'll get a 403 Forbidden response.
 		`),
 		Example: heredoc.Doc(`
-			$ glab mr rebase 123
+			$ ksoft mr rebase 123
 
 			# Get from current branch
-			$ glab mr rebase
+			$ ksoft mr rebase
 
-			$ glab mr rebase branch
-			$ glab mr rebase branch --skip-ci
+			$ ksoft mr rebase branch
+			$ ksoft mr rebase branch --skip-ci
 		`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

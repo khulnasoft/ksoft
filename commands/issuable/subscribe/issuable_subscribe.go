@@ -6,10 +6,10 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
 )
 
 var subscribingMessage = map[issuable.IssueType]string{
@@ -30,9 +30,9 @@ func NewCmdSubscribe(f *cmdutils.Factory, issueType issuable.IssueType) *cobra.C
 		Long:    ``,
 		Aliases: []string{"sub"},
 		Example: heredoc.Doc(fmt.Sprintf(`
-			glab %[1]s subscribe 123
-			glab %[1]s sub 123
-			glab %[1]s subscribe https://gitlab.com/OWNER/REPO/-/%[2]s
+			ksoft %[1]s subscribe 123
+			ksoft %[1]s sub 123
+			ksoft %[1]s subscribe https://gitlab.com/OWNER/REPO/-/%[2]s
 		`, issueType, examplePath)),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

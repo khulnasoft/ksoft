@@ -3,10 +3,10 @@ package todo
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
 )

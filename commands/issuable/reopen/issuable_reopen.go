@@ -4,13 +4,13 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 var (
@@ -43,9 +43,9 @@ func NewCmdReopen(f *cmdutils.Factory, issueType issuable.IssueType) *cobra.Comm
 		Long:    ``,
 		Aliases: []string{"open"},
 		Example: heredoc.Doc(fmt.Sprintf(`
-			glab %[1]s reopen 123
-			glab %[1]s open 123
-			glab %[1]s reopen https://gitlab.com/NAMESPACE/REPO/-/%s
+			ksoft %[1]s reopen 123
+			ksoft %[1]s open 123
+			ksoft %[1]s reopen https://gitlab.com/NAMESPACE/REPO/-/%s
 		`, issueType, examplePath)),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

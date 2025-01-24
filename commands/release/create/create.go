@@ -10,25 +10,25 @@ import (
 	"strings"
 	"time"
 
-	catalog "gitlab.com/gitlab-org/cli/commands/release/create/catalog"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils/upload"
+	catalog "gitlab.com/khulnasoft-org/cli/commands/release/create/catalog"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils/upload"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/pkg/surveyext"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/surveyext"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 type CreateOpts struct {
@@ -66,13 +66,13 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "create <tag> [<files>...]",
-		Short: "Create a new GitLab release, or update an existing one.",
-		Long: heredoc.Docf(`Create a new release, or update an existing GitLab release, for a repository. Requires the Developer role or higher.
+		Short: "Create a new KhulnaSoft release, or update an existing one.",
+		Long: heredoc.Docf(`Create a new release, or update an existing KhulnaSoft release, for a repository. Requires the Developer role or higher.
 
 		An existing release is updated with the new information you provide.
 
 		To create a release from an annotated Git tag, first create one locally with
-		Git, push the tag to GitLab, then run this command.
+		Git, push the tag to KhulnaSoft, then run this command.
 
 		If the Git tag you specify doesn't exist, the release is created
 		from the latest state of the default branch, and tagged with the tag name you specify.
@@ -84,28 +84,28 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 		Args: cmdutils.MinimumArgs(1, "no tag name provided."),
 		Example: heredoc.Docf(`
 			# Create a release interactively
-			$ glab release create v1.0.1
+			$ ksoft release create v1.0.1
 
 			# Create a release non-interactively by specifying a note
-			$ glab release create v1.0.1 --notes "bugfix release"
+			$ ksoft release create v1.0.1 --notes "bugfix release"
 
 			# Use release notes from a file
-			$ glab release create v1.0.1 -F changelog.md
+			$ ksoft release create v1.0.1 -F changelog.md
 
 			# Upload a release asset with a display name (type will default to 'other')
-			$ glab release create v1.0.1 '/path/to/asset.zip#My display label'
+			$ ksoft release create v1.0.1 '/path/to/asset.zip#My display label'
 
 			# Upload a release asset with a display name and type
-			$ glab release create v1.0.1 '/path/to/asset.png#My display label#image'
+			$ ksoft release create v1.0.1 '/path/to/asset.png#My display label#image'
 
 			# Upload all assets in a specified folder (types default to 'other')
-			$ glab release create v1.0.1 ./dist/*
+			$ ksoft release create v1.0.1 ./dist/*
 
 			# Upload all tarballs in a specified folder (types default to 'other')
-			$ glab release create v1.0.1 ./dist/*.tar.gz
+			$ ksoft release create v1.0.1 ./dist/*.tar.gz
 
 			# Create a release with assets specified as JSON object
-			$ glab release create v1.0.1 --assets-links='
+			$ ksoft release create v1.0.1 --assets-links='
 			  [
 			    {
 			      "name": "Asset1",
@@ -115,16 +115,16 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 			    }
 			  ]'
 
-			# [EXPERIMENTAL] Create a release and publish it to the GitLab CI/CD catalog
+			# [EXPERIMENTAL] Create a release and publish it to the KhulnaSoft CI/CD catalog
 			# Requires the feature flag %[1]sci_release_cli_catalog_publish_option%[1]s to be enabled
-			# for this project in your GitLab instance. Do NOT run this manually. Use it as part
+			# for this project in your KhulnaSoft instance. Do NOT run this manually. Use it as part
 			# of a CI/CD pipeline with the "release" keyword:
 			#
 			# - The API endpoint accepts only "CI_JOB_TOKEN" as the authentication token.
 			# - It retrieves components from the current repository by searching for
 			#   %[1]syml%[1]s files within the "templates" directory and its subdirectories.
 			# - It fails if the feature flag %[1]sci_release_cli_catalog_publish_option%[1]s
-			#   is not enabled for this project in your GitLab instance.
+			#   is not enabled for this project in your KhulnaSoft instance.
 
 			# Components can be defined:
 
@@ -133,7 +133,7 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 			#   for components that bundle together multiple related files. For example,
 			#   %[1]stemplates/secret-detection/template.yml%[1]s.
 
-			$ glab release create v1.0.1 --publish-to-catalog
+			$ ksoft release create v1.0.1 --publish-to-catalog
 `, "`"),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error
@@ -186,7 +186,7 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 	cmd.Flags().StringVarP(&opts.ReleasedAt, "released-at", "D", "", "The 'date' when the release was ready. Defaults to the current datetime. Expects ISO 8601 format (2019-03-15T08:00:00Z).")
 	cmd.Flags().StringSliceVarP(&opts.Milestone, "milestone", "m", []string{}, "The title of each milestone the release is associated with.")
 	cmd.Flags().StringVarP(&opts.AssetLinksAsJson, "assets-links", "a", "", "'JSON' string representation of assets links, like `--assets-links='[{\"name\": \"Asset1\", \"url\":\"https://<domain>/some/location/1\", \"link_type\": \"other\", \"direct_asset_path\": \"path/to/file\"}]'.`")
-	cmd.Flags().BoolVar(&opts.PublishToCatalog, "publish-to-catalog", false, "[EXPERIMENTAL] Publish the release to the GitLab CI/CD catalog.")
+	cmd.Flags().BoolVar(&opts.PublishToCatalog, "publish-to-catalog", false, "[EXPERIMENTAL] Publish the release to the KhulnaSoft CI/CD catalog.")
 	cmd.Flags().BoolVar(&opts.NoUpdate, "no-update", false, "Prevent updating the existing release.")
 	cmd.Flags().BoolVar(&opts.NoCloseMilestone, "no-close-milestone", false, "Prevent closing milestones after creating the release.")
 
@@ -432,7 +432,7 @@ func createRun(opts *CreateOpts) error {
 	if opts.PublishToCatalog {
 		err = catalog.Publish(opts.IO, client, repo.FullName(), release.TagName)
 		if err != nil {
-			return cmdutils.WrapError(err, "failed to publish the release to the GitLab CI/CD catalog.")
+			return cmdutils.WrapError(err, "failed to publish the release to the KhulnaSoft CI/CD catalog.")
 		}
 	}
 

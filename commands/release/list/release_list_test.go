@@ -6,18 +6,18 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/google/shlex"
 
-	"gitlab.com/gitlab-org/cli/api"
-	cmdTestUtils "gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	cmdTestUtils "gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/acarl005/stripansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func TestNewCmdReleaseList(t *testing.T) {
@@ -97,9 +97,9 @@ func TestNewCmdReleaseList(t *testing.T) {
 		{
 			name:    "releases list on custom repo",
 			wantErr: false,
-			args:    "-R profclems/glab",
+			args:    "-R profclems/ksoft",
 			stdOutFunc: func(t *testing.T, out string) {
-				assert.Contains(t, out, "Showing 1 release on profclems/glab")
+				assert.Contains(t, out, "Showing 1 release on profclems/ksoft")
 			},
 		},
 		{

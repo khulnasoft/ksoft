@@ -4,15 +4,15 @@ import (
 	"errors"
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/variable/variableutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/variable/variableutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 )
 
 type SetOpts struct {
@@ -41,13 +41,13 @@ func NewCmdSet(f *cmdutils.Factory, runE func(opts *SetOpts) error) *cobra.Comma
 		Aliases: []string{"new", "create"},
 		Args:    cobra.RangeArgs(1, 2),
 		Example: heredoc.Doc(`
-			glab variable set WITH_ARG "some value"
-			glab variable set FROM_FLAG -v "some value"
-			glab variable set FROM_ENV_WITH_ARG "${ENV_VAR}"
-			glab variable set FROM_ENV_WITH_FLAG -v"${ENV_VAR}"
-			glab variable set FROM_FILE < secret.txt
-			cat file.txt | glab variable set SERVER_TOKEN
-			cat token.txt | glab variable set GROUP_TOKEN -g mygroup --scope=prod
+			ksoft variable set WITH_ARG "some value"
+			ksoft variable set FROM_FLAG -v "some value"
+			ksoft variable set FROM_ENV_WITH_ARG "${ENV_VAR}"
+			ksoft variable set FROM_ENV_WITH_FLAG -v"${ENV_VAR}"
+			ksoft variable set FROM_FILE < secret.txt
+			cat file.txt | ksoft variable set SERVER_TOKEN
+			cat token.txt | ksoft variable set GROUP_TOKEN -g mygroup --scope=prod
 		`),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {
 			// Supports repo override

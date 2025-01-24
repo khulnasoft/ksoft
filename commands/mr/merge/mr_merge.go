@@ -6,18 +6,18 @@ import (
 	"net/http"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/pkg/surveyext"
+	"gitlab.com/khulnasoft-org/cli/pkg/surveyext"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/avast/retry-go/v4"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 type MRMergeMethod int
@@ -53,11 +53,11 @@ func NewCmdMerge(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"accept"},
 		Example: heredoc.Doc(`
-			$ glab mr merge 235
-			$ glab mr accept 235
+			$ ksoft mr merge 235
+			$ ksoft mr accept 235
 
 			# Finds open merge request from current branch
-			$ glab mr merge
+			$ ksoft mr merge
 		`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -198,10 +198,10 @@ func NewCmdMerge(f *cmdutils.Factory) *cobra.Command {
 					// `406` is the documented status code we will receive if the
 					// branch cannot be merged, this will catch situations where
 					// there are actually conflicts in the branch instead of just
-					// the situation we want to workaround (GitLab thinking branch
+					// the situation we want to workaround (KhulnaSoft thinking branch
 					// is not mergeable right after a rebase), but we want to catch
 					// situations where the user rebased via external sources like
-					// the WebUI or running `glab rebase` before trying to merge
+					// the WebUI or running `ksoft rebase` before trying to merge
 					if resp.StatusCode == http.StatusNotAcceptable {
 						return err
 					}
@@ -294,13 +294,13 @@ func mergeMethodSurvey() (MRMergeMethod, error) {
 func confirmSurvey(allowEditMsg bool) (cmdutils.Action, error) {
 	const (
 		submitLabel        = "Submit"
-		editCommitMsgLabel = "Edit commit message"
+		editCommitMskSoftel = "Edit commit message"
 		cancelLabel        = "Cancel"
 	)
 
 	options := []string{submitLabel}
 	if allowEditMsg {
-		options = append(options, editCommitMsgLabel)
+		options = append(options, editCommitMskSoftel)
 	}
 	options = append(options, cancelLabel)
 
@@ -317,7 +317,7 @@ func confirmSurvey(allowEditMsg bool) (cmdutils.Action, error) {
 	switch result {
 	case submitLabel:
 		return cmdutils.SubmitAction, nil
-	case editCommitMsgLabel:
+	case editCommitMskSoftel:
 		return cmdutils.EditCommitMessageAction, nil
 	default:
 		return cmdutils.CancelAction, nil

@@ -3,8 +3,8 @@ package snippet
 import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/snippet/create"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/snippet/create"
 )
 
 func NewCmdSnippet(f *cmdutils.Factory) *cobra.Command {
@@ -13,7 +13,7 @@ func NewCmdSnippet(f *cmdutils.Factory) *cobra.Command {
 		Short: `Create, view and manage snippets.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			glab snippet create --title "Title of the snippet" --filename "main.go"
+			ksoft snippet create --title "Title of the snippet" --filename "main.go"
 		`),
 		Annotations: map[string]string{
 			"help:arguments": heredoc.Doc(`

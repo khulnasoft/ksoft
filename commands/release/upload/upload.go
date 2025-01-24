@@ -9,13 +9,13 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils/upload"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils/upload"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type UploadOpts struct {
@@ -39,8 +39,8 @@ func NewCmdUpload(f *cmdutils.Factory) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "upload <tag> [<files>...]",
-		Short: "Upload release asset files or links to a GitLab release.",
-		Long: heredoc.Doc(`Upload release assets to a GitLab release.
+		Short: "Upload release asset files or links to a KhulnaSoft release.",
+		Long: heredoc.Doc(`Upload release assets to a KhulnaSoft release.
 
 		Define the display name by appending '#' after the filename.
 		The link type comes after the display name, like this: 'myfile.tar.gz#My display name#package'
@@ -58,19 +58,19 @@ func NewCmdUpload(f *cmdutils.Factory) *cobra.Command {
 		}(),
 		Example: heredoc.Doc(`
 			# Upload a release asset with a display name. 'Type' defaults to 'other'.
-			$ glab release upload v1.0.1 '/path/to/asset.zip#My display label'
+			$ ksoft release upload v1.0.1 '/path/to/asset.zip#My display label'
 
 			# Upload a release asset with a display name and type.
-			$ glab release upload v1.0.1 '/path/to/asset.png#My display label#image'
+			$ ksoft release upload v1.0.1 '/path/to/asset.png#My display label#image'
 
 			# Upload all assets in a specified folder. 'Type' defaults to 'other'.
-			$ glab release upload v1.0.1 ./dist/*
+			$ ksoft release upload v1.0.1 ./dist/*
 
 			# Upload all tarballs in a specified folder. 'Type' defaults to 'other'.
-			$ glab release upload v1.0.1 ./dist/*.tar.gz
+			$ ksoft release upload v1.0.1 ./dist/*.tar.gz
 
 			# Upload release assets links specified as JSON string
-			$ glab release upload v1.0.1 --assets-links='
+			$ ksoft release upload v1.0.1 --assets-links='
 			  [
 			    {
 			      "name": "Asset1",
@@ -135,7 +135,7 @@ func uploadRun(opts *UploadOpts) error {
 	release, resp, err := client.Releases.GetRelease(repo.FullName(), opts.TagName)
 	if err != nil {
 		if resp != nil && (resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusForbidden) {
-			return cmdutils.WrapError(err, "release does not exist. Create a new release with `glab release create "+opts.TagName+"`.")
+			return cmdutils.WrapError(err, "release does not exist. Create a new release with `ksoft release create "+opts.TagName+"`.")
 		}
 		return cmdutils.WrapError(err, "failed to fetch release.")
 	}

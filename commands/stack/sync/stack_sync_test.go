@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 	"go.uber.org/mock/gomock"
 )
 
@@ -186,7 +186,7 @@ func Test_stackSync(t *testing.T) {
 
 			ios, f, opts := setupTestFactory(fakeHTTP)
 
-			err := git.SetConfig("glab.currentstack", tc.args.stack.title)
+			err := git.SetConfig("ksoft.currentstack", tc.args.stack.title)
 			require.NoError(t, err)
 
 			createStack(t, tc.args.stack.title, tc.args.stack.refs)

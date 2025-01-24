@@ -7,10 +7,10 @@ import (
 	"runtime"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -57,7 +57,7 @@ func Test_lintRun(t *testing.T) {
 			testFile:         ".gitlab.ci.yaml",
 			StdOut:           "",
 			wantErr:          true,
-			errMsg:           "You must be in a GitLab project repository for this action.\nError: no base repo present",
+			errMsg:           "You must be in a KhulnaSoft project repository for this action.\nError: no base repo present",
 			showHaveBaseRepo: false,
 			httpMocks:        []httpMock{},
 		},

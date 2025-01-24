@@ -4,13 +4,13 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
 )
 
 type Options struct {
@@ -40,7 +40,7 @@ func NewCmdList(f *cmdutils.Factory) *cobra.Command {
 		Use:   "list",
 		Short: `Get list of repositories.`,
 		Example: heredoc.Doc(`
-	glab repo list
+	ksoft repo list
 	`),
 		Args:    cobra.ExactArgs(0),
 		Aliases: []string{"ls"},

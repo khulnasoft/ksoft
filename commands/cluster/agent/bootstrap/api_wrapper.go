@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"slices"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	glab_api "gitlab.com/gitlab-org/cli/api"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	ksoft_api "gitlab.com/khulnasoft-org/cli/api"
 	"gopkg.in/yaml.v3"
 )
 
@@ -23,7 +23,7 @@ type apiWrapper struct {
 }
 
 func (a *apiWrapper) GetDefaultBranch() (string, error) {
-	project, err := glab_api.GetProject(a.client, a.projectID)
+	project, err := ksoft_api.GetProject(a.client, a.projectID)
 	if err != nil {
 		return "", err
 	}
@@ -31,11 +31,11 @@ func (a *apiWrapper) GetDefaultBranch() (string, error) {
 }
 
 func (a *apiWrapper) GetAgentByName(name string) (*gitlab.Agent, error) {
-	return glab_api.GetAgentByName(a.client, a.projectID, name)
+	return ksoft_api.GetAgentByName(a.client, a.projectID, name)
 }
 
 func (a *apiWrapper) RegisterAgent(name string) (*gitlab.Agent, error) {
-	return glab_api.RegisterAgent(a.client, a.projectID, name)
+	return ksoft_api.RegisterAgent(a.client, a.projectID, name)
 }
 
 type agentConfig struct {
@@ -57,13 +57,13 @@ type agentConfigProject struct {
 
 func (a *apiWrapper) ConfigureAgent(agent *gitlab.Agent, branch string) error {
 	configPath := fmt.Sprintf(".gitlab/agents/%s/config.yaml", agent.Name)
-	file, err := glab_api.GetFile(a.client, a.projectID, configPath, branch)
-	if err != nil && !glab_api.Is404(err) {
+	file, err := ksoft_api.GetFile(a.client, a.projectID, configPath, branch)
+	if err != nil && !ksoft_api.Is404(err) {
 		return err
 	}
 
 	cfg := agentConfig{}
-	if glab_api.Is404(err) {
+	if ksoft_api.Is404(err) {
 		cfg.UserAccess = &agentConfigUserAccess{
 			AccessAs: &agentConfigAccessAs{Agent: struct{}{}},
 			Projects: []*agentConfigProject{
@@ -78,7 +78,7 @@ func (a *apiWrapper) ConfigureAgent(agent *gitlab.Agent, branch string) error {
 			return err
 		}
 
-		return glab_api.CreateFile(a.client, a.projectID, configPath, configuredContent, branch)
+		return ksoft_api.CreateFile(a.client, a.projectID, configPath, configuredContent, branch)
 	} else {
 		content, err := base64.StdEncoding.DecodeString(file.Content)
 		if err != nil {
@@ -105,7 +105,7 @@ func (a *apiWrapper) ConfigureAgent(agent *gitlab.Agent, branch string) error {
 			return err
 		}
 
-		return glab_api.UpdateFile(a.client, a.projectID, configPath, configuredContent, branch)
+		return ksoft_api.UpdateFile(a.client, a.projectID, configPath, configuredContent, branch)
 	}
 }
 
@@ -135,22 +135,22 @@ func (a *apiWrapper) ConfigureEnvironment(agentID int, name string, kubernetesNa
 }
 
 func (a *apiWrapper) CreateAgentToken(agentID int) (*gitlab.AgentToken, error) {
-	token, _, err := glab_api.CreateAgentToken(a.client, a.projectID, agentID, true)
+	token, _, err := ksoft_api.CreateAgentToken(a.client, a.projectID, agentID, true)
 	return token, err
 }
 
 func (a *apiWrapper) SyncFile(f file, branch string) error {
-	return glab_api.SyncFile(a.client, a.projectID, f.path, f.content, branch)
+	return ksoft_api.SyncFile(a.client, a.projectID, f.path, f.content, branch)
 }
 
 func (a *apiWrapper) GetKASAddress() (string, error) {
-	metadata, err := glab_api.GetMetadata(a.client)
+	metadata, err := ksoft_api.GetMetadata(a.client)
 	if err != nil {
 		return "", err
 	}
 
 	if !metadata.KAS.Enabled {
-		return "", errors.New("KAS is not configured in this GitLab instance. Please contact your administrator.")
+		return "", errors.New("KAS is not configured in this KhulnaSoft instance. Please contact your administrator.")
 	}
 
 	return metadata.KAS.ExternalURL, nil
@@ -163,7 +163,7 @@ func (a *apiWrapper) getEnvironmentByName(name string) (*gitlab.Environment, err
 
 	envs, _, err := a.client.Environments.ListEnvironments(a.projectID, opts)
 	if err != nil {
-		if glab_api.Is404(err) {
+		if ksoft_api.Is404(err) {
 			return nil, nil
 		}
 		return nil, err

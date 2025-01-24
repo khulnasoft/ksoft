@@ -12,7 +12,7 @@ import (
 	"regexp"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
 )
 
 const DefaultRemote = "origin"
@@ -411,7 +411,7 @@ func Remotes() (RemoteSet, error) {
 	remotes := parseRemotes(list)
 
 	// this is affected by SetRemoteResolution
-	remoteCmd := exec.Command("git", "config", "--get-regexp", `^remote\..*\.glab-resolved$`)
+	remoteCmd := exec.Command("git", "config", "--get-regexp", `^remote\..*\.ksoft-resolved$`)
 	output, _ := run.PrepareCmd(remoteCmd).Output()
 	for _, l := range outputLines(output) {
 		parts := strings.SplitN(l, " ", 2)
@@ -502,7 +502,7 @@ func AddRemote(name, u string) (*Remote, error) {
 }
 
 var SetRemoteResolution = func(name, resolution string) error {
-	return SetRemoteConfig(name, "glab-resolved", resolution)
+	return SetRemoteConfig(name, "ksoft-resolved", resolution)
 }
 
 func SetRemoteConfig(remote, key, value string) error {

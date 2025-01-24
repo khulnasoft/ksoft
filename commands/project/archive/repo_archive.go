@@ -11,8 +11,8 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/dustin/go-humanize"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 func NewCmdArchive(f *cmdutils.Factory) *cobra.Command {
@@ -20,16 +20,16 @@ func NewCmdArchive(f *cmdutils.Factory) *cobra.Command {
 		Use:   "archive <command> [flags]",
 		Short: `Get an archive of the repository.`,
 		Example: heredoc.Doc(`
-	$ glab repo archive profclems/glab
+	$ ksoft repo archive profclems/ksoft
 
 	# Downloads zip file of current repository
-	$ glab repo archive
+	$ ksoft repo archive
 
 	# Downloads repo zip file into mydirectory
-	$ glab repo archive profclems/glab mydirectory
+	$ ksoft repo archive profclems/ksoft mydirectory
 
 	# Finds repo for current user and download in ZIP format
-	$ glab repo archive profclems/glab --format=zip
+	$ ksoft repo archive profclems/ksoft --format=zip
 	`),
 		Long: heredoc.Doc(`
 	Clone supports these shorthand references:

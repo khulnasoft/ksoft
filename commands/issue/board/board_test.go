@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func TestNewCmdBoard(t *testing.T) {
@@ -18,5 +18,5 @@ func TestNewCmdBoard(t *testing.T) {
 
 	out := test.ReturnBuffer(old, r, w)
 
-	assert.Contains(t, out, "Work with GitLab Issue Boards in the given project.\n")
+	assert.Contains(t, out, "Work with KhulnaSoft Issue Boards in the given project.\n")
 }

@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
@@ -20,8 +20,8 @@ func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
 		Short: `Update issue`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-	glab issue update 42 --label ui,ux
-	glab issue update 42 --unlabel working
+	ksoft issue update 42 --label ui,ux
+	ksoft issue update 42 --unlabel working
 	`),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

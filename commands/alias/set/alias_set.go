@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/google/shlex"
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 type SetOptions struct {
@@ -56,17 +56,17 @@ func NewCmdSet(f *cmdutils.Factory, runF func(*SetOptions) error) *cobra.Command
 		- Always use quotation marks when defining a command, as in the examples.
 		`),
 		Example: heredoc.Doc(`
-		$ glab alias set mrv 'mr view'
-		$ glab mrv -w 123
-		# glab mr view -w 123
+		$ ksoft alias set mrv 'mr view'
+		$ ksoft mrv -w 123
+		# ksoft mr view -w 123
 
-		$ glab alias set createissue 'glab create issue --title "$1"'
-		$ glab createissue "My Issue" --description "Something is broken."
-		# => glab create issue --title "My Issue" --description "Something is broken."
+		$ ksoft alias set createissue 'ksoft create issue --title "$1"'
+		$ ksoft createissue "My Issue" --description "Something is broken."
+		# => ksoft create issue --title "My Issue" --description "Something is broken."
 
-		$ glab alias set --shell igrep 'glab issue list --assignee="$1" | grep $2'
-		$ glab igrep user foo
-		# glab issue list --assignee="user" | grep "foo"
+		$ ksoft alias set --shell igrep 'ksoft issue list --assignee="$1" | grep $2'
+		$ ksoft igrep user foo
+		# ksoft issue list --assignee="user" | grep "foo"
 	`),
 		Args: cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -109,11 +109,11 @@ func setRun(cmd *cobra.Command, opts *SetOptions) error {
 	isShell = strings.HasPrefix(expansion, "!")
 
 	if validCommand(opts.RootCmd, opts.Name) {
-		return fmt.Errorf("could not create alias: %q is already a glab command.", opts.Name)
+		return fmt.Errorf("could not create alias: %q is already a ksoft command.", opts.Name)
 	}
 
 	if !isShell && !validCommand(opts.RootCmd, expansion) {
-		return fmt.Errorf("could not create alias: %s does not correspond to a glab command.", expansion)
+		return fmt.Errorf("could not create alias: %s does not correspond to a ksoft command.", expansion)
 	}
 
 	successMsg := fmt.Sprintf("%s Added alias.", c.Green("✓"))

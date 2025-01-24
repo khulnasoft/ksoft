@@ -10,22 +10,22 @@ import (
 	"strconv"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/mgutz/ansi"
 
 	surveyCore "github.com/AlecAivazis/survey/v2/core"
-	"gitlab.com/gitlab-org/cli/commands"
-	"gitlab.com/gitlab-org/cli/commands/alias/expand"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/help"
-	"gitlab.com/gitlab-org/cli/commands/update"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/commands"
+	"gitlab.com/khulnasoft-org/cli/commands/alias/expand"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/help"
+	"gitlab.com/khulnasoft-org/cli/commands/update"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/spf13/cobra"
 )
@@ -89,7 +89,7 @@ func main() {
 		debug = debugModeCfg == "true" || debugModeCfg == "1"
 	}
 
-	if pager, _ := cfg.Get("", "glab_pager"); pager != "" {
+	if pager, _ := cfg.Get("", "ksoft_pager"); pager != "" {
 		cmdFactory.IO.SetPager(pager)
 	}
 

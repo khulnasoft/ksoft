@@ -1,16 +1,16 @@
 package stack
 
 import (
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	stackCreateCmd "gitlab.com/gitlab-org/cli/commands/stack/create"
-	stackListCmd "gitlab.com/gitlab-org/cli/commands/stack/list"
-	stackMoveCmd "gitlab.com/gitlab-org/cli/commands/stack/navigate"
-	stackReorderCmd "gitlab.com/gitlab-org/cli/commands/stack/reorder"
-	stackSaveCmd "gitlab.com/gitlab-org/cli/commands/stack/save"
-	stackSwitchCmd "gitlab.com/gitlab-org/cli/commands/stack/switch"
-	stackSyncCmd "gitlab.com/gitlab-org/cli/commands/stack/sync"
-	"gitlab.com/gitlab-org/cli/pkg/surveyext"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	stackCreateCmd "gitlab.com/khulnasoft-org/cli/commands/stack/create"
+	stackListCmd "gitlab.com/khulnasoft-org/cli/commands/stack/list"
+	stackMoveCmd "gitlab.com/khulnasoft-org/cli/commands/stack/navigate"
+	stackReorderCmd "gitlab.com/khulnasoft-org/cli/commands/stack/reorder"
+	stackSaveCmd "gitlab.com/khulnasoft-org/cli/commands/stack/save"
+	stackSwitchCmd "gitlab.com/khulnasoft-org/cli/commands/stack/switch"
+	stackSyncCmd "gitlab.com/khulnasoft-org/cli/commands/stack/sync"
+	"gitlab.com/khulnasoft-org/cli/pkg/surveyext"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
@@ -28,8 +28,8 @@ func NewCmdStack(f *cmdutils.Factory) *cobra.Command {
 		Short: `Create, manage, and work with stacked diffs. (EXPERIMENTAL.)`,
 		Long:  `Stacked diffs are a way of creating small changes that build upon each other to ultimately deliver a feature. This kind of workflow can be used to accelerate development time by continuing to build upon your changes, while earlier changes in the stack are reviewed and updated based on feedback.` + "\n" + text.ExperimentalString,
 		Example: heredoc.Doc(`
-			glab stack create cool-new-feature
-			glab stack sync
+			ksoft stack create cool-new-feature
+			ksoft stack sync
 		`),
 		Aliases: []string{"stacks"},
 	}

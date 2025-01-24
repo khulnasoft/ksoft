@@ -6,12 +6,12 @@ import (
 	"sort"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/hashicorp/go-multierror"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 // cap the number of git remotes looked up, since the user might have an
@@ -108,7 +108,7 @@ func (r *ResolvedRemotes) BaseRepo(interactive bool) (Interface, error) {
 			return nil, err
 		}
 		if len(r.network) == 0 {
-			return nil, errors.New("no GitLab Projects found from remotes")
+			return nil, errors.New("no KhulnaSoft Projects found from remotes")
 		}
 	}
 
@@ -184,7 +184,7 @@ func (r *ResolvedRemotes) HeadRepo(interactive bool) (Interface, error) {
 			return nil, err
 		}
 		if len(r.network) == 0 {
-			return nil, errors.New("no GitLab Projects found from remotes")
+			return nil, errors.New("no KhulnaSoft Projects found from remotes")
 		}
 	}
 

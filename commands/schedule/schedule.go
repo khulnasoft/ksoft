@@ -1,12 +1,12 @@
 package schedule
 
 import (
-	scheduleCreateCmd "gitlab.com/gitlab-org/cli/commands/schedule/create"
-	scheduleDeleteCmd "gitlab.com/gitlab-org/cli/commands/schedule/delete"
-	scheduleListCmd "gitlab.com/gitlab-org/cli/commands/schedule/list"
-	scheduleRunCmd "gitlab.com/gitlab-org/cli/commands/schedule/run"
+	scheduleCreateCmd "gitlab.com/khulnasoft-org/cli/commands/schedule/create"
+	scheduleDeleteCmd "gitlab.com/khulnasoft-org/cli/commands/schedule/delete"
+	scheduleListCmd "gitlab.com/khulnasoft-org/cli/commands/schedule/list"
+	scheduleRunCmd "gitlab.com/khulnasoft-org/cli/commands/schedule/run"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
 )
@@ -14,7 +14,7 @@ import (
 func NewCmdSchedule(f *cmdutils.Factory) *cobra.Command {
 	scheduleCmd := &cobra.Command{
 		Use:     "schedule <command> [flags]",
-		Short:   `Work with GitLab CI/CD schedules.`,
+		Short:   `Work with KhulnaSoft CI/CD schedules.`,
 		Long:    ``,
 		Aliases: []string{"sched", "skd"},
 	}

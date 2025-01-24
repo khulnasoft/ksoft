@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/internal/recovery"
+	"gitlab.com/khulnasoft-org/cli/internal/recovery"
 )
 
 type S struct {
@@ -25,7 +25,7 @@ var sample = S{
 
 func TestCreateRecoverFile(t *testing.T) {
 	d := t.TempDir()
-	t.Setenv("GLAB_CONFIG_DIR", d)
+	t.Setenv("KSOFT_CONFIG_DIR", d)
 
 	tmpFile, err := recovery.CreateFile("repo/name", "struct.json", &sample)
 	require.NoError(t, err)
@@ -52,7 +52,7 @@ func TestFromFile(t *testing.T) {
 
 	// load file contents from ./testdata/struct.json
 	d := filepath.Join(wd, "testdata")
-	t.Setenv("GLAB_CONFIG_DIR", d)
+	t.Setenv("KSOFT_CONFIG_DIR", d)
 
 	defer func() {
 		// create file again because `recovery.FromFile` removes it at the end
@@ -70,7 +70,7 @@ func TestFromFile(t *testing.T) {
 
 func TestRecovery(t *testing.T) {
 	d := t.TempDir()
-	t.Setenv("GLAB_CONFIG_DIR", d)
+	t.Setenv("KSOFT_CONFIG_DIR", d)
 
 	_, err := recovery.CreateFile("repo/name", "struct.json", &sample)
 	require.NoError(t, err)

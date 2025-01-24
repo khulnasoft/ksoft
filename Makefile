@@ -12,7 +12,7 @@ endif
 TEST_FORMAT = short-verbose
 endif
 
-GLAB_VERSION ?= $(shell git describe --tags 2>/dev/null || git rev-parse --short HEAD)
+KSOFT_VERSION ?= $(shell git describe --tags 2>/dev/null || git rev-parse --short HEAD)
 DATE_FMT = +%Y-%m-%d
 ifdef SOURCE_DATE_EPOCH
     BUILD_DATE ?= $(shell date -u -d "@$(SOURCE_DATE_EPOCH)" "$(DATE_FMT)" 2>/dev/null || date -u -r "$(SOURCE_DATE_EPOCH)" "$(DATE_FMT)" 2>/dev/null || date -u "$(DATE_FMT)")
@@ -46,9 +46,9 @@ else
 endif
 
 GO_LDFLAGS := -X main.buildDate=$(BUILD_DATE) $(GO_LDFLAGS)
-GO_LDFLAGS := $(GO_LDFLAGS) -X main.version=$(GLAB_VERSION)
-GOURL ?= gitlab.com/gitlab-org/cli
-BUILDLOC ?= ./bin/glab
+GO_LDFLAGS := $(GO_LDFLAGS) -X main.version=$(KSOFT_VERSION)
+GOURL ?= gitlab.com/khulnasoft-org/cli
+BUILDLOC ?= ./bin/ksoft
 
 # Dependency versions
 GOTESTSUM_VERSION = 0.6.0
@@ -61,19 +61,19 @@ GOLANGCI_VERSION = 1.32.2
 .PHONY: build
 .DEFAULT_GOAL := build
 build:
-	go build -trimpath -ldflags "$(GO_LDFLAGS) -X main.debugMode=$(DEBUG)" -o $(BUILDLOC) $(GOURL)/cmd/glab
+	go build -trimpath -ldflags "$(GO_LDFLAGS) -X main.debugMode=$(DEBUG)" -o $(BUILDLOC) $(GOURL)/cmd/ksoft
 
 clean: ## Clear the working area and the project
-	rm -rf ./bin ./.glab-cli ./test/testdata-* ./coverage.txt coverage-*
+	rm -rf ./bin ./.ksoft-cli ./test/testdata-* ./coverage.txt coverage-*
 .PHONY: clean
 
 .PHONY: install
-install: ## Install glab in $GOPATH/bin
-	GO111MODULE=on go install -trimpath -ldflags "$(GO_LDFLAGS) -X main.debugMode=$(DEBUG)" $(GOURL)/cmd/glab
+install: ## Install ksoft in $GOPATH/bin
+	GO111MODULE=on go install -trimpath -ldflags "$(GO_LDFLAGS) -X main.debugMode=$(DEBUG)" $(GOURL)/cmd/ksoft
 
 .PHONY: run
 run:
-	go run -trimpath -ldflags "$(GO_LDFLAGS) -X main.debugMode=$(DEBUG)" ./cmd/glab $(run)
+	go run -trimpath -ldflags "$(GO_LDFLAGS) -X main.debugMode=$(DEBUG)" ./cmd/ksoft $(run)
 
 .PHONY: rt
 rt: ## Test release without publishing
@@ -113,11 +113,11 @@ bin/gotestsum-${GOTESTSUM_VERSION}:
 TEST_PKGS ?= ./pkg/... ./internal/... ./commands/... ./cmd/...
 .PHONY: test
 # NOTE: some tests require uncustomized environment variables for VISUAL, EDITOR, and PAGER to test
-# certain behaviors related to glab output preferences. Also, the CI_PROJECT_PATH environment variable
+# certain behaviors related to ksoft output preferences. Also, the CI_PROJECT_PATH environment variable
 # is set to support forked clones that will have a different origin remote url.
 #
-# Finally, there are some integration tests perform actual API calls and require GITLAB_TOKEN (personal access token)
-# and GITLAB_TEST_HOST (GitLab instance to test) to be set. If either of these are not set the integration tests
+# Finally, there are some integration tests perform actual API calls and require KHULNASOFT_TOKEN (personal access token)
+# and KHULNASOFT_TEST_HOST (KhulnaSoft instance to test) to be set. If either of these are not set the integration tests
 # will fail in CI or will be skipped if not in CI.
 test: TEST_FORMAT ?= short
 test: SHELL = /bin/bash # set environment variables to ensure consistent test behavior

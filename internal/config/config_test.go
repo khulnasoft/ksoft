@@ -124,7 +124,7 @@ func Test_getFromKeyring(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, "", token)
 
-	err = keyring.Set("glab:gitlab.com", "", "glpat-1234")
+	err = keyring.Set("ksoft:gitlab.com", "", "glpat-1234")
 	require.NoError(t, err)
 
 	token, _, err = c.GetWithSource("gitlab.com", "token", false)

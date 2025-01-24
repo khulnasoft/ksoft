@@ -6,12 +6,12 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/variable/variableutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/variable/variableutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type GetOps struct {
@@ -36,9 +36,9 @@ func NewCmdSet(f *cmdutils.Factory, runE func(opts *GetOps) error) *cobra.Comman
 		Short: "Get a variable for a project or group.",
 		Args:  cobra.RangeArgs(1, 1),
 		Example: heredoc.Doc(`
-			glab variable get VAR_KEY
-			glab variable get -g GROUP VAR_KEY
-			glab variable get -s SCOPE VAR_KEY
+			ksoft variable get VAR_KEY
+			ksoft variable get -g GROUP VAR_KEY
+			ksoft variable get -s SCOPE VAR_KEY
 		`),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {
 			opts.HTTPClient = f.HttpClient

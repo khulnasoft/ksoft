@@ -18,7 +18,7 @@ func Test_HelperFuncs(t *testing.T) {
 		})
 	})
 	t.Run("ReplaceNonAlphaNumericChars()", func(t *testing.T) {
-		got := ReplaceNonAlphaNumericChars("profclems-glab", "/")
-		assert.Equal(t, "profclems/glab", got)
+		got := ReplaceNonAlphaNumericChars("profclems-ksoft", "/")
+		assert.Equal(t, "profclems/ksoft", got)
 	})
 }

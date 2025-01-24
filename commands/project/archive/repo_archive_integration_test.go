@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 func TestMain(m *testing.M) {
@@ -18,7 +18,7 @@ func TestMain(m *testing.M) {
 
 func Test_repoArchive_Integration(t *testing.T) {
 	glTestHost := test.GetHostOrSkip(t)
-	t.Setenv("GITLAB_HOST", glTestHost)
+	t.Setenv("KHULNASOFT_HOST", glTestHost)
 	repo := cmdtest.CopyTestRepo(t, "repo_archive_test")
 
 	type argFlags struct {
@@ -56,7 +56,7 @@ func Test_repoArchive_Integration(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			nbusy := 0
 			for {
-				cmd := exec.Command(cmdtest.GlabBinaryPath, "repo", "archive", tt.args.repo, tt.args.dest, "--format", tt.args.format, "--sha", tt.args.sha)
+				cmd := exec.Command(cmdtest.KsoftBinaryPath, "repo", "archive", tt.args.repo, tt.args.dest, "--format", tt.args.format, "--sha", tt.args.sha)
 				cmd.Dir = repo
 				b, err := cmd.CombinedOutput()
 

@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
@@ -20,11 +20,11 @@ func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
 		Short: `Update a merge request.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-	$ glab mr update 23 --ready
-	$ glab mr update 23 --draft
+	$ ksoft mr update 23 --ready
+	$ ksoft mr update 23 --draft
 
 	# Updates the merge request for the current branch
-	$ glab mr update --draft
+	$ ksoft mr update --draft
 	`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

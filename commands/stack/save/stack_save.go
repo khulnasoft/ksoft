@@ -10,13 +10,13 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/briandowns/spinner"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 	"golang.org/x/crypto/sha3"
 
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 var description string
@@ -28,9 +28,9 @@ func NewCmdSaveStack(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor) *
 		Long: `Save your current progress with a diff on the stack.
 ` + text.ExperimentalString,
 		Example: heredoc.Doc(`
-			glab stack save added_file
-			glab stack save . -m "added a function"
-			glab stack save -m "added a function"`),
+			ksoft stack save added_file
+			ksoft stack save . -m "added a function"
+			ksoft stack save -m "added a function"`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if cmd.Flags().Changed("message") && cmd.Flags().Changed("description") {
 				return &cmdutils.FlagError{Err: errors.New("specify either of --message or --description.")}
@@ -225,7 +225,7 @@ func createShaBranch(f *cmdutils.Factory, sha string, title string) (string, err
 	if prefix == "" {
 		prefix = os.Getenv("USER")
 		if prefix == "" {
-			prefix = "glab-stack"
+			prefix = "ksoft-stack"
 		}
 	}
 

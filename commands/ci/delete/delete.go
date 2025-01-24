@@ -8,13 +8,13 @@ import (
 	"time"
 
 	"github.com/spf13/pflag"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
@@ -44,12 +44,12 @@ func NewCmdDelete(f *cmdutils.Factory) *cobra.Command {
 		Use:   "delete <id> [flags]",
 		Short: `Delete CI/CD pipelines.`,
 		Example: heredoc.Doc(`
-	glab ci delete 34
-	glab ci delete 12,34,2
-	glab ci delete --source=api
-	glab ci delete --status=failed
-	glab ci delete --older-than 24h
-	glab ci delete --older-than 24h --status=failed
+	ksoft ci delete 34
+	ksoft ci delete 12,34,2
+	ksoft ci delete --source=api
+	ksoft ci delete --status=failed
+	ksoft ci delete --older-than 24h
+	ksoft ci delete --older-than 24h --status=failed
 	`),
 		Long: ``,
 		Args: func(cmd *cobra.Command, args []string) error {

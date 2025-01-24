@@ -3,10 +3,10 @@ package agentutils
 import (
 	"net/url"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 const (

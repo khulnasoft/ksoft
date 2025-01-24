@@ -4,10 +4,10 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 )
 
 func NewCmdStackList(f *cmdutils.Factory) *cobra.Command {
@@ -16,7 +16,7 @@ func NewCmdStackList(f *cmdutils.Factory) *cobra.Command {
 		Aliases: []string{"ls"},
 		Short:   "Lists all entries in the stack. (EXPERIMENTAL.)",
 		Long:    "Lists all entries in the stack. To select a different revision, use a command like 'stack move'.\n" + text.ExperimentalString,
-		Example: "glab stack list",
+		Example: "ksoft stack list",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			title, err := git.GetCurrentStackTitle()
 			if err != nil {

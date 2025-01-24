@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"go/format"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 	"gopkg.in/yaml.v3"
 )
 

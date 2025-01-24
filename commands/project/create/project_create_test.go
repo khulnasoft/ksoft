@@ -5,14 +5,14 @@ import (
 
 	"github.com/acarl005/stripansi"
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/api"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 func TestMain(m *testing.M) {
@@ -61,12 +61,12 @@ no_prompt: true
 		{
 			Name:        "Create project with only repo name",
 			Args:        []string{"reponame"},
-			ExpectedMsg: []string{"✓ Created repository reponame on GitLab: \n"},
+			ExpectedMsg: []string{"✓ Created repository reponame on KhulnaSoft: \n"},
 		},
 		{
 			Name:        "Create project with only repo name and slash suffix",
 			Args:        []string{"reponame/"},
-			ExpectedMsg: []string{"✓ Created repository reponame on GitLab: \n"},
+			ExpectedMsg: []string{"✓ Created repository reponame on KhulnaSoft: \n"},
 		},
 	}
 

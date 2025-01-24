@@ -19,9 +19,9 @@ var (
 
 // ConfigDir returns the config directory
 func ConfigDir() string {
-	glabDir := os.Getenv("GLAB_CONFIG_DIR")
-	if glabDir != "" {
-		return glabDir
+	ksoftDir := os.Getenv("KSOFT_CONFIG_DIR")
+	if ksoftDir != "" {
+		return ksoftDir
 	}
 	usrConfigHome := os.Getenv("XDG_CONFIG_HOME")
 	if usrConfigHome == "" {
@@ -32,7 +32,7 @@ func ConfigDir() string {
 			usrConfigHome = filepath.Join(usrConfigHome, ".config")
 		}
 	}
-	return filepath.Join(usrConfigHome, "glab-cli")
+	return filepath.Join(usrConfigHome, "ksoft-cli")
 }
 
 // ConfigFile returns the config file path
@@ -89,7 +89,7 @@ func ParseConfigFile(filename string) ([]byte, *yaml.Node, error) {
 	if err == nil {
 		if !HasSecurePerms(stat.Mode().Perm()) {
 			return nil, nil,
-				fmt.Errorf("%s has the permissions %o, but glab requires 600.\nConsider running `chmod 600 %s`",
+				fmt.Errorf("%s has the permissions %o, but ksoft requires 600.\nConsider running `chmod 600 %s`",
 					filename,
 					stat.Mode(),
 					filename,

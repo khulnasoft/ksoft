@@ -10,15 +10,15 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 )
 
 type Options struct {
@@ -41,7 +41,7 @@ func NewCmdReorderStack(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor
 		Short: `Reorder a stack of merge requests. (EXPERIMENTAL.)`,
 		Long: `Reorder how the current stack's merge requests are merged.
 ` + text.ExperimentalString,
-		Example: heredoc.Doc(`glab stack reorder`),
+		Example: heredoc.Doc(`ksoft stack reorder`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			err := reorderFunc(f, getText, f.IO, opts)
 			if err != nil {
@@ -95,7 +95,7 @@ func reorderFunc(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor, iostr
 
 	_, err = authWithGitlab(f, opts)
 	if err != nil {
-		return fmt.Errorf("error authorizing with GitLab: %v", err)
+		return fmt.Errorf("error authorizing with KhulnaSoft: %v", err)
 	}
 
 	err = updateMRs(f, updatedStack, stack)
@@ -187,12 +187,12 @@ func updateMRs(f *cmdutils.Factory, newStack git.Stack, oldStack git.Stack) erro
 
 			client, err := f.HttpClient()
 			if err != nil {
-				return fmt.Errorf("error connecting to GitLab: %v", err)
+				return fmt.Errorf("error connecting to KhulnaSoft: %v", err)
 			}
 
 			mr, _, err := mrutils.MRFromArgsWithOpts(f, []string{ref.Branch}, nil, "opened")
 			if err != nil {
-				return fmt.Errorf("error getting merge request from GitLab: %v", err)
+				return fmt.Errorf("error getting merge request from KhulnaSoft: %v", err)
 			}
 
 			var previousBranch string
@@ -210,7 +210,7 @@ func updateMRs(f *cmdutils.Factory, newStack git.Stack, oldStack git.Stack) erro
 
 			_, err = api.UpdateMR(client, mr.ProjectID, mr.IID, &opts)
 			if err != nil {
-				return fmt.Errorf("error updating merge request on GitLab: %v", err)
+				return fmt.Errorf("error updating merge request on KhulnaSoft: %v", err)
 			}
 		}
 	}
@@ -227,8 +227,8 @@ func authWithGitlab(f *cmdutils.Factory, opts *Options) (*gitlab.Client, error) 
 	instances, err := glConfig.Hosts()
 	if len(instances) == 0 || err != nil {
 		return nil, fmt.Errorf(
-			"no GitLab instances have been authenticated with glab. Run `%s` to authenticate",
-			f.IO.Color().Bold("glab auth login"),
+			"no KhulnaSoft instances have been authenticated with ksoft. Run `%s` to authenticate",
+			f.IO.Color().Bold("ksoft auth login"),
 		)
 	}
 

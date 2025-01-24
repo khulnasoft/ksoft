@@ -6,7 +6,7 @@ import (
 	"slices"
 	"time"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 // agentTokenLimit specifies the maximal amount of agent tokens that can be active per agent at any given time.
@@ -99,8 +99,8 @@ var CreateAgentToken = func(client *gitlab.Client, projectID interface{}, agentI
 
 	// create new token
 	token, _, err := client.ClusterAgents.CreateAgentToken(projectID, agentID, &gitlab.CreateAgentTokenOptions{
-		Name:        gitlab.Ptr(fmt.Sprintf("glab-bootstrap-%d", time.Now().UTC().Unix())),
-		Description: gitlab.Ptr("Created by the `glab cluster agent bootstrap command"),
+		Name:        gitlab.Ptr(fmt.Sprintf("ksoft-bootstrap-%d", time.Now().UTC().Unix())),
+		Description: gitlab.Ptr("Created by the `ksoft cluster agent bootstrap command"),
 	})
 	return token, recreated, err
 }

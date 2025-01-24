@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strconv"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
@@ -25,7 +25,7 @@ func NewCmdRun(f *cmdutils.Factory) *cobra.Command {
 		Use:   "run <id>",
 		Short: `Run the specified scheduled pipeline.`,
 		Example: heredoc.Doc(`
-			glab schedule run 1
+			ksoft schedule run 1
 		`),
 		Long: ``,
 		Args: cobra.ExactArgs(1),

@@ -9,12 +9,12 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 type ViewOptions struct {
@@ -44,17 +44,17 @@ func NewCmdView(f *cmdutils.Factory) *cobra.Command {
 		Example: heredoc.Doc(`
 			# View project information for the current directory.
 			# Must be a Git repository.
-			$ glab repo view
+			$ ksoft repo view
 
 			# View project information of specified name.
-			$ glab repo view my-project
-			$ glab repo view user/repo
-			$ glab repo view group/namespace/repo
+			$ ksoft repo view my-project
+			$ ksoft repo view user/repo
+			$ ksoft repo view group/namespace/repo
 
 			# Specify repository by full [Git] URL.
-			$ glab repo view git@gitlab.com:user/repo.git
-			$ glab repo view https://gitlab.company.org/user/repo
-			$ glab repo view https://gitlab.company.org/user/repo.git
+			$ ksoft repo view git@gitlab.com:user/repo.git
+			$ ksoft repo view https://gitlab.company.org/user/repo
+			$ ksoft repo view https://gitlab.company.org/user/repo.git
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error
@@ -245,7 +245,7 @@ func printProjectContentTTY(opts *ViewOptions, project *gitlab.Project, readme *
 	}
 
 	fmt.Fprintln(opts.IO.StdOut)
-	fmt.Fprintf(opts.IO.StdOut, c.Gray("View this project on GitLab: %s\n"), project.WebURL)
+	fmt.Fprintf(opts.IO.StdOut, c.Gray("View this project on KhulnaSoft: %s\n"), project.WebURL)
 }
 
 func printProjectContentRaw(opts *ViewOptions, project *gitlab.Project, readme *gitlab.File) {

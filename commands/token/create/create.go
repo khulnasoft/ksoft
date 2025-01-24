@@ -6,20 +6,20 @@ import (
 	"fmt"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/commands/token/expirationdate"
-	"gitlab.com/gitlab-org/cli/commands/token/filter"
+	"gitlab.com/khulnasoft-org/cli/commands/token/expirationdate"
+	"gitlab.com/khulnasoft-org/cli/commands/token/filter"
 
-	"gitlab.com/gitlab-org/cli/commands/flag"
-	"gitlab.com/gitlab-org/cli/commands/token/accesslevel"
+	"gitlab.com/khulnasoft-org/cli/commands/flag"
+	"gitlab.com/khulnasoft-org/cli/commands/token/accesslevel"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 )
 
 type CreateOptions struct {
@@ -62,19 +62,19 @@ func NewCmdCreate(f *cmdutils.Factory, runE func(opts *CreateOptions) error) *co
 		`),
 		Example: heredoc.Doc(`
 		# Create project access token for current project
-		glab token create --access-level developer --scope read_repository --scope read_registry my-project-token
+		ksoft token create --access-level developer --scope read_repository --scope read_registry my-project-token
 
 		# Create project access token for a specific project
-		glab token create --repo user/my-repo --access-level owner --scope api my-project-token
+		ksoft token create --repo user/my-repo --access-level owner --scope api my-project-token
 
 		# Create a group access token
-		glab token create --group group/sub-group --access-level owner --scope api my-group-token
+		ksoft token create --group group/sub-group --access-level owner --scope api my-group-token
 
 		# Create a personal access token for current user
-		glab token create --user @me --scope k8s_proxy my-personal-token
+		ksoft token create --user @me --scope k8s_proxy my-personal-token
 
 		# (administrator only) Create a personal access token for another user
-		glab token create --user johndoe --scope api johns-personal-token
+		ksoft token create --user johndoe --scope api johns-personal-token
 
 		`),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {

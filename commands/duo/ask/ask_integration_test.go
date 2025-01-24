@@ -3,17 +3,17 @@ package ask
 import (
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 func TestAskGit_Integration(t *testing.T) {
 	glTestHost := test.GetHostOrSkip(t)
-	t.Setenv("GITLAB_HOST", glTestHost)
+	t.Setenv("KHULNASOFT_HOST", glTestHost)
 
 	restore := prompt.StubConfirm(false)
 	defer restore()
@@ -30,7 +30,7 @@ func TestAskGit_Integration(t *testing.T) {
 	out := stdout.String()
 
 	if err != nil {
-		t.Fatalf("got unexpected error running 'glab duo ask %s': %s", cli, err)
+		t.Fatalf("got unexpected error running 'ksoft duo ask %s': %s", cli, err)
 	}
 
 	for _, msg := range []string{"Commands", "Explanation", "git checkout"} {

@@ -4,14 +4,14 @@ import (
 	"os"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/alias"
-	"gitlab.com/gitlab-org/cli/commands/alias/set"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/alias"
+	"gitlab.com/khulnasoft-org/cli/commands/alias/set"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func TestDedent(t *testing.T) {
@@ -22,8 +22,8 @@ func TestDedent(t *testing.T) {
 
 	cases := []c{
 		{
-			input:    "      --help      Show help for command.\n      --version   Show glab version\n",
-			expected: "--help      Show help for command.\n--version   Show glab version\n",
+			input:    "      --help      Show help for command.\n      --version   Show ksoft version\n",
+			expected: "--help      Show help for command.\n--version   Show ksoft version\n",
 		},
 		{
 			input:    "      --help              Show help for command.\n  -R, --repo OWNER/REPO   Select another repository using the OWNER/REPO format\n",

@@ -7,18 +7,18 @@ import (
 	"strconv"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/commands/token/expirationdate"
-	"gitlab.com/gitlab-org/cli/commands/token/filter"
+	"gitlab.com/khulnasoft-org/cli/commands/token/expirationdate"
+	"gitlab.com/khulnasoft-org/cli/commands/token/filter"
 
-	"gitlab.com/gitlab-org/cli/commands/flag"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/flag"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 )
 
 type RotateOptions struct {
@@ -58,19 +58,19 @@ func NewCmdRotate(f *cmdutils.Factory, runE func(opts *RotateOptions) error) *co
 		`),
 		Example: heredoc.Doc(`
 			# Rotate project access token of current project
-			glab token rotate  my-project-token
+			ksoft token rotate  my-project-token
 
 			# Rotate project access token of another project, set to expiration date
-			glab token rotate --repo user/repo my-project-token --expires-at 2024-08-08
+			ksoft token rotate --repo user/repo my-project-token --expires-at 2024-08-08
 
 			# Rotate group access token
-			glab token rotate --group group/sub-group my-group-token
+			ksoft token rotate --group group/sub-group my-group-token
 
 			# Rotate personal access token and extend duration to 7 days
-			glab token rotate --user @me --duration $((7 * 24))h my-personal-token
+			ksoft token rotate --user @me --duration $((7 * 24))h my-personal-token
 
 			# Rotate a personal access token of another user (administrator only)
-			glab token rotate --user johndoe johns-personal-token
+			ksoft token rotate --user johndoe johns-personal-token
 		`),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {
 			// Supports repo override

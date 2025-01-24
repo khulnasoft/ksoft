@@ -10,13 +10,13 @@ import (
 	"strings"
 	"syscall"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
 )
@@ -39,13 +39,13 @@ func NewCmdDiff(f *cmdutils.Factory, runF func(*DiffOptions) error) *cobra.Comma
 		Use:   "diff [<id> | <branch>]",
 		Short: "View changes in a merge request.",
 		Example: heredoc.Doc(`
-			$ glab mr diff 123
-			$ glab mr diff branch
+			$ ksoft mr diff 123
+			$ ksoft mr diff branch
 
 			# Get merge request from current branch
-			$ glab mr diff
+			$ ksoft mr diff
 
-			$ glab mr diff 123 --color=never
+			$ ksoft mr diff 123 --color=never
 		`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

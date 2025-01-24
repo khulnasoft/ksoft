@@ -101,7 +101,7 @@ type agentHelmChartValuesConfig struct {
 func (f *localFluxWrapper) createHelmReleaseManifest(kasAddress string) (file, error) {
 	// create temporary file for Flux CLI to read values from.
 	// The Flux CLI does not yet support reading values from literal flags.
-	valuesFile, err := os.CreateTemp("", "glab-bootstrap-helmrelease-values")
+	valuesFile, err := os.CreateTemp("", "ksoft-bootstrap-helmrelease-values")
 	if err != nil {
 		return file{}, err
 	}

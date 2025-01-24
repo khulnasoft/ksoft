@@ -1,6 +1,6 @@
 package api
 
-import gitlab "gitlab.com/gitlab-org/api/client-go"
+import gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
 var CreateRelease = func(client *gitlab.Client, projectID interface{}, opts *gitlab.CreateReleaseOptions) (*gitlab.Release, error) {
 	if client == nil {

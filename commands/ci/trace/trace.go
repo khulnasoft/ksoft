@@ -1,8 +1,8 @@
 package trace
 
 import (
-	"gitlab.com/gitlab-org/cli/commands/ci/ciutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/ci/ciutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
@@ -13,13 +13,13 @@ func NewCmdTrace(f *cmdutils.Factory) *cobra.Command {
 		Use:   "trace [<job-id>] [flags]",
 		Short: `Trace a CI/CD job log in real time.`,
 		Example: heredoc.Doc(`
-	$ glab ci trace
+	$ ksoft ci trace
 	# Interactively select a job to trace
 
-	$ glab ci trace 224356863
+	$ ksoft ci trace 224356863
 	# Trace job with ID 224356863
 
-	$ glab ci trace lint
+	$ ksoft ci trace lint
 	# Trace job with the name 'lint'
 	`),
 		RunE: func(cmd *cobra.Command, args []string) error {

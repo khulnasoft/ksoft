@@ -10,10 +10,10 @@ import (
 	"net/url"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 const (
@@ -29,7 +29,7 @@ func oAuthClientID(cfg config.Config, hostname string) (string, error) {
 		}
 
 		if clientID == "" {
-			return "", fmt.Errorf("set 'client_id' first with `glab config set client_id <client_id> -g -h %s`", hostname)
+			return "", fmt.Errorf("set 'client_id' first with `ksoft config set client_id <client_id> -g -h %s`", hostname)
 		}
 		return clientID, nil
 	}

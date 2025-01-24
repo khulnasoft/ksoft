@@ -6,17 +6,17 @@ import (
 	"fmt"
 	"strconv"
 
-	"gitlab.com/gitlab-org/cli/commands/token/filter"
+	"gitlab.com/khulnasoft-org/cli/commands/token/filter"
 
-	"gitlab.com/gitlab-org/cli/commands/flag"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/flag"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 )
 
 type RevokeOptions struct {
@@ -53,19 +53,19 @@ func NewCmdRevoke(f *cmdutils.Factory, runE func(opts *RevokeOptions) error) *co
 
 		Example: heredoc.Doc(`
 			# Revoke a project access token of current project
-			glab token revoke my-project-token
+			ksoft token revoke my-project-token
 
 			# Revoke a project access token of a specific project
-			glab token revoke --repo user/my-repo my-project-token
+			ksoft token revoke --repo user/my-repo my-project-token
 
 			# Revoke a group access token
-			glab token revoke --group group/sub-group my-group-token
+			ksoft token revoke --group group/sub-group my-group-token
 
 			# Revoke my personal access token
-			glab token revoke --user @me my-personal-token
+			ksoft token revoke --user @me my-personal-token
 
 			# Revoke a personal access token of another user (administrator only)
-			glab token revoke --user johndoe johns-personal-token
+			ksoft token revoke --user johndoe johns-personal-token
 
 		`),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {

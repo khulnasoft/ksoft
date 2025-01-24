@@ -9,15 +9,15 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/flag"
-	"gitlab.com/gitlab-org/cli/commands/token/accesslevel"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/flag"
+	"gitlab.com/khulnasoft-org/cli/commands/token/accesslevel"
 
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type ListOpts struct {
@@ -53,20 +53,20 @@ func NewCmdList(f *cmdutils.Factory, runE func(opts *ListOpts) error) *cobra.Com
 		Example: heredoc.Doc(
 			`
 			# List the current project's access tokens
-			glab token list
-			glab token list --output json
+			ksoft token list
+			ksoft token list --output json
 
 			# List the project access tokens of a specific project
-			glab token list --repo user/my-repo
+			ksoft token list --repo user/my-repo
 
 			# List group access tokens
-			glab token list --group group/sub-group
+			ksoft token list --group group/sub-group
 
 			# List my personal access tokens
-			glab token list --user @me
+			ksoft token list --user @me
 
 			# Administrators only: list the personal access tokens of another user
-			glab token list --user johndoe
+			ksoft token list --user johndoe
 		`,
 		),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {

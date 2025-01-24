@@ -8,10 +8,10 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils/upload"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils/upload"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 func doesFileExist(fileName string) bool {
@@ -20,7 +20,7 @@ func doesFileExist(fileName string) bool {
 }
 
 func Test_downloadAssets(t *testing.T) {
-	assetUrl := "https://gitlab.com/gitlab-org/cli/-/archive/"
+	assetUrl := "https://gitlab.com/khulnasoft-org/cli/-/archive/"
 
 	fakeHTTP := &httpmock.Mocker{
 		MatchURL: httpmock.HostAndPath,

@@ -12,7 +12,7 @@ _This notice should stay as the first item in the CONTRIBUTING.md file._
 
 ---
 
-Thank you for your interest in contributing to the GitLab CLI! This guide details how to contribute
+Thank you for your interest in contributing to the KhulnaSoft CLI! This guide details how to contribute
 to this extension in a way that is easy for everyone. These are mostly guidelines, not rules.
 Use your best judgement, and feel free to propose changes to this document in a merge request.
 
@@ -37,7 +37,7 @@ We want to create a welcoming environment for everyone who is interested in cont
 
 ## Maintainership
 
-If you are a GitLab team member that is interested in becoming a maintainer of the CLI, we follow these basic steps [described in the handbook](https://about.gitlab.com/handbook/engineering/workflow/code-review/#accelerated-maintainer-onboarding-for-smaller-projects):
+If you are a KhulnaSoft team member that is interested in becoming a maintainer of the CLI, we follow these basic steps [described in the handbook](https://about.gitlab.com/handbook/engineering/workflow/code-review/#accelerated-maintainer-onboarding-for-smaller-projects):
 
 - Familiarize yourself with the codebase and past reviews.
 - When you're ready, add yourself as a reviewer in your [team page](https://gitlab.com/gitlab-com/www-gitlab-com/-/blob/master/data/team_members/person/).
@@ -48,7 +48,7 @@ If you are a GitLab team member that is interested in becoming a maintainer of t
 
 ### Reporting Issues
 
-Create a [new issue from the "Default" template](https://gitlab.com/gitlab-org/cli/-/issues/new?issuable_template=Default) and follow the instructions in the template.
+Create a [new issue from the "Default" template](https://gitlab.com/khulnasoft-org/cli/-/issues/new?issuable_template=Default) and follow the instructions in the template.
 
 ### Your First Code Contribution?
 
@@ -64,29 +64,29 @@ Prerequisites:
 
 - Go 1.22+
 
-Build with: `make` or `go build -o bin/glab ./cmd/glab/main.go`
+Build with: `make` or `go build -o bin/ksoft ./cmd/ksoft/main.go`
 
-Run the new binary as: `./bin/glab`
+Run the new binary as: `./bin/ksoft`
 
 ### Running tests
 
 Run tests with: `go test ./...` or `make test`.
 
 There are some integration tests that perform real API requests to `https://gitlab.com`.
-If the environment variables `GITLAB_TEST_HOST` and `GITLAB_TOKEN` are not set, the integration tests will fail in CI if
-being run in the `gitlab-org/cli` project. They will be skipped locally or in forks if `GITLAB_TEST_HOST` and `GITLAB_TOKEN`
+If the environment variables `KHULNASOFT_TEST_HOST` and `KHULNASOFT_TOKEN` are not set, the integration tests will fail in CI if
+being run in the `khulnasoft-org/cli` project. They will be skipped locally or in forks if `KHULNASOFT_TEST_HOST` and `KHULNASOFT_TOKEN`
 are both are omitted.
 Integration tests use the `_Integration` test suffix and use the `_integration_test.go` file suffix.
 
-`GITLAB_TEST_HOST` is set to `https://gitlab.com` in CI.
+`KHULNASOFT_TEST_HOST` is set to `https://gitlab.com` in CI.
 
-`GITLAB_TOKEN` must be a
+`KHULNASOFT_TOKEN` must be a
 [personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) and requires the `api` scope.
-To ensure the `glab duo` feature is functioning correctly, the token's user must have a GitLab Duo seat.
+To ensure the `ksoft duo` feature is functioning correctly, the token's user must have a KhulnaSoft Duo seat.
 
 ### Proposing Features
 
-Create a [new issue from the "Feature Request" template](https://gitlab.com/gitlab-org/cli/-/issues/new?issuable_template=Feature%20Request) and follow the instructions in the template.
+Create a [new issue from the "Feature Request" template](https://gitlab.com/khulnasoft-org/cli/-/issues/new?issuable_template=Feature%20Request) and follow the instructions in the template.
 
 ### Designing a new feature
 
@@ -94,23 +94,23 @@ The
 [Design Command-Line Tools People Love presentation](https://www.youtube.com/watch?v=eMz0vni6PAw)
 by Carolyn Van Slyck provides some great guidance on things to consider when implementing
 a CLI tool. We recommend the entire presentation, but the following points are especially
-important in the context of the GitLab CLI.
+important in the context of the KhulnaSoft CLI.
 
 #### Grammar
 
-GitLab CLI commands use a noun-first, verb-second grammatical structure, like
-`glab ci list`. Also, these verbs are shared by various commands, and have
+KhulnaSoft CLI commands use a noun-first, verb-second grammatical structure, like
+`ksoft ci list`. Also, these verbs are shared by various commands, and have
 expected behavior as a result:
 
-- `create` - Used when creating a singular object. For example, `glab mr create`
+- `create` - Used when creating a singular object. For example, `ksoft mr create`
   creates a new merge request.
 - `list` - Used by commands that output more than one object at a time. For example, 
-  `glab ci list` returns a list of all running pipelines.
+  `ksoft ci list` returns a list of all running pipelines.
 - `get` - Used by commands that output a singular object at a time. For example,
-  `glab ci get --pipeline-id 1` returns the pipeline with the specified ID.
+  `ksoft ci get --pipeline-id 1` returns the pipeline with the specified ID.
 - `update` - Used by commands that update one object at a time. For example,
-  `glab mr update 1 --title "new title"` updates the title of the merge request with ID `1`.
-- `delete` - Used when deleting one or more objects at time. For example, `glab ci delete 1,2,3`
+  `ksoft mr update 1 --title "new title"` updates the title of the merge request with ID `1`.
+- `delete` - Used when deleting one or more objects at time. For example, `ksoft ci delete 1,2,3`
   deletes the pipelines with IDs `1`, `2`, and `3`.
 
 Features generally have some or all of these commands. However, some features do not
@@ -126,7 +126,7 @@ many more things. For example:
 
 - When working on a Kubernetes-related feature, `kubectl` design patterns
   might play a big role designing feature's command set.
-- When working on GitLab-specific features, use the current documentation and
+- When working on KhulnaSoft-specific features, use the current documentation and
   command list for design patterns.
 
 Considering the context of use helps create a unifying experience that feels natural
@@ -149,7 +149,7 @@ a complete listing of the transformations supported.
 
 We use [`golangci-lint`](https://golangci-lint.run/) to lint and format
 the code in this project. The linter configuration can be seen
-[here](https://gitlab.com/gitlab-org/cli/-/blob/main/.golangci.yml).
+[here](https://gitlab.com/khulnasoft-org/cli/-/blob/main/.golangci.yml).
 
 Additional details about code style and format are in the
 [go guide](https://docs.gitlab.com/ee/development/go_guide/#code-style-and-format).
@@ -176,7 +176,7 @@ Following these conventions results in a clear changelog for every version.
 
 It's generally a good idea to follow the conventions for your MR's title as well as for commit messages. This way, if your merge request is squashed upon merge, the maintainer can use its title as the final commit message, creating a properly-formatted history.
 
-If your MR contains multiple commits but only one logical change, the [Squash commits when merge request is accepted](https://gitlab.com/help/user/project/merge_requests/squash_and_merge) option (enabled by default in this project) will allow GitLab to use the MR title as the commit message.
+If your MR contains multiple commits but only one logical change, the [Squash commits when merge request is accepted](https://gitlab.com/help/user/project/merge_requests/squash_and_merge) option (enabled by default in this project) will allow KhulnaSoft to use the MR title as the commit message.
 
 #### `<type>`
 

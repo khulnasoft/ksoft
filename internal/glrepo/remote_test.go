@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 func eq(t *testing.T, got interface{}, expected interface{}) {
@@ -33,13 +33,13 @@ func TestFindByName(t *testing.T) {
 	eq(t, r.Name, "mona")
 
 	_, err = list.FindByName("nonexist")
-	eq(t, err, errors.New(`no GitLab remotes found.`))
+	eq(t, err, errors.New(`no KhulnaSoft remotes found.`))
 }
 
 func TestTranslateRemotes(t *testing.T) {
 	publicURL, _ := url.Parse("https://gitlab.com/monalisa/hello")
 	originURL, _ := url.Parse("http://example.com/repo")
-	upstreamURL, _ := url.Parse("https://gitlab.com/profclems/glab")
+	upstreamURL, _ := url.Parse("https://gitlab.com/profclems/ksoft")
 
 	gitRemotes := git.RemoteSet{
 		&git.Remote{
@@ -73,7 +73,7 @@ func TestTranslateRemotes(t *testing.T) {
 	if result[1].Name != "upstream" {
 		t.Errorf("got %q", result[1].Name)
 	}
-	if result[1].RepoName() != "glab" {
+	if result[1].RepoName() != "ksoft" {
 		t.Errorf("got %q", result[1].Name)
 	}
 }
@@ -119,19 +119,19 @@ func Test_FindByRepo(t *testing.T) {
 			Remote: &git.Remote{
 				Name: "origin",
 			},
-			Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+			Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 		},
 	}
 
 	t.Run("success", func(t *testing.T) {
-		got, err := r.FindByRepo("profclems", "glab")
+		got, err := r.FindByRepo("profclems", "ksoft")
 		assert.NoError(t, err)
 
 		assert.Equal(t, r[0].FullName(), got.FullName())
 	})
 
 	t.Run("fail/owner", func(t *testing.T) {
-		got, err := r.FindByRepo("maxice8", "glab")
+		got, err := r.FindByRepo("maxice8", "ksoft")
 		assert.Nil(t, got)
 		assert.EqualError(t, err, "no matching remote found.")
 	})
@@ -162,22 +162,22 @@ func Test_RepoFuncs(t *testing.T) {
 	}{
 		{
 			name:          "Simple",
-			input:         []string{"profclems", "glab", "gitlab.com"},
+			input:         []string{"profclems", "ksoft", "gitlab.com"},
 			wantHostname:  "gitlab.com",
 			wantNamespace: "profclems",
 			wantOwner:     "profclems",
-			wantName:      "glab",
-			wantFullname:  "profclems/glab",
+			wantName:      "ksoft",
+			wantFullname:  "profclems/ksoft",
 		},
 		{
 			name:          "group",
-			input:         []string{"company/profclems", "glab", "gitlab.com"},
+			input:         []string{"company/profclems", "ksoft", "gitlab.com"},
 			wantHostname:  "gitlab.com",
 			wantNamespace: "profclems",
 			wantOwner:     "company/profclems",
 			wantGroup:     "company",
-			wantName:      "glab",
-			wantFullname:  "company/profclems/glab",
+			wantName:      "ksoft",
+			wantFullname:  "company/profclems/ksoft",
 		},
 	}
 	for _, tC := range testCases {
@@ -213,29 +213,29 @@ func Test_Swap(t *testing.T) {
 			Remote: &git.Remote{
 				Name: "origin",
 			},
-			Repo: NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo: NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		},
 		&Remote{
 			Remote: &git.Remote{
 				Name: "upstream",
 			},
-			Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+			Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 		},
 	}
 
 	assert.Equal(t, "origin", r[0].Remote.Name)
 	assert.Equal(t, "upstream", r[1].Remote.Name)
 
-	assert.Equal(t, "maxice8/glab", r[0].Repo.FullName())
-	assert.Equal(t, "profclems/glab", r[1].Repo.FullName())
+	assert.Equal(t, "maxice8/ksoft", r[0].Repo.FullName())
+	assert.Equal(t, "profclems/ksoft", r[1].Repo.FullName())
 
 	r.Swap(0, 1)
 
 	assert.Equal(t, "upstream", r[0].Remote.Name)
 	assert.Equal(t, "origin", r[1].Remote.Name)
 
-	assert.Equal(t, "profclems/glab", r[0].Repo.FullName())
-	assert.Equal(t, "maxice8/glab", r[1].Repo.FullName())
+	assert.Equal(t, "profclems/ksoft", r[0].Repo.FullName())
+	assert.Equal(t, "maxice8/ksoft", r[1].Repo.FullName())
 }
 
 func Test_Less(t *testing.T) {
@@ -244,25 +244,25 @@ func Test_Less(t *testing.T) {
 			Remote: &git.Remote{
 				Name: "else",
 			},
-			Repo: NewWithHost("somebody", "glab", "gitlab.com"),
+			Repo: NewWithHost("somebody", "ksoft", "gitlab.com"),
 		},
 		&Remote{
 			Remote: &git.Remote{
 				Name: "origin",
 			},
-			Repo: NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo: NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		},
 		&Remote{
 			Remote: &git.Remote{
 				Name: "gitlab",
 			},
-			Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+			Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 		},
 		&Remote{
 			Remote: &git.Remote{
 				Name: "upstream",
 			},
-			Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+			Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 		},
 	}
 

@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/ci/ciutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/ci/ciutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/gdamore/tcell/v2"
@@ -23,7 +23,7 @@ import (
 	"github.com/pkg/errors"
 	"github.com/rivo/tview"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -112,14 +112,14 @@ func NewCmdView(f *cmdutils.Factory) *cobra.Command {
 		- 'Ctrl+R', 'Ctrl+P' to run, retry, or play a job. Use 'Tab' or arrow keys to navigate the modal, and 'Enter' to confirm.
 		- 'Ctrl+D' to cancel a job. If the selected job isn't running or pending, quits the CI/CD view.
 		- 'Ctrl+Q' to quit the CI/CD view.
-		- 'Ctrl+Space' to suspend application and view the logs. Similar to 'glab pipeline ci trace'.
+		- 'Ctrl+Space' to suspend application and view the logs. Similar to 'ksoft pipeline ci trace'.
 		Supports vi style bindings and arrow keys for navigating jobs and logs.
 	`),
 		Example: heredoc.Doc(`
-	glab pipeline ci view   # Uses current branch
-	glab pipeline ci view master  # Get latest pipeline on master branch
-	glab pipeline ci view -b master  # just like the second example
-	glab pipeline ci view -b master -R profclems/glab  # Get latest pipeline on master branch of profclems/glab repo
+	ksoft pipeline ci view   # Uses current branch
+	ksoft pipeline ci view master  # Get latest pipeline on master branch
+	ksoft pipeline ci view -b master  # just like the second example
+	ksoft pipeline ci view -b master -R profclems/ksoft  # Get latest pipeline on master branch of profclems/ksoft repo
 	`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

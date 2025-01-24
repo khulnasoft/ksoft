@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"os"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
@@ -28,11 +28,11 @@ func NewCmdLint(f *cmdutils.Factory) *cobra.Command {
 		Args:  cobra.MaximumNArgs(1),
 		Example: heredoc.Doc(`
 		# Uses .gitlab-ci.yml in the current directory
-		$ glab ci lint
+		$ ksoft ci lint
 
-		$ glab ci lint .gitlab-ci.yml
+		$ ksoft ci lint .gitlab-ci.yml
 
-		$ glab ci lint path/to/.gitlab-ci.yml
+		$ ksoft ci lint path/to/.gitlab-ci.yml
 	`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			path := ".gitlab-ci.yml"
@@ -62,12 +62,12 @@ func lintRun(f *cmdutils.Factory, path string) error {
 
 	repo, err := f.BaseRepo()
 	if err != nil {
-		return fmt.Errorf("You must be in a GitLab project repository for this action.\nError: %s", err)
+		return fmt.Errorf("You must be in a KhulnaSoft project repository for this action.\nError: %s", err)
 	}
 
 	project, err := repo.Project(apiClient)
 	if err != nil {
-		return fmt.Errorf("You must be in a GitLab project repository for this action.\nError: %s", err)
+		return fmt.Errorf("You must be in a KhulnaSoft project repository for this action.\nError: %s", err)
 	}
 
 	projectID := project.ID

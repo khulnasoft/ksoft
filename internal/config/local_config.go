@@ -16,7 +16,7 @@ type LocalConfig struct {
 // LocalConfigDir returns the local config path in map
 // which must be joined for complete path
 var LocalConfigDir = func() []string {
-	return []string{".git", "glab-cli"}
+	return []string{".git", "ksoft-cli"}
 }
 
 // LocalConfigFile returns the config file name with full path

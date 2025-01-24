@@ -7,14 +7,14 @@ import (
 	"os"
 	"os/exec"
 
-	glab_api "gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	ksoft_api "gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
-//go:generate go run go.uber.org/mock/mockgen@v0.4.0 -typed -destination=./mocks_for_test.go -package=bootstrap gitlab.com/gitlab-org/cli/commands/cluster/agent/bootstrap API,FluxWrapper,KubectlWrapper,Cmd
+//go:generate go run go.uber.org/mock/mockgen@v0.4.0 -typed -destination=./mocks_for_test.go -package=bootstrap gitlab.com/khulnasoft-org/cli/commands/cluster/agent/bootstrap API,FluxWrapper,KubectlWrapper,Cmd
 //go:generate go run go.uber.org/mock/mockgen@v0.4.0 -typed -destination=./stdlib_mocks_for_test.go -package=bootstrap "io" "Writer"
 
 type API interface {
@@ -45,7 +45,7 @@ type (
 	CmdFactory            func(io.Writer, io.Writer, []string) Cmd
 )
 
-var reconcileErr = errors.New("failed to reconcile the GitLab Agent")
+var reconcileErr = errors.New("failed to reconcile the KhulnaSoft Agent")
 
 const (
 	kubectlBinaryName = "kubectl"
@@ -65,8 +65,8 @@ func EnsureRequirements() error {
 func NewCmdAgentBootstrap(f *cmdutils.Factory, ensureRequirements func() error, af APIFactory, kwf KubectlWrapperFactory, fwf FluxWrapperFactory, cf CmdFactory) *cobra.Command {
 	agentBootstrapCmd := &cobra.Command{
 		Use:   "bootstrap agent-name [flags]",
-		Short: `Bootstrap a GitLab Agent for Kubernetes in a project.`,
-		Long: `Bootstrap a GitLab Agent for Kubernetes (agentk) in a project.
+		Short: `Bootstrap a KhulnaSoft Agent for Kubernetes in a project.`,
+		Long: `Bootstrap a KhulnaSoft Agent for Kubernetes (agentk) in a project.
 
 The first argument must be the name of the agent.
 
@@ -86,32 +86,32 @@ This command consists of multiple idempotent steps:
 5. Push the Kubernetes Secret that contains the token to the cluster.
 6. Create Flux HelmRepository and HelmRelease resource.
 7. Commit and Push the created Flux Helm resources to the manifest path.
-8. Trigger Flux reconciliation of GitLab Agent HelmRelease.
+8. Trigger Flux reconciliation of KhulnaSoft Agent HelmRelease.
 `,
 		Example: `
 # Bootstrap "my-agent" to root of Git project in CWD and trigger reconciliation
-glab cluster agent bootstrap my-agent
+ksoft cluster agent bootstrap my-agent
 
 # Bootstrap "my-agent" to "manifests/" of Git project in CWD and trigger reconciliation
 # This is especially useful when "flux bootstrap gitlab --path manifests/" was used.
 # Make sure that the "--path" from the "flux bootstrap gitlab" command matches
-# the "--manifest-path" of the "glab cluster agent bootstrap" command.
-glab cluster agent bootstrap my-agent --manifest-path manifests/
+# the "--manifest-path" of the "ksoft cluster agent bootstrap" command.
+ksoft cluster agent bootstrap my-agent --manifest-path manifests/
 
 # Bootstrap "my-agent" to "manifests/" of Git project in CWD and do not manually trigger a reconilication
-glab cluster agent bootstrap my-agent --manifest-path manifests/ --no-reconcile
+ksoft cluster agent bootstrap my-agent --manifest-path manifests/ --no-reconcile
 
 # Bootstrap "my-agent" without configuring an environment
-glab cluster agent bootstrap my-agent --create-environment=false
+ksoft cluster agent bootstrap my-agent --create-environment=false
 
 # Bootstrap "my-agent" and configure an environment with custom name and Kubernetes namespace
-glab cluster agent bootstrap my-agent --environment-name production --environment-namespace default
+ksoft cluster agent bootstrap my-agent --environment-name production --environment-namespace default
 
-# Bootstrap "my-agent" and pass additional GitLab Helm Chart values from a local file
-glab cluster agent bootstrap my-agent --helm-release-values values.yaml
+# Bootstrap "my-agent" and pass additional KhulnaSoft Helm Chart values from a local file
+ksoft cluster agent bootstrap my-agent --helm-release-values values.yaml
 
-# Bootstrap "my-agent" and pass additional GitLab Helm Chart values from a Kubernetes ConfigMap
-glab cluster agent bootstrap my-agent --helm-release-values-from ConfigMap/agent-config
+# Bootstrap "my-agent" and pass additional KhulnaSoft Helm Chart values from a Kubernetes ConfigMap
+ksoft cluster agent bootstrap my-agent --helm-release-values-from ConfigMap/agent-config
 `,
 		Aliases: []string{"bs"},
 		Args:    cobra.ExactArgs(1),
@@ -270,32 +270,32 @@ glab cluster agent bootstrap my-agent --helm-release-values-from ConfigMap/agent
 			}).run()
 		},
 	}
-	agentBootstrapCmd.Flags().StringP("manifest-path", "p", "", "Location of directory in Git repository for storing the GitLab Agent for Kubernetes Helm resources.")
+	agentBootstrapCmd.Flags().StringP("manifest-path", "p", "", "Location of directory in Git repository for storing the KhulnaSoft Agent for Kubernetes Helm resources.")
 	agentBootstrapCmd.Flags().StringP("manifest-branch", "b", "", "Branch to commit the Flux Manifests to. (default to the project default branch)")
 
-	agentBootstrapCmd.Flags().Bool("no-reconcile", false, "Do not trigger Flux reconciliation for GitLab Agent for Kubernetes Flux resource.")
+	agentBootstrapCmd.Flags().Bool("no-reconcile", false, "Do not trigger Flux reconciliation for KhulnaSoft Agent for Kubernetes Flux resource.")
 
 	agentBootstrapCmd.Flags().String("helm-repository-name", "gitlab", "Name of the Flux HelmRepository manifest.")
 	agentBootstrapCmd.Flags().String("helm-repository-namespace", "flux-system", "Namespace of the Flux HelmRepository manifest.")
-	agentBootstrapCmd.Flags().String("helm-repository-filepath", "gitlab-helm-repository.yaml", "Filepath within the GitLab Agent project to commit the Flux HelmRepository to.")
+	agentBootstrapCmd.Flags().String("helm-repository-filepath", "gitlab-helm-repository.yaml", "Filepath within the KhulnaSoft Agent project to commit the Flux HelmRepository to.")
 
 	agentBootstrapCmd.Flags().String("helm-release-name", "gitlab-agent", "Name of the Flux HelmRelease manifest.")
 	agentBootstrapCmd.Flags().String("helm-release-namespace", "flux-system", "Namespace of the Flux HelmRelease manifest.")
-	agentBootstrapCmd.Flags().String("helm-release-filepath", "gitlab-agent-helm-release.yaml", "Filepath within the GitLab Agent project to commit the Flux HelmRelease to.")
-	agentBootstrapCmd.Flags().String("helm-release-target-namespace", "gitlab-agent", "Namespace of the GitLab Agent deployment.")
+	agentBootstrapCmd.Flags().String("helm-release-filepath", "gitlab-agent-helm-release.yaml", "Filepath within the KhulnaSoft Agent project to commit the Flux HelmRelease to.")
+	agentBootstrapCmd.Flags().String("helm-release-target-namespace", "gitlab-agent", "Namespace of the KhulnaSoft Agent deployment.")
 	agentBootstrapCmd.Flags().StringSlice("helm-release-values", nil, "Local path to values.yaml files")
 	agentBootstrapCmd.Flags().StringSlice("helm-release-values-from", nil, "Kubernetes object reference that contains the values.yaml data key in the format '<kind>/<name>', where kind must be one of: (Secret,ConfigMap)")
 
-	agentBootstrapCmd.Flags().String("gitlab-agent-token-secret-name", "gitlab-agent-token", "Name of the Secret where the token for the GitLab Agent is stored. The helm-release-target-namespace is implied for the namespace of the Secret.")
+	agentBootstrapCmd.Flags().String("gitlab-agent-token-secret-name", "gitlab-agent-token", "Name of the Secret where the token for the KhulnaSoft Agent is stored. The helm-release-target-namespace is implied for the namespace of the Secret.")
 
 	agentBootstrapCmd.Flags().String("flux-source-type", "git", "Source type of the flux-system, e.g. git, oci, helm, ...")
 	agentBootstrapCmd.Flags().String("flux-source-namespace", "flux-system", "Flux source namespace.")
 	agentBootstrapCmd.Flags().String("flux-source-name", "flux-system", "Flux source name.")
 
-	agentBootstrapCmd.Flags().Bool("create-environment", true, "Create an Environment for the GitLab Agent.")
-	agentBootstrapCmd.Flags().String("environment-name", "<helm-release-namespace>/<helm-release-name>", "Name of the Environment for the GitLab Agent.")
-	agentBootstrapCmd.Flags().String("environment-namespace", "<helm-release-namespace>", "Kubernetes namespace of the Environment for the GitLab Agent.")
-	agentBootstrapCmd.Flags().String("environment-flux-resource-path", "helm.toolkit.fluxcd.io/v2beta1/namespaces/<helm-release-namespace>/helmreleases/<helm-release-name>", "Flux Resource Path of the Environment for the GitLab Agent.")
+	agentBootstrapCmd.Flags().Bool("create-environment", true, "Create an Environment for the KhulnaSoft Agent.")
+	agentBootstrapCmd.Flags().String("environment-name", "<helm-release-namespace>/<helm-release-name>", "Name of the Environment for the KhulnaSoft Agent.")
+	agentBootstrapCmd.Flags().String("environment-namespace", "<helm-release-namespace>", "Kubernetes namespace of the Environment for the KhulnaSoft Agent.")
+	agentBootstrapCmd.Flags().String("environment-flux-resource-path", "helm.toolkit.fluxcd.io/v2beta1/namespaces/<helm-release-namespace>/helmreleases/<helm-release-name>", "Flux Resource Path of the Environment for the KhulnaSoft Agent.")
 
 	return agentBootstrapCmd
 }
@@ -392,7 +392,7 @@ func (c *bootstrapCmd) run() error {
 	}
 	fmt.Fprintf(c.stderr, "[OK]\n")
 
-	// 6. Trigger Flux reconciliation of GitLab Agent HelmRelease.
+	// 6. Trigger Flux reconciliation of KhulnaSoft Agent HelmRelease.
 	fmt.Fprintf(c.stderr, "Reconciling Flux Helm Resources ... ")
 	if !c.noReconcile {
 		fmt.Fprintln(c.stderr, "Output from flux command:")
@@ -404,14 +404,14 @@ func (c *bootstrapCmd) run() error {
 		fmt.Fprintf(c.stderr, "[SKIPPED]\n")
 	}
 
-	fmt.Fprintln(c.stderr, "Successfully bootstrapped the GitLab Agent")
+	fmt.Fprintln(c.stderr, "Successfully bootstrapped the KhulnaSoft Agent")
 	return nil
 }
 
 func (c *bootstrapCmd) registerAgent() (*gitlab.Agent, error) {
 	agent, err := c.api.GetAgentByName(c.agentName)
 	if err != nil {
-		if !errors.Is(err, glab_api.AgentNotFoundErr) {
+		if !errors.Is(err, ksoft_api.AgentNotFoundErr) {
 			return nil, err
 		}
 

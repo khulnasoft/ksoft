@@ -1,6 +1,6 @@
 package api
 
-import gitlab "gitlab.com/gitlab-org/api/client-go"
+import gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
 var GetMetadata = func(client *gitlab.Client) (*gitlab.Metadata, error) {
 	if client == nil {

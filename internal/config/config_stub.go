@@ -24,7 +24,7 @@ func rootConfig() *yaml.Node {
 						Value: "ssh",
 					},
 					{
-						HeadComment: "# What editor glab should run when creating issues, merge requests, etc. This global config cannot be overridden by hostname.",
+						HeadComment: "# What editor ksoft should run when creating issues, merge requests, etc. This global config cannot be overridden by hostname.",
 						Kind:        yaml.ScalarNode,
 						Value:       "editor",
 					},
@@ -33,7 +33,7 @@ func rootConfig() *yaml.Node {
 						Value: "",
 					},
 					{
-						HeadComment: "# What browser glab should run when opening links. This global config cannot be overridden by hostname.",
+						HeadComment: "# What browser ksoft should run when opening links. This global config cannot be overridden by hostname.",
 						Kind:        yaml.ScalarNode,
 						Value:       "browser",
 					},
@@ -51,7 +51,7 @@ func rootConfig() *yaml.Node {
 						Value: "dark",
 					},
 					{
-						HeadComment: "# Allow glab to automatically check for updates and notify you when there are new updates.",
+						HeadComment: "# Allow ksoft to automatically check for updates and notify you when there are new updates.",
 						Kind:        yaml.ScalarNode,
 						Value:       "check_update",
 					},
@@ -69,7 +69,7 @@ func rootConfig() *yaml.Node {
 						Value: "false",
 					},
 					{
-						HeadComment: "# Default GitLab hostname to use.",
+						HeadComment: "# Default KhulnaSoft hostname to use.",
 						Kind:        yaml.ScalarNode,
 						Value:       "host",
 					},
@@ -87,7 +87,7 @@ func rootConfig() *yaml.Node {
 						Value: "false",
 					},
 					{
-						HeadComment: "# Configuration specific for GitLab instances.",
+						HeadComment: "# Configuration specific for KhulnaSoft instances.",
 						Kind:        yaml.ScalarNode,
 						Value:       "hosts",
 					},
@@ -120,7 +120,7 @@ func rootConfig() *yaml.Node {
 										Value: "gitlab.com",
 									},
 									{
-										HeadComment: "# Your GitLab access token. To get one, read https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html",
+										HeadComment: "# Your KhulnaSoft access token. To get one, read https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html",
 										Kind:        yaml.ScalarNode,
 										Value:       "token",
 									},
@@ -133,7 +133,7 @@ func rootConfig() *yaml.Node {
 						},
 					},
 					{
-						HeadComment: "# Use aliases to create nicknames for glab commands. Supports shell-executable aliases that may not be glab commands.",
+						HeadComment: "# Use aliases to create nicknames for ksoft commands. Supports shell-executable aliases that may not be ksoft commands.",
 						Kind:        yaml.ScalarNode,
 						Value:       "aliases",
 					},

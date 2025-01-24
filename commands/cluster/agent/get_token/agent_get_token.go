@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	clientauthenticationv1 "k8s.io/client-go/pkg/apis/clientauthentication/v1"
 )
@@ -22,14 +22,14 @@ const (
 var patScopes = []string{"k8s_proxy"}
 
 func NewCmdAgentGetToken(f *cmdutils.Factory) *cobra.Command {
-	desc := "Create and return a k8s_proxy-scoped personal access token to authenticate with a GitLab Agents for Kubernetes."
+	desc := "Create and return a k8s_proxy-scoped personal access token to authenticate with a KhulnaSoft Agents for Kubernetes."
 	agentGetTokenCmd := &cobra.Command{
 		Use:   "get-token [flags]",
 		Short: desc,
 		Long: fmt.Sprintf(`%s
 
 This command creates a personal access token that is valid until the end of the current day.
-You might receive an email from your GitLab instance that a new personal access token has been created.
+You might receive an email from your KhulnaSoft instance that a new personal access token has been created.
 `, desc),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			agentID, err := cmd.Flags().GetInt64("agent")
@@ -58,7 +58,7 @@ func runGetToken(factory *cmdutils.Factory, agentID int64) error {
 		return err
 	}
 
-	patName := fmt.Sprintf("glab-k8s-proxy-%x", randomBytes)
+	patName := fmt.Sprintf("ksoft-k8s-proxy-%x", randomBytes)
 	patExpiresAt := time.Now().Add(24 * time.Hour)
 	pat, err := api.CreatePersonalAccessTokenForCurrentUser(apiClient, patName, patScopes, patExpiresAt)
 	if err != nil {

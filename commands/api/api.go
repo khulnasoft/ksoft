@@ -14,18 +14,18 @@ import (
 	"strconv"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/api"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 	jsonPretty "github.com/tidwall/pretty"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
 )
 
 type ApiOptions struct {
@@ -59,18 +59,18 @@ func NewCmdApi(f *cmdutils.Factory, runF func(*ApiOptions) error) *cobra.Command
 
 	cmd := &cobra.Command{
 		Use:   "api <endpoint>",
-		Short: "Make an authenticated request to the GitLab API.",
+		Short: "Make an authenticated request to the KhulnaSoft API.",
 		Long: heredoc.Docf(`
-		Makes an authenticated HTTP request to the GitLab API, and prints the response.
-		The endpoint argument should either be a path of a GitLab API v4 endpoint, or
-		"graphql" to access the GitLab GraphQL API.
+		Makes an authenticated HTTP request to the KhulnaSoft API, and prints the response.
+		The endpoint argument should either be a path of a KhulnaSoft API v4 endpoint, or
+		"graphql" to access the KhulnaSoft GraphQL API.
 
-		- [GitLab REST API documentation](https://docs.gitlab.com/ee/api/index.html)
-		- [GitLab GraphQL documentation](https://docs.gitlab.com/ee/api/graphql/)
+		- [KhulnaSoft REST API documentation](https://docs.gitlab.com/ee/api/index.html)
+		- [KhulnaSoft GraphQL documentation](https://docs.gitlab.com/ee/api/graphql/)
 
-		If the current directory is a Git directory, uses the GitLab authenticated host in the current
+		If the current directory is a Git directory, uses the KhulnaSoft authenticated host in the current
 		directory. Otherwise, %[1]sgitlab.com%[1]s will be used.
-		To override the GitLab hostname, use '--hostname'.
+		To override the KhulnaSoft hostname, use '--hostname'.
 
 		These placeholder values, when used in the endpoint argument, are
 		replaced with values from the repository of the current directory:
@@ -113,15 +113,15 @@ func NewCmdApi(f *cmdutils.Factory, runF func(*ApiOptions) error) *cobra.Command
 		- The query must fetch the 'pageInfo{ hasNextPage, endCursor }' set of fields from a collection.
 		`, "`"),
 		Example: heredoc.Doc(`
-			$ glab api projects/:fullpath/releases
+			$ ksoft api projects/:fullpath/releases
 
-			$ glab api projects/gitlab-com%2Fwww-gitlab-com/issues
+			$ ksoft api projects/gitlab-com%2Fwww-gitlab-com/issues
 
-			$ glab api issues --paginate
+			$ ksoft api issues --paginate
 
-			$ glab api graphql -f query='
+			$ ksoft api graphql -f query='
 			  query {
-			    project(fullPath: "gitlab-org/gitlab-docs") {
+			    project(fullPath: "khulnasoft-org/gitlab-docs") {
 			      name
 			      forksCount
 			      statistics {
@@ -138,9 +138,9 @@ func NewCmdApi(f *cmdutils.Factory, runF func(*ApiOptions) error) *cobra.Command
 			  }
 			'
 
-			$ glab api graphql --paginate -f query='
+			$ ksoft api graphql --paginate -f query='
 			  query($endCursor: String) {
-			    project(fullPath: "gitlab-org/graphql-sandbox") {
+			    project(fullPath: "khulnasoft-org/graphql-sandbox") {
 			      name
 			      issues(first: 2, after: $endCursor) {
 			        edges {
@@ -158,8 +158,8 @@ func NewCmdApi(f *cmdutils.Factory, runF func(*ApiOptions) error) *cobra.Command
 		`),
 		Annotations: map[string]string{
 			"help:environment": heredoc.Doc(`
-				GITLAB_TOKEN, OAUTH_TOKEN (in order of precedence): an authentication token for API requests.
-				GITLAB_HOST, GITLAB_URI, GITLAB_URL: specify a GitLab host to make request to.
+				KHULNASOFT_TOKEN, OAUTH_TOKEN (in order of precedence): an authentication token for API requests.
+				KHULNASOFT_HOST, KHULNASOFT_URI, KHULNASOFT_URL: specify a KhulnaSoft host to make request to.
 			`),
 		},
 		Args: cobra.ExactArgs(1),
@@ -188,7 +188,7 @@ func NewCmdApi(f *cmdutils.Factory, runF func(*ApiOptions) error) *cobra.Command
 		},
 	}
 
-	cmd.Flags().StringVar(&opts.Hostname, "hostname", "", "The GitLab hostname for the request. Defaults to \"gitlab.com\", or the authenticated host in the current Git directory.")
+	cmd.Flags().StringVar(&opts.Hostname, "hostname", "", "The KhulnaSoft hostname for the request. Defaults to \"gitlab.com\", or the authenticated host in the current Git directory.")
 	cmd.Flags().StringVarP(&opts.RequestMethod, "method", "X", "GET", "The HTTP method for the request.")
 	cmd.Flags().StringArrayVarP(&opts.MagicFields, "field", "F", nil, "Add a parameter of inferred type. Changes the default HTTP method to \"POST\".")
 	cmd.Flags().StringArrayVarP(&opts.RawFields, "raw-field", "f", nil, "Add a string parameter.")
@@ -336,11 +336,11 @@ func processResponse(resp *http.Response, opts *ApiOptions, headersOutputStream 
 	}
 
 	if serverError != "" {
-		fmt.Fprintf(opts.IO.StdErr, "glab: %s\n", serverError)
+		fmt.Fprintf(opts.IO.StdErr, "ksoft: %s\n", serverError)
 		err = cmdutils.SilentError
 		return
 	} else if resp.StatusCode > 299 {
-		fmt.Fprintf(opts.IO.StdErr, "glab: HTTP %d\n", resp.StatusCode)
+		fmt.Fprintf(opts.IO.StdErr, "ksoft: HTTP %d\n", resp.StatusCode)
 		err = cmdutils.SilentError
 		return
 	}

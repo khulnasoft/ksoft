@@ -13,13 +13,13 @@ import (
 	"strings"
 	"time"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
-	"gitlab.com/gitlab-org/cli/pkg/oauth2"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/oauth2"
 )
 
-// AuthType represents an authentication type within GitLab.
+// AuthType represents an authentication type within KhulnaSoft.
 type authType int
 
 const (
@@ -28,18 +28,18 @@ const (
 	PrivateToken
 )
 
-type glabInstall struct {
+type ksoftInstall struct {
 	version, platform, architecture string
 }
 
-var currentGlabInstall glabInstall
+var currentKsoftInstall ksoftInstall
 
-// Global api client to be used throughout glab
+// Global api client to be used throughout ksoft
 var apiClient *Client
 
 // Client represents an argument to NewClient
 type Client struct {
-	// LabClient represents GitLab API client.
+	// LabClient represents KhulnaSoft API client.
 	// Note: this is exported for tests. Do not access it directly. Use Lab() method
 	LabClient *gitlab.Client
 	// internal http client
@@ -63,12 +63,12 @@ type Client struct {
 	refreshLabInstance bool
 }
 
-func (i glabInstall) UserAgent() string {
-	return fmt.Sprintf("glab/%s (%s, %s)", i.version, i.platform, i.architecture)
+func (i ksoftInstall) UserAgent() string {
+	return fmt.Sprintf("ksoft/%s (%s, %s)", i.version, i.platform, i.architecture)
 }
 
 func SetUserAgent(version string, platform string, architecture string) {
-	currentGlabInstall = glabInstall{
+	currentKsoftInstall = ksoftInstall{
 		version:      version,
 		platform:     platform,
 		architecture: architecture,
@@ -76,7 +76,7 @@ func SetUserAgent(version string, platform string, architecture string) {
 }
 
 func init() {
-	// initialise the global api client to be used throughout glab
+	// initialise the global api client to be used throughout ksoft
 	RefreshClient()
 }
 
@@ -147,7 +147,7 @@ func tlsConfig(host string) *tls.Config {
 	return config
 }
 
-// NewClient initializes a api client for use throughout glab.
+// NewClient initializes a api client for use throughout ksoft.
 func NewClient(host, token string, allowInsecure bool, isGraphQL bool, isOAuth2 bool, isJobToken bool) (*Client, error) {
 	apiClient.host = host
 	apiClient.token = token
@@ -321,7 +321,7 @@ func NewClientWithCfg(repoHost string, cfg config.Config, isGraphQL bool) (clien
 	return
 }
 
-// NewLab initializes the GitLab Client
+// NewLab initializes the KhulnaSoft Client
 func (c *Client) NewLab() error {
 	var err error
 	var baseURL string
@@ -349,9 +349,9 @@ func (c *Client) NewLab() error {
 		}
 
 		if err != nil {
-			return fmt.Errorf("failed to initialize GitLab client: %v", err)
+			return fmt.Errorf("failed to initialize KhulnaSoft client: %v", err)
 		}
-		c.LabClient.UserAgent = currentGlabInstall.UserAgent()
+		c.LabClient.UserAgent = currentKsoftInstall.UserAgent()
 
 		if c.token != "" {
 			if c.isOauth2 {
@@ -364,8 +364,8 @@ func (c *Client) NewLab() error {
 	return nil
 }
 
-// Lab returns the initialized GitLab client.
-// Initializes a new GitLab Client if not initialized but error is ignored
+// Lab returns the initialized KhulnaSoft client.
+// Initializes a new KhulnaSoft Client if not initialized but error is ignored
 func (c *Client) Lab() *gitlab.Client {
 	if c.LabClient != nil {
 		return c.LabClient
@@ -413,7 +413,7 @@ func NewHTTPRequest(c *Client, method string, baseURL *url.URL, body io.Reader, 
 		req.Header.Set("User-Agent", c.Lab().UserAgent)
 	}
 
-	// TODO: support GITLAB_CI_TOKEN
+	// TODO: support KHULNASOFT_CI_TOKEN
 	switch c.AuthType {
 	case OAuthToken:
 		req.Header.Set("Authorization", "Bearer "+c.Token())

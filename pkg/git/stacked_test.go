@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 func TestSetLocalConfig(t *testing.T) {
@@ -35,13 +35,13 @@ func TestSetLocalConfig(t *testing.T) {
 			defer os.RemoveAll(tempDir)
 
 			if tt.existingConfig {
-				_ = GitCommand("config", "--local", "this.glabstacks", "prev-value")
+				_ = GitCommand("config", "--local", "this.ksoftstacks", "prev-value")
 			}
 
-			err := SetLocalConfig("this.glabstacks", tt.value)
+			err := SetLocalConfig("this.ksoftstacks", tt.value)
 			require.NoError(t, err)
 
-			config, err := GetAllConfig("this.glabstacks")
+			config, err := GetAllConfig("this.ksoftstacks")
 			require.NoError(t, err)
 
 			// GetAllConfig() appends a new line. Let's get rid of that.

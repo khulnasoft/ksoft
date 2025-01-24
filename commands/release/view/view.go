@@ -7,13 +7,13 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 type ViewOpts struct {
@@ -34,17 +34,17 @@ func NewCmdView(f *cmdutils.Factory) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "view <tag>",
-		Short: "View information about a GitLab release.",
-		Long: heredoc.Doc(`View information about a GitLab release.
+		Short: "View information about a KhulnaSoft release.",
+		Long: heredoc.Doc(`View information about a KhulnaSoft release.
 
 			Without an explicit tag name argument, shows the latest release in the project.
 		`),
 		Example: heredoc.Doc(`
-			# View the latest release of a GitLab repository
-			$ glab release view
+			# View the latest release of a KhulnaSoft repository
+			$ ksoft release view
 
 			# View a release with specified tag name
-			$ glab release view v1.0.1
+			$ ksoft release view v1.0.1
 `),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

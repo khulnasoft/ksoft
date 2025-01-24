@@ -6,17 +6,17 @@ import (
 	"os"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils/upload"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils/upload"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func DisplayAllReleases(io *iostreams.IOStreams, releases []*gitlab.Release, repoName string) string {
@@ -54,7 +54,7 @@ func DisplayRelease(io *iostreams.IOStreams, r *gitlab.Release, repo glrepo.Inte
 		assetsSources += asset.URL + "\n"
 	}
 
-	footer := fmt.Sprintf(c.Gray("View this release on GitLab at %s"), r.Links.Self)
+	footer := fmt.Sprintf(c.Gray("View this release on KhulnaSoft at %s"), r.Links.Self)
 	return fmt.Sprintf("%s\n%s released this %s\n%s - %s\n%s\n%s\n%s\n%s\n%s\n\n%s", // whoops
 		c.Bold(r.Name), r.Author.Name, duration, r.Commit.ShortID, r.TagName, description, c.Bold("ASSETS"),
 		RenderReleaseAssertLinks(r.Assets.Links), c.Bold("SOURCES"), assetsSources, footer,
@@ -96,7 +96,7 @@ func AssetsFromArgs(args []string) (assets []*upload.ReleaseFile, err error) {
 		}
 
 		// Only add a link type if it was specified
-		// Otherwise the GitLab API will default to 'other' if it was omitted
+		// Otherwise the KhulnaSoft API will default to 'other' if it was omitted
 		if linkType != "" {
 			linkTypeVal := gitlab.LinkTypeValue(linkType)
 			rf.Type = &linkTypeVal

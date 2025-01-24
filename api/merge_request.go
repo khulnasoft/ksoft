@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"sort"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 var ErrTodoExists = errors.New("To-do already exists.")
@@ -49,14 +49,14 @@ var GetMR = func(client *gitlab.Client, projectID interface{}, mrID int, opts *g
 // ListGroupMRs retrieves merge requests for a given group with optional filtering by assignees or reviewers.
 //
 // Parameters:
-//   - client: A GitLab client instance.
+//   - client: A KhulnaSoft client instance.
 //   - groupID: The ID or name of the group.
-//   - opts: GitLab-specific options for listing group merge requests.
+//   - opts: KhulnaSoft-specific options for listing group merge requests.
 //   - listOpts: Optional list of arguments to filter by assignees or reviewers.
 //     May be any combination of api.WithMRAssignees and api.WithMRReviewers.
 //
 // Returns:
-//   - A slice of GitLab merge request objects and an error, if any.
+//   - A slice of KhulnaSoft merge request objects and an error, if any.
 //
 // Example usage:
 //
@@ -165,14 +165,14 @@ var ProjectListMROptionsToGroup = func(l *gitlab.ListProjectMergeRequestsOptions
 // ListMRs retrieves merge requests for a given project with optional filtering by assignees or reviewers.
 //
 // Parameters:
-//   - client: A GitLab client instance.
+//   - client: A KhulnaSoft client instance.
 //   - projectID: The ID or name of the project.
-//   - opts: GitLab-specific options for listing merge requests.
+//   - opts: KhulnaSoft-specific options for listing merge requests.
 //   - listOpts: Optional list of arguments to filter by assignees or reviewers.
 //     May be any combination of api.WithMRAssignees and api.WithMRReviewers.
 //
 // Returns:
-//   - A slice of GitLab merge request objects and an error, if any.
+//   - A slice of KhulnaSoft merge request objects and an error, if any.
 //
 // Example usage:
 //

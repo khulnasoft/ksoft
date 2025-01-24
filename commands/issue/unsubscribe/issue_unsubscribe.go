@@ -1,10 +1,10 @@
 package unsubscribe
 
 import (
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
 
-	issuableUnsubscribeCmd "gitlab.com/gitlab-org/cli/commands/issuable/unsubscribe"
+	issuableUnsubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/issuable/unsubscribe"
 
 	"github.com/spf13/cobra"
 )

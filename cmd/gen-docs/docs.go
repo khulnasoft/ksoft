@@ -8,15 +8,15 @@ import (
 	"path/filepath"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/spf13/cobra/doc"
 	"github.com/spf13/pflag"
 
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/commands"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 )
 
 func main() {
@@ -42,35 +42,35 @@ func main() {
 	}
 
 	ioStream, _, _, _ := iostreams.Test()
-	glabCli := commands.NewCmdRoot(&cmdutils.Factory{IO: ioStream}, "", "")
-	glabCli.DisableAutoGenTag = true
+	ksoftCli := commands.NewCmdRoot(&cmdutils.Factory{IO: ioStream}, "", "")
+	ksoftCli.DisableAutoGenTag = true
 	if *manpage {
-		if err := genManPage(glabCli, *path); err != nil {
+		if err := genManPage(ksoftCli, *path); err != nil {
 			fatal(err)
 		}
 	} else {
-		if err := genWebDocs(glabCli, *path); err != nil {
+		if err := genWebDocs(ksoftCli, *path); err != nil {
 			fatal(err)
 		}
 	}
 }
 
-func genManPage(glabCli *cobra.Command, path string) error {
+func genManPage(ksoftCli *cobra.Command, path string) error {
 	header := &doc.GenManHeader{
-		Title:   "glab",
+		Title:   "ksoft",
 		Section: "1",
 		Source:  "",
 		Manual:  "",
 	}
-	err := doc.GenManTree(glabCli, header, path)
+	err := doc.GenManTree(ksoftCli, header, path)
 	if err != nil {
 		return err
 	}
 	return nil
 }
 
-func genWebDocs(glabCli *cobra.Command, path string) error {
-	cmds := glabCli.Commands()
+func genWebDocs(ksoftCli *cobra.Command, path string) error {
+	cmds := ksoftCli.Commands()
 
 	for _, cmd := range cmds {
 		fmt.Println("Generating docs for " + cmd.Name())
@@ -190,7 +190,7 @@ func GenMarkdownCustom(cmd *cobra.Command, w io.Writer) error {
 	buf := new(bytes.Buffer)
 	name := cmd.CommandPath()
 
-	// GitLab Specific Docs Metadata
+	// KhulnaSoft Specific Docs Metadata
 	buf.WriteString("---" + "\n")
 	buf.WriteString("stage: Create" + "\n")
 	buf.WriteString("group: Code Review" + "\n")

@@ -2,8 +2,8 @@ package changelog
 
 import (
 	"github.com/spf13/cobra"
-	changelogGenerateCmd "gitlab.com/gitlab-org/cli/commands/changelog/generate"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	changelogGenerateCmd "gitlab.com/khulnasoft-org/cli/commands/changelog/generate"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 func NewCmdChangelog(f *cmdutils.Factory) *cobra.Command {

@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
 
 	"github.com/pkg/errors"
 )
@@ -108,23 +108,23 @@ func ExpectLines(t T, output string, lines ...string) {
 
 func ClearEnvironmentVariables(t *testing.T) {
 	// prevent using environment variables for test
-	t.Setenv("GITLAB_TOKEN", "")
+	t.Setenv("KHULNASOFT_TOKEN", "")
 	t.Setenv("VISUAL", "")
 	t.Setenv("EDITOR", "")
-	t.Setenv("GITLAB_ACCESS_TOKEN", "")
+	t.Setenv("KHULNASOFT_ACCESS_TOKEN", "")
 	t.Setenv("OAUTH_TOKEN", "")
 }
 
 func GetHostOrSkip(t testing.TB) string {
 	t.Helper()
-	glTestHost := os.Getenv("GITLAB_TEST_HOST")
-	if glTestHost == "" || os.Getenv("GITLAB_TOKEN") == "" {
+	glTestHost := os.Getenv("KHULNASOFT_TEST_HOST")
+	if glTestHost == "" || os.Getenv("KHULNASOFT_TOKEN") == "" {
 		// since token requires `api` privileges we only run integration tests in the canonical project
-		if os.Getenv("CI") == "true" && os.Getenv("CI_PROJECT_NAMESPACE") == "gitlab-org/cli" {
-			t.Log("Expected GITLAB_TEST_HOST and GITLAB_TOKEN to be set in CI. Marking as failed.")
+		if os.Getenv("CI") == "true" && os.Getenv("CI_PROJECT_NAMESPACE") == "khulnasoft-org/cli" {
+			t.Log("Expected KHULNASOFT_TEST_HOST and KHULNASOFT_TOKEN to be set in CI. Marking as failed.")
 			t.Fail()
 		}
-		t.Skip("Set GITLAB_TEST_HOST and GITLAB_TOKEN to run this integration test")
+		t.Skip("Set KHULNASOFT_TEST_HOST and KHULNASOFT_TOKEN to run this integration test")
 	}
 	return glTestHost
 }

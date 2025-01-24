@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func TestAgent_GetKasK8SProxyURL(t *testing.T) {
@@ -16,23 +16,23 @@ func TestAgent_GetKasK8SProxyURL(t *testing.T) {
 		expectedKasK8SProxyURL string
 	}{
 		{
-			name:                   "GitLab >= 17.6, GitLab.com",
+			name:                   "KhulnaSoft >= 17.6, KhulnaSoft.com",
 			externalURL:            "wss://kas.gitlab.com",
 			externalK8SProxyURL:    "https://kas.gitlab.com/k8s-proxy",
 			expectedKasK8SProxyURL: "https://kas.gitlab.com/k8s-proxy",
 		},
 		{
-			name:                   "GitLab < 17.6, Without Subdomain",
+			name:                   "KhulnaSoft < 17.6, Without Subdomain",
 			externalURL:            "wss://example.com",
 			expectedKasK8SProxyURL: "https://example.com/k8s-proxy",
 		},
 		{
-			name:                   "GitLab < 17.6, On subpath",
+			name:                   "KhulnaSoft < 17.6, On subpath",
 			externalURL:            "wss://example.com/-/kubernetes-agent/",
 			expectedKasK8SProxyURL: "https://example.com/-/kubernetes-agent/k8s-proxy",
 		},
 		{
-			name:                   "GitLab < 17.6, On port",
+			name:                   "KhulnaSoft < 17.6, On port",
 			externalURL:            "wss://example.com:4242",
 			expectedKasK8SProxyURL: "https://example.com:4242/k8s-proxy",
 		},

@@ -10,23 +10,23 @@ import (
 	"strings"
 
 	"github.com/AlecAivazis/survey/v2"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/internal/recovery"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/internal/recovery"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 type CreateOpts struct {
@@ -94,16 +94,16 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"new"},
 		Example: heredoc.Doc(`
-			glab mr new
-			glab mr create -a username -t "fix annoying bug"
-			glab mr create -f --draft --label RFC
-			glab mr create --fill --web
-			glab mr create --fill --fill-commit-body --yes
+			ksoft mr new
+			ksoft mr create -a username -t "fix annoying bug"
+			ksoft mr create -f --draft --label RFC
+			ksoft mr create --fill --web
+			ksoft mr create --fill --fill-commit-body --yes
 		`),
 		Args: cobra.ExactArgs(0),
 		PreRun: func(cmd *cobra.Command, args []string) {
 			repoOverride, _ := cmd.Flags().GetString("head")
-			if repoFromEnv := os.Getenv("GITLAB_HEAD_REPO"); repoOverride == "" && repoFromEnv != "" {
+			if repoFromEnv := os.Getenv("KHULNASOFT_HEAD_REPO"); repoOverride == "" && repoFromEnv != "" {
 				repoOverride = repoFromEnv
 			}
 			if repoOverride != "" {
@@ -272,13 +272,13 @@ func createRun(opts *CreateOpts) error {
 
 	if !opts.TargetProject.MergeRequestsEnabled {
 		fmt.Fprintf(opts.IO.StdErr, "Failed to create a merge request for project %q. Please ensure:\n", opts.TargetProject.PathWithNamespace)
-		fmt.Fprintf(opts.IO.StdErr, " - You are authenticated with the GitLab CLI.\n")
+		fmt.Fprintf(opts.IO.StdErr, " - You are authenticated with the KhulnaSoft CLI.\n")
 		fmt.Fprintf(opts.IO.StdErr, " - Merge requests are enabled for this project.\n")
 		fmt.Fprintf(opts.IO.StdErr, " - Your role in this project allows you to create merge requests.\n")
 		return cmdutils.SilentError
 	}
 
-	headRepoRemote, err := repoRemote(opts, headRepo, opts.SourceProject, "glab-head")
+	headRepoRemote, err := repoRemote(opts, headRepo, opts.SourceProject, "ksoft-head")
 	if err != nil {
 		return nil
 	}
@@ -289,7 +289,7 @@ func createRun(opts *CreateOpts) error {
 	if glrepo.IsSame(baseRepo, headRepo) {
 		baseRepoRemote = headRepoRemote
 	} else {
-		baseRepoRemote, err = repoRemote(opts, baseRepo, opts.TargetProject, "glab-base")
+		baseRepoRemote, err = repoRemote(opts, baseRepo, opts.TargetProject, "ksoft-base")
 		if err != nil {
 			return nil
 		}
@@ -383,7 +383,7 @@ func createRun(opts *CreateOpts) error {
 					templateResponse := struct {
 						Index int
 					}{}
-					templateNames, err := cmdutils.ListGitLabTemplates(cmdutils.MergeRequestTemplate)
+					templateNames, err := cmdutils.ListKhulnaSoftTemplates(cmdutils.MergeRequestTemplate)
 					if err != nil {
 						return fmt.Errorf("error getting templates: %w", err)
 					}
@@ -430,7 +430,7 @@ func createRun(opts *CreateOpts) error {
 							templateContents += "Signed-off-by: " + u.Name + "<" + u.Email + ">"
 						}
 					} else {
-						templateContents, err = cmdutils.LoadGitLabTemplate(cmdutils.MergeRequestTemplate, templateName)
+						templateContents, err = cmdutils.LoadKhulnaSoftTemplate(cmdutils.MergeRequestTemplate, templateName)
 						if err != nil {
 							return fmt.Errorf("failed to get template contents: %w", err)
 						}
@@ -758,7 +758,7 @@ func generateMRCompareURL(opts *CreateOpts) (string, error) {
 	if len(opts.Labels) > 0 {
 		// this uses the slash commands to add labels to the description
 		// See https://docs.gitlab.com/ee/user/project/quick_actions.html
-		// See also https://gitlab.com/gitlab-org/gitlab-foss/-/issues/19731#note_32550046
+		// See also https://gitlab.com/khulnasoft-org/gitlab-foss/-/issues/19731#note_32550046
 		description += fmt.Sprintf("\n/label ~%s", strings.Join(opts.Labels, ", ~"))
 	}
 	if len(opts.Assignees) > 0 {

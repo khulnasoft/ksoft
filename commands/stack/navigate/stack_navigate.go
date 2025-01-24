@@ -7,9 +7,9 @@ import (
 	"github.com/AlecAivazis/survey/v2"
 
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 )
 
 func baseCommand() (git.Stack, error) {
@@ -31,7 +31,7 @@ func NewCmdStackFirst(f *cmdutils.Factory) *cobra.Command {
 		Use:     "first",
 		Short:   "Moves to the first diff in the stack. (EXPERIMENTAL.)",
 		Long:    "Moves to the first diff in the stack, and checks out that branch.\n" + text.ExperimentalString,
-		Example: "glab stack first",
+		Example: "ksoft stack first",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			stack, err := baseCommand()
 			if err != nil {
@@ -60,7 +60,7 @@ func NewCmdStackNext(f *cmdutils.Factory) *cobra.Command {
 		Use:     "next",
 		Short:   "Moves to the next diff in the stack. (EXPERIMENTAL.)",
 		Long:    "Moves to the next diff in the stack, and checks out that branch.\n" + text.ExperimentalString,
-		Example: "glab stack next",
+		Example: "ksoft stack next",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			stack, err := baseCommand()
 			if err != nil {
@@ -73,7 +73,7 @@ func NewCmdStackNext(f *cmdutils.Factory) *cobra.Command {
 			}
 
 			if ref.IsLast() {
-				return fmt.Errorf("you are already at the last diff. Use `glab stack list` to see the complete list.")
+				return fmt.Errorf("you are already at the last diff. Use `ksoft stack list` to see the complete list.")
 			}
 
 			err = git.CheckoutBranch(stack.Refs[ref.Next].Branch)
@@ -94,7 +94,7 @@ func NewCmdStackPrev(f *cmdutils.Factory) *cobra.Command {
 		Use:     "prev",
 		Short:   "Moves to the previous diff in the stack. (EXPERIMENTAL.)",
 		Long:    "Moves to the previous diff in the stack, and checks out that branch.\n" + text.ExperimentalString,
-		Example: "glab stack prev",
+		Example: "ksoft stack prev",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			stack, err := baseCommand()
 			if err != nil {
@@ -107,7 +107,7 @@ func NewCmdStackPrev(f *cmdutils.Factory) *cobra.Command {
 			}
 
 			if ref.IsFirst() {
-				return fmt.Errorf("you are already at the first diff. Use `glab stack list` to see the complete list.")
+				return fmt.Errorf("you are already at the first diff. Use `ksoft stack list` to see the complete list.")
 			}
 
 			err = git.CheckoutBranch(stack.Refs[ref.Prev].Branch)
@@ -128,7 +128,7 @@ func NewCmdStackLast(f *cmdutils.Factory) *cobra.Command {
 		Use:     "last",
 		Short:   "Moves to the last diff in the stack. (EXPERIMENTAL.)",
 		Long:    "Moves to the last diff in the stack, and checks out that branch.\n" + text.ExperimentalString,
-		Example: "glab stack last",
+		Example: "ksoft stack last",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			stack, err := baseCommand()
 			if err != nil {
@@ -158,7 +158,7 @@ func NewCmdStackMove(f *cmdutils.Factory) *cobra.Command {
 		Use:     "move",
 		Short:   "Moves to any selected entry in the stack. (EXPERIMENTAL.)",
 		Long:    "Shows a menu with a fuzzy finder to select a stack.\n" + text.ExperimentalString,
-		Example: "glab stack move",
+		Example: "ksoft stack move",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			stack, err := baseCommand()
 			if err != nil {

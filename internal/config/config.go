@@ -8,7 +8,7 @@ import (
 	"sort"
 
 	"github.com/zalando/go-keyring"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
 	"gopkg.in/yaml.v3"
 )
 
@@ -21,7 +21,7 @@ const (
 	defaultAPIProtocol  = "https"
 )
 
-// A Config reads and writes persistent configuration for glab.
+// A Config reads and writes persistent configuration for ksoft.
 type Config interface {
 	Get(string, string) (string, error)
 	GetWithSource(string, string, bool) (string, string, error)
@@ -163,7 +163,7 @@ func NewBlankRoot() *yaml.Node {
 	return rootConfig()
 }
 
-// A fileConfig reads and writes glab configuration to a file on disk.
+// A fileConfig reads and writes ksoft configuration to a file on disk.
 type fileConfig struct {
 	ConfigMap
 	documentRoot *yaml.Node
@@ -204,7 +204,7 @@ func (c *fileConfig) GetWithSource(hostname, key string, searchENVVars bool) (va
 			}
 
 			if (err != nil || hostValue == "") && key == "token" {
-				token, err := keyring.Get("glab:"+hostname, "")
+				token, err := keyring.Get("ksoft:"+hostname, "")
 
 				if err == nil {
 					return token, "keyring", nil
@@ -496,7 +496,7 @@ func (c *fileConfig) parseHosts(hostsEntry *yaml.Node) ([]*HostConfig, error) {
 	return hostConfigs, nil
 }
 
-// GetFromEnv is just a wrapper for os.GetEnv but checks for matching names used in previous glab versions and
+// GetFromEnv is just a wrapper for os.GetEnv but checks for matching names used in previous ksoft versions and
 // retrieves the value of the environment if any of the matching names have been set.
 // It returns the value, which will be empty if the variable is not present.
 func GetFromEnv(key string) (value string) {

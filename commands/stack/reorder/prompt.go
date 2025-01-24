@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 // parseReorderFile removes comments and trims space for all non-comment lines
@@ -63,7 +63,7 @@ func promptForOrder(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor, st
 		return []string{}, errors.New("No TTY available")
 	}
 
-	promptResponse, err := getText(editor, "glab-stack-reorder*.gitrebase", message)
+	promptResponse, err := getText(editor, "ksoft-stack-reorder*.gitrebase", message)
 	if err != nil {
 		return []string{}, err
 	}

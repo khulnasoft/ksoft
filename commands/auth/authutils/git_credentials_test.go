@@ -11,13 +11,13 @@ func Test_isOurCredentialHelper(t *testing.T) {
 		want bool
 	}{
 		{
-			name: "looks like glab but isn't",
-			arg:  "glab auth",
+			name: "looks like ksoft but isn't",
+			arg:  "ksoft auth",
 			want: false,
 		},
 		{
 			name: "ours",
-			arg:  "!/path/to/glab auth",
+			arg:  "!/path/to/ksoft auth",
 			want: true,
 		},
 		{

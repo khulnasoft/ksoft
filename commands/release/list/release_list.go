@@ -3,14 +3,14 @@ package list
 import (
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/api"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdReleaseList(f *cmdutils.Factory) *cobra.Command {
@@ -30,7 +30,7 @@ func NewCmdReleaseList(f *cmdutils.Factory) *cobra.Command {
 
 	releaseListCmd.Flags().StringP("tag", "t", "", "Filter releases by tag <name>.")
 	// deprecate in favour of the `release view` command
-	_ = releaseListCmd.Flags().MarkDeprecated("tag", "Use `glab release view <tag>` instead.")
+	_ = releaseListCmd.Flags().MarkDeprecated("tag", "Use `ksoft release view <tag>` instead.")
 
 	// make it hidden but still accessible
 	// TODO: completely remove before a major release (v2.0.0+)

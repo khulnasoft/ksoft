@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"io"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 // ConflictDirectAssetPathError is returned when both direct_asset_path and the deprecated filepath as specified for an asset link.
@@ -129,7 +129,7 @@ func (c *Context) CreateReleaseAssetLinks(projectID string, tagName string) erro
 }
 
 // aliasFilePathToDirectAssetPath ensures that the Asset Link uses the direct_asset_path and not the filepath.
-// The filepath is deprecated and will be fully removed in GitLab 17.0.
+// The filepath is deprecated and will be fully removed in KhulnaSoft 17.0.
 // See https://docs.gitlab.com/ee/update/deprecations.html?removal_milestone=17.0#filepath-field-in-releases-and-release-links-apis
 func aliasFilePathToDirectAssetPath(asset *ReleaseAsset) (bool /* aliased */, error) {
 	if asset.FilePath == nil || *asset.FilePath == "" {
@@ -159,7 +159,7 @@ func (c *Context) CreateReleaseAssetFromProjectFile(releaseFile *ReleaseFile, pr
 	//
 	// It has a structure like so:
 	// FullPath: /-/project/[project_id]/uploads/[hash]/[file]
-	// Or on older GitLab prior to 17:
+	// Or on older KhulnaSoft prior to 17:
 	// FullPath: /[namespace]/[project]/uploads/[hash]/[file]
 	//
 	// Thus, we append it to the base URL to get a usable link.

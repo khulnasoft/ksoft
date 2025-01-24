@@ -7,12 +7,12 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/commands/ci/ciutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/ci/ciutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 const (
@@ -24,10 +24,10 @@ func NewCmdCancel(f *cmdutils.Factory) *cobra.Command {
 		Use:   "job <id> [flags]",
 		Short: `Cancel CI/CD jobs.`,
 		Example: heredoc.Doc(`
-	glab ci cancel job 1504182795
-	glab ci cancel job 1504182795,1504182795
-	glab ci cancel job "1504182795 1504182795"
-	glab ci cancel job 1504182795,1504182795 --dry-run
+	ksoft ci cancel job 1504182795
+	ksoft ci cancel job 1504182795,1504182795
+	ksoft ci cancel job "1504182795 1504182795"
+	ksoft ci cancel job 1504182795,1504182795 --dry-run
 	`),
 		Long: ``,
 		Args: func(cmd *cobra.Command, args []string) error {

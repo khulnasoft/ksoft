@@ -19,7 +19,7 @@
 
 **Your Environment**
 <!--- Include as many relevant details about the environment you experienced the bug in -->
-* Version used (Run `glab --version`):
+* Version used (Run `ksoft --version`):
 * Operating System and version:
 
 /label ~"gh-new"

@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 func Test_matchBranchesToStack(t *testing.T) {
@@ -312,7 +312,7 @@ func Test_updateMRs(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			git.InitGitRepoWithCommit(t)
 
-			gitAddRemote := git.GitCommand("remote", "add", "origin", "http://gitlab.com/gitlab-org/cli.git")
+			gitAddRemote := git.GitCommand("remote", "add", "origin", "http://gitlab.com/khulnasoft-org/cli.git")
 			_, err := run.PrepareCmd(gitAddRemote).Output()
 			require.NoError(t, err)
 

@@ -4,15 +4,15 @@ import (
 	"errors"
 	"fmt"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/variable/variableutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/variable/variableutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 )
 
 type UpdateOpts struct {
@@ -40,13 +40,13 @@ func NewCmdSet(f *cmdutils.Factory, runE func(opts *UpdateOpts) error) *cobra.Co
 		Short: "Update an existing variable for a project or group.",
 		Args:  cobra.RangeArgs(1, 2),
 		Example: heredoc.Doc(`
-			glab variable update WITH_ARG "some value"
-			glab variable update FROM_FLAG -v "some value"
-			glab variable update FROM_ENV_WITH_ARG "${ENV_VAR}"
-			glab variable update FROM_ENV_WITH_FLAG -v"${ENV_VAR}"
-			glab variable update FROM_FILE < secret.txt
-			cat file.txt | glab variable update SERVER_TOKEN
-			cat token.txt | glab variable update GROUP_TOKEN -g mygroup --scope=prod
+			ksoft variable update WITH_ARG "some value"
+			ksoft variable update FROM_FLAG -v "some value"
+			ksoft variable update FROM_ENV_WITH_ARG "${ENV_VAR}"
+			ksoft variable update FROM_ENV_WITH_FLAG -v"${ENV_VAR}"
+			ksoft variable update FROM_FILE < secret.txt
+			cat file.txt | ksoft variable update SERVER_TOKEN
+			cat token.txt | ksoft variable update GROUP_TOKEN -g mygroup --scope=prod
 		`),
 		RunE: func(cmd *cobra.Command, args []string) (err error) {
 			// Supports repo override

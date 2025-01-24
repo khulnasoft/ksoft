@@ -14,7 +14,7 @@ func EnableRepoOverride(cmd *cobra.Command, f *Factory) {
 		if err != nil {
 			return err
 		}
-		if repoFromEnv := os.Getenv("GITLAB_REPO"); repoOverride == "" && repoFromEnv != "" {
+		if repoFromEnv := os.Getenv("KHULNASOFT_REPO"); repoOverride == "" && repoFromEnv != "" {
 			repoOverride = repoFromEnv
 		}
 		if repoOverride != "" {

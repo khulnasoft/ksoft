@@ -5,10 +5,10 @@ import (
 	"io"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/stretchr/testify/assert"
@@ -35,9 +35,9 @@ func TestAliasList(t *testing.T) {
 			config: heredoc.Doc(`
 				aliases:
 				  co: mr checkout
-				  gc: "!glab mr create -f \"$@\" | pbcopy"
+				  gc: "!ksoft mr create -f \"$@\" | pbcopy"
 			`),
-			wantStdout: "co\tmr checkout\ngc\t!glab mr create -f \"$@\" | pbcopy\n",
+			wantStdout: "co\tmr checkout\ngc\t!ksoft mr create -f \"$@\" | pbcopy\n",
 			wantStderr: "",
 			isaTTy:     true,
 		},

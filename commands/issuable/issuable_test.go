@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func TestValidateIncidentCmd(t *testing.T) {
@@ -64,7 +64,7 @@ func TestValidateIncidentCmd(t *testing.T) {
 			if !valid {
 				assert.Equal(
 					t,
-					fmt.Sprintf("Incident not found, but an issue with the provided ID exists. Run `glab issue %[1]s <id>` to %[1]s.", tt.subcmd),
+					fmt.Sprintf("Incident not found, but an issue with the provided ID exists. Run `ksoft issue %[1]s <id>` to %[1]s.", tt.subcmd),
 					msg,
 				)
 			}

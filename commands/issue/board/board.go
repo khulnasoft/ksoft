@@ -2,15 +2,15 @@ package board
 
 import (
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	boardCreateCmd "gitlab.com/gitlab-org/cli/commands/issue/board/create"
-	boardViewCmd "gitlab.com/gitlab-org/cli/commands/issue/board/view"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	boardCreateCmd "gitlab.com/khulnasoft-org/cli/commands/issue/board/create"
+	boardViewCmd "gitlab.com/khulnasoft-org/cli/commands/issue/board/view"
 )
 
 func NewCmdBoard(f *cmdutils.Factory) *cobra.Command {
 	issueCmd := &cobra.Command{
 		Use:   "board [command] [flags]",
-		Short: `Work with GitLab Issue Boards in the given project.`,
+		Short: `Work with KhulnaSoft Issue Boards in the given project.`,
 		Long:  ``,
 	}
 

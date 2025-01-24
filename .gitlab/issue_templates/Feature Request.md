@@ -4,7 +4,7 @@ Please read this!
 Before opening a new issue, make sure to search for keywords in the issues
 filtered by the "feature" label:
 
- - https://gitlab.com/gitlab-org/cli/-/issues/?label_name%5B%5D=type%3A%3Afeature
+ - https://gitlab.com/khulnasoft-org/cli/-/issues/?label_name%5B%5D=type%3A%3Afeature
 
 and verify the issue you're about to submit isn't a duplicate.
 --->
@@ -23,4 +23,4 @@ and verify the issue you're about to submit isn't a duplicate.
 
 ### Links / references
 
-/label ~"type::feature" ~"devops::create" ~"group::code review" ~"Category:GitLab CLI" ~"cli"
+/label ~"type::feature" ~"devops::create" ~"group::code review" ~"Category:KhulnaSoft CLI" ~"cli"

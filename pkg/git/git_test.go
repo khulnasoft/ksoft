@@ -9,8 +9,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/stretchr/testify/require"
 )
@@ -201,10 +201,10 @@ func TestReadBranchConfig(t *testing.T) {
 	defer teardown()
 
 	cs.Stub(`branch.branch-name.remote origin
-branch.branch.remote git@gitlab.com:glab-test/test.git
+branch.branch.remote git@gitlab.com:ksoft-test/test.git
 branch.branch.merge refs/heads/branch-name`)
 
-	u, err := ParseURL("git@gitlab.com:glab-test/test.git")
+	u, err := ParseURL("git@gitlab.com:ksoft-test/test.git")
 	assert.Nil(t, err)
 	wantCfg := BranchConfig{
 		"origin",
@@ -302,12 +302,12 @@ func TestGetRemoteURL(t *testing.T) {
 	t.Run("is valid", func(t *testing.T) {
 		InitGitRepo(t)
 
-		_, err := GitCommand("config", "remote.origin.url", getEnv("CI_PROJECT_PATH", "gitlab-org/cli")).Output()
+		_, err := GitCommand("config", "remote.origin.url", getEnv("CI_PROJECT_PATH", "khulnasoft-org/cli")).Output()
 		require.NoError(t, err)
 
 		got, err := GetRemoteURL("origin")
 
-		require.Contains(t, got, getEnv("CI_PROJECT_PATH", "gitlab-org/cli"))
+		require.Contains(t, got, getEnv("CI_PROJECT_PATH", "khulnasoft-org/cli"))
 		require.NoError(t, err)
 	})
 

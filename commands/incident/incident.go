@@ -2,15 +2,15 @@ package incident
 
 import (
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
-	incidentCloseCmd "gitlab.com/gitlab-org/cli/commands/incident/close"
-	incidentListCmd "gitlab.com/gitlab-org/cli/commands/incident/list"
-	incidentNoteCmd "gitlab.com/gitlab-org/cli/commands/incident/note"
-	incidentReopenCmd "gitlab.com/gitlab-org/cli/commands/incident/reopen"
-	incidentSubscribeCmd "gitlab.com/gitlab-org/cli/commands/incident/subscribe"
-	incidentUnsubscribeCmd "gitlab.com/gitlab-org/cli/commands/incident/unsubscribe"
-	incidentViewCmd "gitlab.com/gitlab-org/cli/commands/incident/view"
+	incidentCloseCmd "gitlab.com/khulnasoft-org/cli/commands/incident/close"
+	incidentListCmd "gitlab.com/khulnasoft-org/cli/commands/incident/list"
+	incidentNoteCmd "gitlab.com/khulnasoft-org/cli/commands/incident/note"
+	incidentReopenCmd "gitlab.com/khulnasoft-org/cli/commands/incident/reopen"
+	incidentSubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/incident/subscribe"
+	incidentUnsubscribeCmd "gitlab.com/khulnasoft-org/cli/commands/incident/unsubscribe"
+	incidentViewCmd "gitlab.com/khulnasoft-org/cli/commands/incident/view"
 
 	"github.com/spf13/cobra"
 )
@@ -18,10 +18,10 @@ import (
 func NewCmdIncident(f *cmdutils.Factory) *cobra.Command {
 	incidentCmd := &cobra.Command{
 		Use:   "incident [command] [flags]",
-		Short: `Work with GitLab incidents.`,
+		Short: `Work with KhulnaSoft incidents.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			glab incident list
+			ksoft incident list
 		`),
 		Annotations: map[string]string{
 			"help:arguments": heredoc.Doc(`

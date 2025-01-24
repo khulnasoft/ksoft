@@ -4,11 +4,11 @@ import (
 	"net/http"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/test"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 )
 
 func runCommand(rt http.RoundTripper, version string) (*test.CmdOut, error) {
@@ -36,14 +36,14 @@ func TestNewCheckUpdateCmd(t *testing.T) {
 			args: args{
 				version: "v1.11.1",
 			},
-			stdErr: "You are already using the latest version of glab!\n",
+			stdErr: "You are already using the latest version of ksoft!\n",
 		},
 		{
 			name: "older version",
 			args: args{
 				version: "v1.11.0",
 			},
-			stdErr: "A new version of glab has been released: v1.11.0 -> v1.11.1\nhttps://gitlab.com/gitlab-org/cli/-/releases/v1.11.1\n",
+			stdErr: "A new version of ksoft has been released: v1.11.0 -> v1.11.1\nhttps://gitlab.com/khulnasoft-org/cli/-/releases/v1.11.1\n",
 		},
 	}
 	for _, tt := range tests {
@@ -53,9 +53,9 @@ func TestNewCheckUpdateCmd(t *testing.T) {
 			}
 			defer fakeHTTP.Verify(t)
 
-			fakeHTTP.RegisterResponder(http.MethodGet, `https://gitlab.com/api/v4/projects/gitlab-org/cli/releases?page=1&per_page=1`,
+			fakeHTTP.RegisterResponder(http.MethodGet, `https://gitlab.com/api/v4/projects/khulnasoft-org/cli/releases?page=1&per_page=1`,
 				func(req *http.Request) (*http.Response, error) {
-					// Ensure no token is sent when checking for a glab update
+					// Ensure no token is sent when checking for a ksoft update
 					assert.Empty(t, req.Header.Get("Private-Token"))
 
 					resp, _ := httpmock.NewStringResponse(http.StatusOK, `[{
@@ -84,7 +84,7 @@ func TestNewCheckUpdateCmd_error(t *testing.T) {
 	}
 	defer fakeHTTP.Verify(t)
 
-	fakeHTTP.RegisterResponder(http.MethodGet, `https://gitlab.com/api/v4/projects/gitlab-org/cli/releases?page=1&per_page=1`,
+	fakeHTTP.RegisterResponder(http.MethodGet, `https://gitlab.com/api/v4/projects/khulnasoft-org/cli/releases?page=1&per_page=1`,
 		httpmock.NewStringResponse(http.StatusNotFound, `
 				{
 					"message": "test error"
@@ -94,7 +94,7 @@ func TestNewCheckUpdateCmd_error(t *testing.T) {
 	output, err := runCommand(fakeHTTP, "1.11.0")
 
 	assert.NotNil(t, err)
-	assert.Equal(t, `failed checking for glab updates: 404 Not Found`, err.Error())
+	assert.Equal(t, `failed checking for ksoft updates: 404 Not Found`, err.Error())
 	assert.Equal(t, "", output.String())
 	assert.Equal(t, "", output.Stderr())
 }
@@ -105,13 +105,13 @@ func TestNewCheckUpdateCmd_no_release(t *testing.T) {
 	}
 	defer fakeHTTP.Verify(t)
 
-	fakeHTTP.RegisterResponder(http.MethodGet, `https://gitlab.com/api/v4/projects/gitlab-org/cli/releases?page=1&per_page=1`,
+	fakeHTTP.RegisterResponder(http.MethodGet, `https://gitlab.com/api/v4/projects/khulnasoft-org/cli/releases?page=1&per_page=1`,
 		httpmock.NewStringResponse(http.StatusOK, `[]`))
 
 	output, err := runCommand(fakeHTTP, "1.11.0")
 
 	assert.NotNil(t, err)
-	assert.Equal(t, "no release found for glab.", err.Error())
+	assert.Equal(t, "no release found for ksoft.", err.Error())
 	assert.Equal(t, "", output.String())
 	assert.Equal(t, "", output.Stderr())
 }

@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 
 	"github.com/MakeNowJust/heredoc/v2"
 )
@@ -94,16 +94,16 @@ func Test_remoteResolverErrors(t *testing.T) {
 			name:         "No match with host override",
 			remotes:      testRemotes,
 			hostOverride: "nomatch.org",
-			expectedError: "none of the git remotes configured for this repository correspond to the GITLAB_HOST environment variable. " +
+			expectedError: "none of the git remotes configured for this repository correspond to the KHULNASOFT_HOST environment variable. " +
 				"Try adding a matching remote or unsetting the variable.\n\n" +
-				"GITLAB_HOST is currently set to nomatch.org\n\n" +
+				"KHULNASOFT_HOST is currently set to nomatch.org\n\n" +
 				"Configured remotes: example.org, example3.org, example2.org",
 		},
 		{
 			name:    "No match",
 			remotes: testRemotes,
-			expectedError: "none of the git remotes configured for this repository point to a known GitLab host. " +
-				"Please use `glab auth login` to authenticate and configure a new host for glab.\n\n" +
+			expectedError: "none of the git remotes configured for this repository point to a known KhulnaSoft host. " +
+				"Please use `ksoft auth login` to authenticate and configure a new host for ksoft.\n\n" +
 				"Configured remotes: example.org, example3.org, example2.org",
 		},
 	}

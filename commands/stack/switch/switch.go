@@ -6,9 +6,9 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 )
 
 func NewCmdStackSwitch(f *cmdutils.Factory) *cobra.Command {
@@ -16,11 +16,11 @@ func NewCmdStackSwitch(f *cmdutils.Factory) *cobra.Command {
 		Use:   "switch <stack-name>",
 		Short: "Switch between stacks. (EXPERIMENTAL.)",
 		Long: heredoc.Doc(
-			"Switch between stacks to work on another stack created with \"glab stack create\".\n" +
+			"Switch between stacks to work on another stack created with \"ksoft stack create\".\n" +
 				"To see the list of all stacks, check the `.git/stacked/` directory.\n" +
 				text.ExperimentalString,
 		),
-		Example: "glab stack switch <stack-name>",
+		Example: "ksoft stack switch <stack-name>",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if err := switchFunc(f, args[0]); err != nil {
 				return fmt.Errorf("switching stacks failed: %w", err)
@@ -57,7 +57,7 @@ func switchFunc(f *cmdutils.Factory, name string) error {
 		return fmt.Errorf("no stack named %q found", name)
 	}
 
-	err = git.SetLocalConfig("glab.currentstack", name)
+	err = git.SetLocalConfig("ksoft.currentstack", name)
 	if err != nil {
 		return fmt.Errorf("error setting local Git config: %w", err)
 	}

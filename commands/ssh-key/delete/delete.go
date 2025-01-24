@@ -7,13 +7,13 @@ import (
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 type DeleteOpts struct {
@@ -37,13 +37,13 @@ func NewCmdDelete(f *cmdutils.Factory, runE func(*DeleteOpts) error) *cobra.Comm
 		Example: heredoc.Doc(
 			`
 		# Delete SSH key with ID as argument
-		$ glab ssh-key delete 7750633
+		$ ksoft ssh-key delete 7750633
 
 		# Interactive
-		$ glab ssh-key delete
+		$ ksoft ssh-key delete
 
 		# Interactive, with pagination
-		$ glab ssh-key delete -P 50 -p 2`,
+		$ ksoft ssh-key delete -P 50 -p 2`,
 		),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

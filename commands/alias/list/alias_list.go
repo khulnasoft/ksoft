@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"sort"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
 	"github.com/spf13/cobra"
 )

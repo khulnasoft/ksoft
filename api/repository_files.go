@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"net/http"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 const (
-	commitAuthorName  = "glab"
-	commitAuthorEmail = "noreply@glab.gitlab.com"
+	commitAuthorName  = "ksoft"
+	commitAuthorEmail = "noreply@ksoft.gitlab.com"
 )
 
 // GetFile retrieves a file from repository. Note that file content is Base64 encoded.
@@ -43,7 +43,7 @@ var SyncFile = func(client *gitlab.Client, projectID interface{}, path string, c
 		_, _, err := client.RepositoryFiles.CreateFile(projectID, path, &gitlab.CreateFileOptions{
 			Branch:        gitlab.Ptr(ref),
 			Content:       gitlab.Ptr(string(content)),
-			CommitMessage: gitlab.Ptr(fmt.Sprintf("Add %s via glab file sync", path)),
+			CommitMessage: gitlab.Ptr(fmt.Sprintf("Add %s via ksoft file sync", path)),
 			AuthorName:    gitlab.Ptr(commitAuthorName),
 			AuthorEmail:   gitlab.Ptr(commitAuthorEmail),
 		})
@@ -54,7 +54,7 @@ var SyncFile = func(client *gitlab.Client, projectID interface{}, path string, c
 	_, _, err = client.RepositoryFiles.UpdateFile(projectID, path, &gitlab.UpdateFileOptions{
 		Branch:        gitlab.Ptr(ref),
 		Content:       gitlab.Ptr(string(content)),
-		CommitMessage: gitlab.Ptr(fmt.Sprintf("Update %s via glab file sync", path)),
+		CommitMessage: gitlab.Ptr(fmt.Sprintf("Update %s via ksoft file sync", path)),
 		AuthorName:    gitlab.Ptr(commitAuthorName),
 		AuthorEmail:   gitlab.Ptr(commitAuthorEmail),
 	})
@@ -65,7 +65,7 @@ var CreateFile = func(client *gitlab.Client, projectID interface{}, path string,
 	_, _, err := client.RepositoryFiles.CreateFile(projectID, path, &gitlab.CreateFileOptions{
 		Branch:        gitlab.Ptr(ref),
 		Content:       gitlab.Ptr(string(content)),
-		CommitMessage: gitlab.Ptr(fmt.Sprintf("Add %s via glab file sync", path)),
+		CommitMessage: gitlab.Ptr(fmt.Sprintf("Add %s via ksoft file sync", path)),
 		AuthorName:    gitlab.Ptr(commitAuthorName),
 		AuthorEmail:   gitlab.Ptr(commitAuthorEmail),
 	})
@@ -76,7 +76,7 @@ var UpdateFile = func(client *gitlab.Client, projectID interface{}, path string,
 	_, _, err := client.RepositoryFiles.UpdateFile(projectID, path, &gitlab.UpdateFileOptions{
 		Branch:        gitlab.Ptr(ref),
 		Content:       gitlab.Ptr(string(content)),
-		CommitMessage: gitlab.Ptr(fmt.Sprintf("Update %s via glab file sync", path)),
+		CommitMessage: gitlab.Ptr(fmt.Sprintf("Update %s via ksoft file sync", path)),
 		AuthorName:    gitlab.Ptr(commitAuthorName),
 		AuthorEmail:   gitlab.Ptr(commitAuthorEmail),
 	})

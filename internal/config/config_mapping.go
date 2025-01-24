@@ -19,7 +19,7 @@ func ConfigKeyEquivalence(key string) string {
 		return "no_prompt"
 	case "git_remote_url_var", "git_remote_alias", "remote_alias", "remote_nickname", "git_remote_nickname":
 		return "remote_alias"
-	case "editor", "visual", "glab_editor":
+	case "editor", "visual", "ksoft_editor":
 		return "editor"
 	case "client_id":
 		return "client_id"
@@ -34,19 +34,19 @@ func EnvKeyEquivalence(key string) []string {
 	// we only have a set default for one setting right now
 	switch key {
 	case "api_host":
-		return []string{"GITLAB_API_HOST"}
+		return []string{"KHULNASOFT_API_HOST"}
 	case "host":
-		return []string{"GITLAB_HOST", "GITLAB_URI", "GL_HOST"}
+		return []string{"KHULNASOFT_HOST", "KHULNASOFT_URI", "GL_HOST"}
 	case "token":
-		return []string{"GITLAB_TOKEN", "GITLAB_ACCESS_TOKEN", "OAUTH_TOKEN"}
+		return []string{"KHULNASOFT_TOKEN", "KHULNASOFT_ACCESS_TOKEN", "OAUTH_TOKEN"}
 	case "no_prompt":
 		return []string{"NO_PROMPT", "PROMPT_DISABLED"}
-	case "editor", "visual", "glab_editor":
-		return []string{"GLAB_EDITOR", "VISUAL", "EDITOR"}
+	case "editor", "visual", "ksoft_editor":
+		return []string{"KSOFT_EDITOR", "VISUAL", "EDITOR"}
 	case "remote_alias":
 		return []string{"GIT_REMOTE_URL_VAR", "GIT_REMOTE_ALIAS", "REMOTE_ALIAS", "REMOTE_NICKNAME", "GIT_REMOTE_NICKNAME"}
 	case "client_id":
-		return []string{"GITLAB_CLIENT_ID"}
+		return []string{"KHULNASOFT_CLIENT_ID"}
 	default:
 		return []string{strings.ToUpper(key)}
 	}

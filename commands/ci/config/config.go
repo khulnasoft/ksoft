@@ -1,8 +1,8 @@
 package config
 
 import (
-	ConfigCompileCmd "gitlab.com/gitlab-org/cli/commands/ci/config/compile"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	ConfigCompileCmd "gitlab.com/khulnasoft-org/cli/commands/ci/config/compile"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 
 	"github.com/spf13/cobra"
 )
@@ -10,7 +10,7 @@ import (
 func NewCmdConfig(f *cmdutils.Factory) *cobra.Command {
 	ConfigCmd := &cobra.Command{
 		Use:   "config <command> [flags]",
-		Short: `Work with GitLab CI/CD configuration.`,
+		Short: `Work with KhulnaSoft CI/CD configuration.`,
 		Long:  ``,
 	}
 	ConfigCmd.AddCommand(ConfigCompileCmd.NewCmdConfigCompile(f))

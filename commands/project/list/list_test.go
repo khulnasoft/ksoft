@@ -4,11 +4,11 @@ import (
 	"net/http"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, isTTY bool, args string) (*test.CmdOut, error) {
@@ -34,7 +34,7 @@ func TestProjectList(t *testing.T) {
 	projectResponse := `[{
 							"id": 123,
  							"description": "This is a test project",
- 							"path_with_namespace": "gitlab-org/incubation-engineering/service-desk/meta"
+ 							"path_with_namespace": "khulnasoft-org/incubation-engineering/service-desk/meta"
 					}]`
 	groupResponse := `[{
 							"id": 456,
@@ -69,7 +69,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when starred is passed as an arg, filters by starred",
@@ -80,7 +80,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--starred",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when member is passed as an arg, filters by member",
@@ -91,7 +91,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--member",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when mine is passed explicitly as an arg, filters by ownership",
@@ -102,7 +102,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--mine",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when mine and starred are passed as args, filters by ownership and starred",
@@ -113,7 +113,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--mine --starred",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when starred and member are passed as args, filters by starred and membership",
@@ -124,7 +124,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--starred --member",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when mine and membership are passed as args, filters by ownership and membership",
@@ -135,7 +135,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--mine --member",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "when mine, membership and starred is passed explicitly as arguments, filters by ownership, membership and starred",
@@ -146,7 +146,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--mine --member --starred",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all projects, no filters",
@@ -157,7 +157,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--all",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all projects ordered by created_at date sorted descending",
@@ -168,7 +168,7 @@ func TestProjectList(t *testing.T) {
 				projectResponse,
 			}},
 			args:        "--order created_at --sort desc",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all projects in a specific group",
@@ -187,7 +187,7 @@ func TestProjectList(t *testing.T) {
 				},
 			},
 			args:        "--group /me/group/subgroup",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all projects in a specific group including subgroups",
@@ -206,7 +206,7 @@ func TestProjectList(t *testing.T) {
 				},
 			},
 			args:        "--group /me/group/subgroup --include-subgroups",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all not archived projects in a specific group",
@@ -225,7 +225,7 @@ func TestProjectList(t *testing.T) {
 				},
 			},
 			args:        "-a --group /me/group/subgroup --archived=false",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all archived projects in a specific group",
@@ -244,7 +244,7 @@ func TestProjectList(t *testing.T) {
 				},
 			},
 			args:        "-a --group /me/group/subgroup --archived=true",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all archived projects",
@@ -257,7 +257,7 @@ func TestProjectList(t *testing.T) {
 				},
 			},
 			args:        "-a --archived=true",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 		{
 			name: "view all not archived projects",
@@ -270,7 +270,7 @@ func TestProjectList(t *testing.T) {
 				},
 			},
 			args:        "-a --archived=false",
-			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\ngitlab-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
+			expectedOut: "Showing 1 of 0 projects (Page 0 of 0).\n\nkhulnasoft-org/incubation-engineering/service-desk/meta\t\tThis is a test project\n\n",
 		},
 	}
 

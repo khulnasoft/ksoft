@@ -8,11 +8,11 @@ import (
 	"testing"
 
 	"github.com/google/shlex"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	glab_api "gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	ksoft_api "gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 	"go.uber.org/mock/gomock"
 
 	"github.com/stretchr/testify/assert"
@@ -53,7 +53,7 @@ func TestAgentBootstrap_HappyPath_AgentNotRegisteredYet(t *testing.T) {
 	gomock.InOrder(
 		api.EXPECT().GetDefaultBranch().Return(defaultBranch, nil),
 		stderr.EXPECT().Write([]byte("Registering Agent ... ")),
-		api.EXPECT().GetAgentByName(agentName).Return(nil, glab_api.AgentNotFoundErr),
+		api.EXPECT().GetAgentByName(agentName).Return(nil, ksoft_api.AgentNotFoundErr),
 		api.EXPECT().RegisterAgent(agentName).Return(agent, nil),
 		stderr.EXPECT().Write([]byte("[OK]\n")),
 		stderr.EXPECT().Write([]byte("Configuring Agent ... ")),
@@ -80,7 +80,7 @@ func TestAgentBootstrap_HappyPath_AgentNotRegisteredYet(t *testing.T) {
 		stderr.EXPECT().Write([]byte("Reconciling Flux Helm Resources ... ")),
 		stderr.EXPECT().Write([]byte("Output from flux command:\n")),
 		fluxWrapper.EXPECT().reconcile().Return(nil),
-		stderr.EXPECT().Write([]byte("Successfully bootstrapped the GitLab Agent\n")),
+		stderr.EXPECT().Write([]byte("Successfully bootstrapped the KhulnaSoft Agent\n")),
 	)
 
 	// WHEN
@@ -135,7 +135,7 @@ func TestAgentBootstrap_HappyPath_AgentAlreadyRegistered(t *testing.T) {
 		stderr.EXPECT().Write([]byte("Reconciling Flux Helm Resources ... ")),
 		stderr.EXPECT().Write([]byte("Output from flux command:\n")),
 		fluxWrapper.EXPECT().reconcile().Return(nil),
-		stderr.EXPECT().Write([]byte("Successfully bootstrapped the GitLab Agent\n")),
+		stderr.EXPECT().Write([]byte("Successfully bootstrapped the KhulnaSoft Agent\n")),
 	)
 
 	// WHEN
@@ -161,7 +161,7 @@ func TestAgentBootstrap_HappyPath_NoEnvironmentCreation(t *testing.T) {
 	gomock.InOrder(
 		api.EXPECT().GetDefaultBranch().Return(defaultBranch, nil),
 		stderr.EXPECT().Write([]byte("Registering Agent ... ")),
-		api.EXPECT().GetAgentByName(agentName).Return(nil, glab_api.AgentNotFoundErr),
+		api.EXPECT().GetAgentByName(agentName).Return(nil, ksoft_api.AgentNotFoundErr),
 		api.EXPECT().RegisterAgent(agentName).Return(agent, nil),
 		stderr.EXPECT().Write([]byte("[OK]\n")),
 		stderr.EXPECT().Write([]byte("Configuring Agent ... ")),
@@ -187,7 +187,7 @@ func TestAgentBootstrap_HappyPath_NoEnvironmentCreation(t *testing.T) {
 		stderr.EXPECT().Write([]byte("Reconciling Flux Helm Resources ... ")),
 		stderr.EXPECT().Write([]byte("Output from flux command:\n")),
 		fluxWrapper.EXPECT().reconcile().Return(nil),
-		stderr.EXPECT().Write([]byte("Successfully bootstrapped the GitLab Agent\n")),
+		stderr.EXPECT().Write([]byte("Successfully bootstrapped the KhulnaSoft Agent\n")),
 	)
 
 	// WHEN
@@ -216,7 +216,7 @@ func TestAgentBootstrap_HappyPath_CustomEnvironmentValues(t *testing.T) {
 	gomock.InOrder(
 		api.EXPECT().GetDefaultBranch().Return(defaultBranch, nil),
 		stderr.EXPECT().Write([]byte("Registering Agent ... ")),
-		api.EXPECT().GetAgentByName(agentName).Return(nil, glab_api.AgentNotFoundErr),
+		api.EXPECT().GetAgentByName(agentName).Return(nil, ksoft_api.AgentNotFoundErr),
 		api.EXPECT().RegisterAgent(agentName).Return(agent, nil),
 		stderr.EXPECT().Write([]byte("[OK]\n")),
 		stderr.EXPECT().Write([]byte("Configuring Agent ... ")),
@@ -243,7 +243,7 @@ func TestAgentBootstrap_HappyPath_CustomEnvironmentValues(t *testing.T) {
 		stderr.EXPECT().Write([]byte("Reconciling Flux Helm Resources ... ")),
 		stderr.EXPECT().Write([]byte("Output from flux command:\n")),
 		fluxWrapper.EXPECT().reconcile().Return(nil),
-		stderr.EXPECT().Write([]byte("Successfully bootstrapped the GitLab Agent\n")),
+		stderr.EXPECT().Write([]byte("Successfully bootstrapped the KhulnaSoft Agent\n")),
 	)
 
 	// WHEN
@@ -278,7 +278,7 @@ func TestAgentBootstrap_HappyPath_NoReconcile(t *testing.T) {
 	gomock.InOrder(
 		api.EXPECT().GetDefaultBranch().Return(defaultBranch, nil),
 		stderr.EXPECT().Write([]byte("Registering Agent ... ")),
-		api.EXPECT().GetAgentByName(agentName).Return(nil, glab_api.AgentNotFoundErr),
+		api.EXPECT().GetAgentByName(agentName).Return(nil, ksoft_api.AgentNotFoundErr),
 		api.EXPECT().RegisterAgent(agentName).Return(agent, nil),
 		stderr.EXPECT().Write([]byte("[OK]\n")),
 		stderr.EXPECT().Write([]byte("Configuring Agent ... ")),
@@ -304,7 +304,7 @@ func TestAgentBootstrap_HappyPath_NoReconcile(t *testing.T) {
 		stderr.EXPECT().Write([]byte("[OK]\n")),
 		stderr.EXPECT().Write([]byte("Reconciling Flux Helm Resources ... ")),
 		stderr.EXPECT().Write([]byte("[SKIPPED]\n")),
-		stderr.EXPECT().Write([]byte("Successfully bootstrapped the GitLab Agent\n")),
+		stderr.EXPECT().Write([]byte("Successfully bootstrapped the KhulnaSoft Agent\n")),
 	)
 
 	// WHEN
@@ -333,7 +333,7 @@ func TestAgentBootstrap_HappyPath_CustomFluxHelmManifestFileNames(t *testing.T) 
 	gomock.InOrder(
 		api.EXPECT().GetDefaultBranch().Return(defaultBranch, nil),
 		stderr.EXPECT().Write([]byte("Registering Agent ... ")),
-		api.EXPECT().GetAgentByName(agentName).Return(nil, glab_api.AgentNotFoundErr),
+		api.EXPECT().GetAgentByName(agentName).Return(nil, ksoft_api.AgentNotFoundErr),
 		api.EXPECT().RegisterAgent(agentName).Return(agent, nil),
 		stderr.EXPECT().Write([]byte("[OK]\n")),
 		stderr.EXPECT().Write([]byte("Configuring Agent ... ")),
@@ -360,7 +360,7 @@ func TestAgentBootstrap_HappyPath_CustomFluxHelmManifestFileNames(t *testing.T) 
 		stderr.EXPECT().Write([]byte("Reconciling Flux Helm Resources ... ")),
 		stderr.EXPECT().Write([]byte("Output from flux command:\n")),
 		fluxWrapper.EXPECT().reconcile().Return(nil),
-		stderr.EXPECT().Write([]byte("Successfully bootstrapped the GitLab Agent\n")),
+		stderr.EXPECT().Write([]byte("Successfully bootstrapped the KhulnaSoft Agent\n")),
 	)
 
 	// WHEN
@@ -411,7 +411,7 @@ func TestAgentBootstrap_Error_RegisterAgent(t *testing.T) {
 	gomock.InOrder(
 		api.EXPECT().GetDefaultBranch().Return(defaultBranch, nil),
 		stderr.EXPECT().Write([]byte("Registering Agent ... ")),
-		api.EXPECT().GetAgentByName(agentName).Return(nil, glab_api.AgentNotFoundErr),
+		api.EXPECT().GetAgentByName(agentName).Return(nil, ksoft_api.AgentNotFoundErr),
 		api.EXPECT().RegisterAgent(agentName).Return(nil, actualErr),
 		stderr.EXPECT().Write([]byte("[FAILED]\n")),
 		stderr.EXPECT().Write(ContainsBytes([]byte(actualErr.Error()))),

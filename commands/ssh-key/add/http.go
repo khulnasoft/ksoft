@@ -3,7 +3,7 @@ package add
 import (
 	"time"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func UploadSSHKey(client *gitlab.Client, title, key, expiresAt string) error {

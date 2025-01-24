@@ -5,15 +5,15 @@ import (
 	"net/http"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 )
 
 type DeleteOpts struct {
@@ -35,7 +35,7 @@ func NewCmdDelete(f *cmdutils.Factory) *cobra.Command {
 
 	projectCreateCmd := &cobra.Command{
 		Use:   "delete [<NAMESPACE>/]<NAME>",
-		Short: `Delete an existing repository on GitLab.`,
+		Short: `Delete an existing repository on KhulnaSoft.`,
 		Long:  ``,
 		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -44,12 +44,12 @@ func NewCmdDelete(f *cmdutils.Factory) *cobra.Command {
 		},
 		Example: heredoc.Doc(`
 		# Delete a personal repository.
-		$ glab repo delete dotfiles
+		$ ksoft repo delete dotfiles
 
-		# Delete a repository in a GitLab group, or another repository
+		# Delete a repository in a KhulnaSoft group, or another repository
 		# you have write access to:
-		$ glab repo delete mygroup/dotfiles
-		$ glab repo delete myorg/mynamespace/dotfiles
+		$ ksoft repo delete mygroup/dotfiles
+		$ ksoft repo delete myorg/mynamespace/dotfiles
 	  `),
 	}
 
@@ -109,7 +109,7 @@ func deleteRun(opts *DeleteOpts) error {
 			return err
 		}
 		if resp.StatusCode == http.StatusUnauthorized {
-			return fmt.Errorf("you are not authorized to delete %s.\nCheck your token used for glab. Make sure it has the `api` and `write_repository` scopes enabled.", opts.RepoName)
+			return fmt.Errorf("you are not authorized to delete %s.\nCheck your token used for ksoft. Make sure it has the `api` and `write_repository` scopes enabled.", opts.RepoName)
 		}
 		return err
 	}

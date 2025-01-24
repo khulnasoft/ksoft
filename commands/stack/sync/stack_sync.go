@@ -6,20 +6,20 @@ import (
 	"strings"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
 	"github.com/spf13/cobra"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/create"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/dbg"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/create"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/dbg"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 )
 
 type Options struct {
@@ -68,7 +68,7 @@ func NewCmdSyncStack(f *cmdutils.Factory) *cobra.Command {
 1. Removes any branches that were already merged, or with a closed merge request.
 ` + text.ExperimentalString),
 		Example: heredoc.Doc(`
-			glab stack sync
+			ksoft stack sync
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			iostream.StartSpinner("Syncing")
@@ -91,7 +91,7 @@ func NewCmdSyncStack(f *cmdutils.Factory) *cobra.Command {
 func stackSync(f *cmdutils.Factory, iostream *iostreams.IOStreams, opts *Options, gr git.GitRunner) error {
 	client, err := authWithGitlab(f, opts)
 	if err != nil {
-		return fmt.Errorf("error authorizing with GitLab: %v", err)
+		return fmt.Errorf("error authorizing with KhulnaSoft: %v", err)
 	}
 
 	iostream.StopSpinner("")
@@ -349,7 +349,7 @@ func authWithGitlab(f *cmdutils.Factory, opts *Options) (*gitlab.Client, error) 
 
 	instances, err := glConfig.Hosts()
 	if len(instances) == 0 || err != nil {
-		return nil, fmt.Errorf("no GitLab instances have been authenticated with glab. Run `%s` to authenticate.", f.IO.Color().Bold("glab auth login"))
+		return nil, fmt.Errorf("no KhulnaSoft instances have been authenticated with ksoft. Run `%s` to authenticate.", f.IO.Color().Bold("ksoft auth login"))
 	}
 
 	opts.LabClient, err = f.HttpClient()
@@ -389,7 +389,7 @@ func branchDiverged(ref *git.StackRef, stack *git.Stack, gr git.GitRunner) (bool
 	if err != nil {
 		return false, errors.New(errorString(
 			"could not rebase, likely due to a merge conflict.",
-			"Fix the issues with Git and run `glab stack sync` again.",
+			"Fix the issues with Git and run `ksoft stack sync` again.",
 		))
 	}
 

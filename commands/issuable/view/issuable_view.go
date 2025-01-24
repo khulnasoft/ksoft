@@ -5,18 +5,18 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/commands/issuable"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issuable"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 type IssueWithNotes struct {
@@ -56,11 +56,11 @@ func NewCmdView(f *cmdutils.Factory, issueType issuable.IssueType) *cobra.Comman
 		Long:    ``,
 		Aliases: []string{"show"},
 		Example: heredoc.Doc(fmt.Sprintf(`
-			glab %[1]s view 123
-			glab %[1]s show 123
-			glab %[1]s view --web 123
-			glab %[1]s view --comments 123
-			glab %[1]s view https://gitlab.com/NAMESPACE/REPO/-/%s
+			ksoft %[1]s view 123
+			ksoft %[1]s show 123
+			ksoft %[1]s view --web 123
+			ksoft %[1]s view --comments 123
+			ksoft %[1]s view https://gitlab.com/NAMESPACE/REPO/-/%s
 		`, issueType, examplePath)),
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -225,7 +225,7 @@ func printTTYIssuePreview(opts *ViewOpts) error {
 		}
 	}
 
-	fmt.Fprintf(opts.IO.StdOut, c.Gray("\nView this %s on GitLab: %s\n"), *opts.Issue.IssueType, opts.Issue.WebURL)
+	fmt.Fprintf(opts.IO.StdOut, c.Gray("\nView this %s on KhulnaSoft: %s\n"), *opts.Issue.IssueType, opts.Issue.WebURL)
 
 	return nil
 }

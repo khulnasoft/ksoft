@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func TestIssueCmd(t *testing.T) {
@@ -18,5 +18,5 @@ func TestIssueCmd(t *testing.T) {
 
 	out := test.ReturnBuffer(old, r, w)
 
-	assert.Contains(t, out, "Manage glab's authentication state.\n")
+	assert.Contains(t, out, "Manage ksoft's authentication state.\n")
 }

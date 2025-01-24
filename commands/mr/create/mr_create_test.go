@@ -9,17 +9,17 @@ import (
 	"testing"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/test"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, branch string, isTTY bool, cli string, letItFail bool) (*test.CmdOut, error) {
@@ -533,7 +533,7 @@ func TestGenerateMRCompareURL(t *testing.T) {
 		TargetProject: &gitlab.Project{ID: 100},
 		SourceProject: &gitlab.Project{
 			ID:     101,
-			WebURL: "https://gitlab.example.com/gitlab-org/gitlab",
+			WebURL: "https://gitlab.example.com/khulnasoft-org/gitlab",
 		},
 		Title:        "Autofill tests | for this @project",
 		SourceBranch: "@|calc",
@@ -542,7 +542,7 @@ func TestGenerateMRCompareURL(t *testing.T) {
 
 	u, err := generateMRCompareURL(opts)
 
-	expectedUrl := "https://gitlab.example.com/gitlab-org/gitlab/-/merge_requests/new?" +
+	expectedUrl := "https://gitlab.example.com/khulnasoft-org/gitlab/-/merge_requests/new?" +
 		"merge_request%5Bdescription%5D=%0A%2Flabel+~backend%2C+~frontend%0A%2Fassign+johndoe%2C+janedoe%0A%2Freviewer+user%2C+person%0A%2Fmilestone+%2515&" +
 		"merge_request%5Bsource_branch%5D=%40%7Ccalc&merge_request%5Bsource_project_id%5D=101&merge_request%5Btarget_branch%5D=project%2Fmy-branch&merge_request%5Btarget_project_id%5D=100&" +
 		"merge_request%5Btitle%5D=Autofill+tests+%7C+for+this+%40project"

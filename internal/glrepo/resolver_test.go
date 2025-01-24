@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/hashicorp/go-multierror"
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func Test_RemoteForRepo(t *testing.T) {
@@ -21,13 +21,13 @@ func Test_RemoteForRepo(t *testing.T) {
 				Remote: &git.Remote{
 					Name: "upstream",
 				},
-				Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+				Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 			},
 			&Remote{
 				Remote: &git.Remote{
 					Name: "origin",
 				},
-				Repo: NewWithHost("maxice8", "glab", "gitlab.com"),
+				Repo: NewWithHost("maxice8", "ksoft", "gitlab.com"),
 			},
 		},
 	}
@@ -39,32 +39,32 @@ func Test_RemoteForRepo(t *testing.T) {
 	}{
 		{
 			name:  "match upstream",
-			input: NewWithHost("profclems", "glab", "gitlab.com"),
+			input: NewWithHost("profclems", "ksoft", "gitlab.com"),
 			output: &Remote{
 				Remote: &git.Remote{
 					Name: "upstream",
 				},
-				Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+				Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 			},
 		},
 		{
 			name:  "match origin",
-			input: NewWithHost("maxice8", "glab", "gitlab.com"),
+			input: NewWithHost("maxice8", "ksoft", "gitlab.com"),
 			output: &Remote{
 				Remote: &git.Remote{
 					Name: "origin",
 				},
-				Repo: NewWithHost("maxice8", "glab", "gitlab.com"),
+				Repo: NewWithHost("maxice8", "ksoft", "gitlab.com"),
 			},
 		},
 		{
 			name:    "no match via Hostname",
-			input:   NewWithHost("profclems", "glab", "gitlab.extradomain.com"),
+			input:   NewWithHost("profclems", "ksoft", "gitlab.extradomain.com"),
 			wantErr: "not found",
 		},
 		{
 			name:    "no match via Username",
-			input:   NewWithHost("noexist", "glab", "gitlab.com"),
+			input:   NewWithHost("noexist", "ksoft", "gitlab.com"),
 			wantErr: "not found",
 		},
 		{
@@ -101,7 +101,7 @@ func Test_ResolveRemotesToRepos(t *testing.T) {
 				Remote: &git.Remote{
 					Name: "origin",
 				},
-				Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+				Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 			},
 		},
 		apiClient: &gitlab.Client{},
@@ -125,9 +125,9 @@ func Test_ResolveRemotesToRepos(t *testing.T) {
 
 	// Test the usage of baseOverride
 	t.Run("baseOverride", func(t *testing.T) {
-		expectedBaseOverride := NewWithHost("profclems", "glab", "gitlab.com")
+		expectedBaseOverride := NewWithHost("profclems", "ksoft", "gitlab.com")
 
-		r, err := ResolveRemotesToRepos(rem.remotes, rem.apiClient, "gitlab.com/profclems/glab")
+		r, err := ResolveRemotesToRepos(rem.remotes, rem.apiClient, "gitlab.com/profclems/ksoft")
 		assert.Nil(t, err)
 
 		assert.Equal(t, expectedBaseOverride.FullName(), r.baseOverride.FullName())
@@ -168,7 +168,7 @@ func Test_resolveNetwork(t *testing.T) {
 				Remote: &git.Remote{
 					Name: "origin",
 				},
-				Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+				Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 			},
 		},
 		apiClient: &gitlab.Client{},
@@ -243,15 +243,15 @@ func Test_BaseRepo(t *testing.T) {
 					Remote: &git.Remote{
 						Name: "upstream",
 					},
-					Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+					Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 				},
 			},
 			apiClient: &gitlab.Client{},
 			network: []gitlab.Project{
 				{
 					ID:                1,
-					PathWithNamespace: "profclems/glab",
-					HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
+					PathWithNamespace: "profclems/ksoft",
+					HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
 				},
 			},
 		}
@@ -278,7 +278,7 @@ func Test_BaseRepo(t *testing.T) {
 
 	t.Run("baseOverride", func(t *testing.T) {
 		localRem := rem()
-		localRem.baseOverride = NewWithHost("profclems", "glab", "gitlab.com")
+		localRem.baseOverride = NewWithHost("profclems", "ksoft", "gitlab.com")
 
 		got, err := localRem.BaseRepo(false)
 		assert.NoError(t, err)
@@ -303,10 +303,10 @@ func Test_BaseRepo(t *testing.T) {
 	t.Run("Resolved->base:", func(t *testing.T) {
 		localRem := rem()
 
-		expectedResolution := NewWithHost("maxice8", "glab", "gitlab.com")
+		expectedResolution := NewWithHost("maxice8", "ksoft", "gitlab.com")
 
 		// Set a base resolution
-		localRem.remotes[0].Resolved = "base: gitlab.com/maxice8/glab"
+		localRem.remotes[0].Resolved = "base: gitlab.com/maxice8/ksoft"
 
 		got, err := localRem.BaseRepo(false)
 		assert.NoError(t, err)
@@ -329,10 +329,10 @@ func Test_BaseRepo(t *testing.T) {
 	t.Run("Resolved->backwards-compatibility", func(t *testing.T) {
 		localRem := rem()
 
-		expectedResolution := NewWithHost("maxice8", "glab", "gitlab.com")
+		expectedResolution := NewWithHost("maxice8", "ksoft", "gitlab.com")
 
 		// Set a base resolution
-		localRem.remotes[0].Resolved = "gitlab.com/maxice8/glab"
+		localRem.remotes[0].Resolved = "gitlab.com/maxice8/ksoft"
 
 		got, err := localRem.BaseRepo(false)
 		assert.NoError(t, err)
@@ -381,7 +381,7 @@ func Test_BaseRepo(t *testing.T) {
 		localRem.network = nil
 
 		_, err := localRem.BaseRepo(true)
-		assert.EqualError(t, err, "no GitLab Projects found from remotes")
+		assert.EqualError(t, err, "no KhulnaSoft Projects found from remotes")
 	})
 
 	t.Run("Consult the network, multiple projects, pick origin", func(t *testing.T) {
@@ -389,13 +389,13 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -408,7 +408,7 @@ func Test_BaseRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "base",
-				Value: "maxice8/glab", // We expect to get `origin`
+				Value: "maxice8/ksoft", // We expect to get `origin`
 			},
 		})
 
@@ -424,13 +424,13 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -443,7 +443,7 @@ func Test_BaseRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "base",
-				Value: "profclems/glab", // We expect to get `origin`
+				Value: "profclems/ksoft", // We expect to get `origin`
 			},
 		})
 
@@ -459,17 +459,17 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 			ForkedFromProject: &gitlab.ForkParent{
 				ID:                1,
-				HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
-				PathWithNamespace: "profclems/glab",
+				HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
+				PathWithNamespace: "profclems/ksoft",
 			},
 		}
 
@@ -483,7 +483,7 @@ func Test_BaseRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "base",
-				Value: "maxice8/glab", // We expect to get `origin`
+				Value: "maxice8/ksoft", // We expect to get `origin`
 			},
 		})
 
@@ -499,17 +499,17 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 			ForkedFromProject: &gitlab.ForkParent{
 				ID:                1,
-				HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
-				PathWithNamespace: "profclems/glab",
+				HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
+				PathWithNamespace: "profclems/ksoft",
 			},
 		}
 
@@ -523,14 +523,14 @@ func Test_BaseRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "base",
-				Value: "profclems/glab", // We expect to get `origin`
+				Value: "profclems/ksoft", // We expect to get `origin`
 			},
 		})
 
 		got, err := localRem.BaseRepo(true)
 		assert.NoError(t, err)
 
-		assert.Equal(t, "profclems/glab", got.FullName())
+		assert.Equal(t, "profclems/ksoft", got.FullName())
 		assert.Equal(t, "gitlab.com", got.RepoHost())
 	})
 
@@ -539,13 +539,13 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -575,7 +575,7 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -590,11 +590,11 @@ func Test_BaseRepo(t *testing.T) {
 
 	t.Run("Consult the network, some, but not all, calls fail", func(t *testing.T) {
 		api.GetProject = func(_ *gitlab.Client, projectID interface{}) (*gitlab.Project, error) {
-			if projectID == "profclems/glab" {
+			if projectID == "profclems/ksoft" {
 				return &gitlab.Project{
 					ID:                1,
-					PathWithNamespace: "profclems/glab",
-					HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
+					PathWithNamespace: "profclems/ksoft",
+					HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
 				}, nil
 			}
 			return nil, assert.AnError
@@ -603,7 +603,7 @@ func Test_BaseRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -624,15 +624,15 @@ func Test_HeadRepo(t *testing.T) {
 					Remote: &git.Remote{
 						Name: "upstream",
 					},
-					Repo: NewWithHost("profclems", "glab", "gitlab.com"),
+					Repo: NewWithHost("profclems", "ksoft", "gitlab.com"),
 				},
 			},
 			apiClient: &gitlab.Client{},
 			network: []gitlab.Project{
 				{
 					ID:                1,
-					PathWithNamespace: "profclems/glab",
-					HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
+					PathWithNamespace: "profclems/ksoft",
+					HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
 				},
 			},
 		}
@@ -659,7 +659,7 @@ func Test_HeadRepo(t *testing.T) {
 
 	t.Run("baseOverride", func(t *testing.T) {
 		localRem := rem()
-		localRem.baseOverride = NewWithHost("profclems", "glab", "gitlab.com")
+		localRem.baseOverride = NewWithHost("profclems", "ksoft", "gitlab.com")
 
 		got, err := localRem.HeadRepo(false)
 		assert.NoError(t, err)
@@ -684,10 +684,10 @@ func Test_HeadRepo(t *testing.T) {
 	t.Run("Resolved->head:", func(t *testing.T) {
 		localRem := rem()
 
-		expectedResolution := NewWithHost("maxice8", "glab", "gitlab.com")
+		expectedResolution := NewWithHost("maxice8", "ksoft", "gitlab.com")
 
 		// Set a base resolution
-		localRem.remotes[0].Resolved = "head: gitlab.com/maxice8/glab"
+		localRem.remotes[0].Resolved = "head: gitlab.com/maxice8/ksoft"
 
 		got, err := localRem.HeadRepo(false)
 		assert.NoError(t, err)
@@ -731,17 +731,17 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 			ForkedFromProject: &gitlab.ForkParent{
 				ID:                1,
-				HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
-				PathWithNamespace: "profclems/glab",
+				HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
+				PathWithNamespace: "profclems/ksoft",
 			},
 		}
 
@@ -751,7 +751,7 @@ func Test_HeadRepo(t *testing.T) {
 		got, err := localRem.HeadRepo(false)
 		assert.NoError(t, err)
 
-		assert.Equal(t, "maxice8/glab", got.FullName())
+		assert.Equal(t, "maxice8/ksoft", got.FullName())
 	})
 
 	t.Run("Consult the network, more than 1 repo, pick the first", func(t *testing.T) {
@@ -759,13 +759,13 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -774,7 +774,7 @@ func Test_HeadRepo(t *testing.T) {
 		got, err := localRem.HeadRepo(false)
 		assert.NoError(t, err)
 
-		assert.Equal(t, "profclems/glab", got.FullName())
+		assert.Equal(t, "profclems/ksoft", got.FullName())
 	})
 
 	t.Run("Consult the network, no remotes", func(t *testing.T) {
@@ -785,7 +785,7 @@ func Test_HeadRepo(t *testing.T) {
 		localRem.network = nil
 
 		_, err := localRem.HeadRepo(true)
-		assert.EqualError(t, err, "no GitLab Projects found from remotes")
+		assert.EqualError(t, err, "no KhulnaSoft Projects found from remotes")
 	})
 
 	t.Run("Consult the network, multiple projects, pick origin", func(t *testing.T) {
@@ -793,13 +793,13 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -812,7 +812,7 @@ func Test_HeadRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "head",
-				Value: "maxice8/glab", // We expect to get `origin`
+				Value: "maxice8/ksoft", // We expect to get `origin`
 			},
 		})
 
@@ -828,13 +828,13 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)
@@ -847,7 +847,7 @@ func Test_HeadRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "head",
-				Value: "profclems/glab", // We expect to get `origin`
+				Value: "profclems/ksoft", // We expect to get `origin`
 			},
 		})
 
@@ -863,17 +863,17 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 			ForkedFromProject: &gitlab.ForkParent{
 				ID:                1,
-				HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
-				PathWithNamespace: "profclems/glab",
+				HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
+				PathWithNamespace: "profclems/ksoft",
 			},
 		}
 
@@ -887,7 +887,7 @@ func Test_HeadRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "head",
-				Value: "maxice8/glab", // We expect to get `origin`
+				Value: "maxice8/ksoft", // We expect to get `origin`
 			},
 		})
 
@@ -903,17 +903,17 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 			ForkedFromProject: &gitlab.ForkParent{
 				ID:                1,
-				HTTPURLToRepo:     "https://gitlab.com/profclems/glab",
-				PathWithNamespace: "profclems/glab",
+				HTTPURLToRepo:     "https://gitlab.com/profclems/ksoft",
+				PathWithNamespace: "profclems/ksoft",
 			},
 		}
 
@@ -927,14 +927,14 @@ func Test_HeadRepo(t *testing.T) {
 		as.Stub([]*prompt.QuestionStub{
 			{
 				Name:  "head",
-				Value: "profclems/glab", // We expect to get `origin`
+				Value: "profclems/ksoft", // We expect to get `origin`
 			},
 		})
 
 		got, err := localRem.HeadRepo(true)
 		assert.NoError(t, err)
 
-		assert.Equal(t, "profclems/glab", got.FullName())
+		assert.Equal(t, "profclems/ksoft", got.FullName())
 		assert.Equal(t, "gitlab.com", got.RepoHost())
 	})
 
@@ -943,13 +943,13 @@ func Test_HeadRepo(t *testing.T) {
 
 		originRemote := &Remote{
 			Remote: &git.Remote{Name: "origin"},
-			Repo:   NewWithHost("maxice8", "glab", "gitlab.com"),
+			Repo:   NewWithHost("maxice8", "ksoft", "gitlab.com"),
 		}
 
 		originNetwork := gitlab.Project{
 			ID:                2,
-			PathWithNamespace: "maxice8/glab",
-			HTTPURLToRepo:     "https://gitlab.com/maxice8/glab",
+			PathWithNamespace: "maxice8/ksoft",
+			HTTPURLToRepo:     "https://gitlab.com/maxice8/ksoft",
 		}
 
 		localRem.remotes = append(localRem.remotes, originRemote)

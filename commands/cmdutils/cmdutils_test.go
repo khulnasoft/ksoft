@@ -5,16 +5,16 @@ import (
 	"fmt"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/acarl005/stripansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 )
 
 func Test_ParseAssignees(t *testing.T) {
@@ -1351,7 +1351,7 @@ func Test_ConfirmSubmission(t *testing.T) {
 	})
 }
 
-func TestListGitLabTemplates(t *testing.T) {
+func TestListKhulnaSoftTemplates(t *testing.T) {
 	tests := []struct {
 		name          string
 		give          string
@@ -1373,7 +1373,7 @@ func TestListGitLabTemplates(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			git.ToplevelDir = func() (string, error) { return "../../test/testdata", nil }
-			gotTemplates, gotErr := ListGitLabTemplates(test.give)
+			gotTemplates, gotErr := ListKhulnaSoftTemplates(test.give)
 			require.Equal(t, test.wantErr, (gotErr != nil))
 			assert.EqualValues(t, test.wantTemplates, gotTemplates, "Templates got didn't match")
 		})

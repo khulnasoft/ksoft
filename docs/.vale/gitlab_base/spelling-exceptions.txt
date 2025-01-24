@@ -396,12 +396,12 @@ Git
 Gitaly
 Gitea
 GitHub
-GitLab
+KhulnaSoft
 gitlabsos
 Gitleaks
 Gitpod
 Gitter
-GLab
+KSoft
 globals
 globbing
 globstar

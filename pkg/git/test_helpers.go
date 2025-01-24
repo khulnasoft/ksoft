@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 
 	"github.com/stretchr/testify/require"
 )
@@ -56,7 +56,7 @@ func InitGitRepoWithCommit(t *testing.T) string {
 
 func configureGitConfig(t *testing.T) {
 	// CI will throw errors using a git command without a configuration
-	nameConfig := GitCommand("config", "user.name", "glab test bot")
+	nameConfig := GitCommand("config", "user.name", "ksoft test bot")
 	_, err := run.PrepareCmd(nameConfig).Output()
 	require.NoError(t, err)
 

@@ -2,14 +2,14 @@ package cluster
 
 import (
 	"github.com/spf13/cobra"
-	agentCmd "gitlab.com/gitlab-org/cli/commands/cluster/agent"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	agentCmd "gitlab.com/khulnasoft-org/cli/commands/cluster/agent"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 func NewCmdCluster(f *cmdutils.Factory) *cobra.Command {
 	clusterCmd := &cobra.Command{
 		Use:   "cluster <command> [flags]",
-		Short: `Manage GitLab Agents for Kubernetes and their clusters.`,
+		Short: `Manage KhulnaSoft Agents for Kubernetes and their clusters.`,
 		Long:  ``,
 	}
 

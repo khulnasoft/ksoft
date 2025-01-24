@@ -2,19 +2,19 @@ package variable
 
 import (
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	deleteCmd "gitlab.com/gitlab-org/cli/commands/variable/delete"
-	exportCmd "gitlab.com/gitlab-org/cli/commands/variable/export"
-	getCmd "gitlab.com/gitlab-org/cli/commands/variable/get"
-	listCmd "gitlab.com/gitlab-org/cli/commands/variable/list"
-	setCmd "gitlab.com/gitlab-org/cli/commands/variable/set"
-	updateCmd "gitlab.com/gitlab-org/cli/commands/variable/update"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	deleteCmd "gitlab.com/khulnasoft-org/cli/commands/variable/delete"
+	exportCmd "gitlab.com/khulnasoft-org/cli/commands/variable/export"
+	getCmd "gitlab.com/khulnasoft-org/cli/commands/variable/get"
+	listCmd "gitlab.com/khulnasoft-org/cli/commands/variable/list"
+	setCmd "gitlab.com/khulnasoft-org/cli/commands/variable/set"
+	updateCmd "gitlab.com/khulnasoft-org/cli/commands/variable/update"
 )
 
 func NewVariableCmd(f *cmdutils.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "variable",
-		Short:   "Manage variables for a GitLab project or group.",
+		Short:   "Manage variables for a KhulnaSoft project or group.",
 		Aliases: []string{"var"},
 	}
 

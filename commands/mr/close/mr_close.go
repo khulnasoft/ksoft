@@ -4,12 +4,12 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdClose(f *cmdutils.Factory) *cobra.Command {
@@ -18,17 +18,17 @@ func NewCmdClose(f *cmdutils.Factory) *cobra.Command {
 		Short: `Close a merge request.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			$ glab mr close 1
+			$ ksoft mr close 1
 
 			# Close multiple merge requests at once
-			$ glab mr close 1 2 3 4
+			$ ksoft mr close 1 2 3 4
 
 			# Use the checked-out branch
-			$ glab mr close
+			$ ksoft mr close
 
-			$ glab mr close branch
-			$ glab mr close username:branch
-			$ glab mr close branch -R another/repo
+			$ ksoft mr close branch
+			$ ksoft mr close username:branch
+			$ ksoft mr close branch -R another/repo
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error

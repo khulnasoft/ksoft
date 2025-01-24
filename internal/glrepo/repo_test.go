@@ -5,10 +5,10 @@ import (
 	"net/url"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func Test_RemoteURL(t *testing.T) {
@@ -27,33 +27,33 @@ func Test_RemoteURL(t *testing.T) {
 			name: "is_https",
 			args: args{
 				project: &gitlab.Project{
-					SSHURLToRepo:  "git@gitlab.com:profclems/glab.git",
-					HTTPURLToRepo: "https://gitlab.com/profclems/glab.git",
+					SSHURLToRepo:  "git@gitlab.com:profclems/ksoft.git",
+					HTTPURLToRepo: "https://gitlab.com/profclems/ksoft.git",
 				},
 				protocol: "https",
 			},
-			want: "https://gitlab.com/profclems/glab.git",
+			want: "https://gitlab.com/profclems/ksoft.git",
 		},
 		{
 			name: "host_is_http",
 			args: args{
 				project: &gitlab.Project{
-					SSHURLToRepo:  "git@gitlabedd.com:profclems/glab.git",
-					HTTPURLToRepo: "http://gitlabedd.com/profclems/glab.git",
+					SSHURLToRepo:  "git@gitlabedd.com:profclems/ksoft.git",
+					HTTPURLToRepo: "http://gitlabedd.com/profclems/ksoft.git",
 				},
 				protocol: "http",
 			},
-			want: "http://gitlabedd.com/profclems/glab.git",
+			want: "http://gitlabedd.com/profclems/ksoft.git",
 		},
 		{
 			name: "is_ssh",
 			args: args{
 				project: &gitlab.Project{
-					SSHURLToRepo: "git@gitlab.com:profclems/glab.git",
+					SSHURLToRepo: "git@gitlab.com:profclems/ksoft.git",
 				},
 				protocol: "ssh",
 			},
-			want: "git@gitlab.com:profclems/glab.git",
+			want: "git@gitlab.com:profclems/ksoft.git",
 		},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -102,7 +102,7 @@ hosts:
 		},
 		{
 			name:   "www.gitlab.com URL",
-			input:  "http://www.GITLAB.com/monalisa/octo-cat.git",
+			input:  "http://www.KHULNASOFT.com/monalisa/octo-cat.git",
 			result: "monalisa/octo-cat",
 			host:   "gitlab.com",
 			err:    nil,
@@ -115,14 +115,14 @@ hosts:
 			err:    nil,
 		},
 		{
-			name:   "non-GitLab hostname",
+			name:   "non-KhulnaSoft hostname",
 			input:  "https://example.com/one/two",
 			result: "one/two",
 			host:   "example.com",
 			err:    nil,
 		},
 		{
-			name:   "non-GitLab hostname with api_host",
+			name:   "non-KhulnaSoft hostname with api_host",
 			input:  "https://git.host.com/one/two",
 			result: "one/two",
 			host:   "git.host.com",
@@ -136,7 +136,7 @@ hosts:
 			err:    nil,
 		},
 		{
-			name:   "non-GitLab hostname with subdirectory and api_host",
+			name:   "non-KhulnaSoft hostname with subdirectory and api_host",
 			input:  "https://my.host.com/git/one/two",
 			result: "one/two",
 			host:   "my.host.com",
@@ -386,31 +386,31 @@ func TestFullNameFromURL(t *testing.T) {
 		wantErr   error
 	}{
 		{
-			remoteURL: "gitlab.com/profclems/glab.git",
-			wantErr:   errors.New("cannot parse remote: gitlab.com/profclems/glab.git"),
+			remoteURL: "gitlab.com/profclems/ksoft.git",
+			wantErr:   errors.New("cannot parse remote: gitlab.com/profclems/ksoft.git"),
 		},
 		{
 			remoteURL: "ssh://https://gitlab.com/owner/repo",
 			wantErr:   errors.New(`cannot parse remote: ssh://https://gitlab.com/owner/repo`),
 		},
 		{
-			remoteURL: "https://gitlab.com/profclems/glab.git",
-			want:      "profclems/glab",
+			remoteURL: "https://gitlab.com/profclems/ksoft.git",
+			want:      "profclems/ksoft",
 			wantErr:   nil,
 		},
 		{
-			remoteURL: "https://gitlab.com/profclems/glab",
-			want:      "profclems/glab",
+			remoteURL: "https://gitlab.com/profclems/ksoft",
+			want:      "profclems/ksoft",
 			wantErr:   nil,
 		},
 		{
-			remoteURL: "https://gitlab.com/profclems/glab/",
-			want:      "profclems/glab",
+			remoteURL: "https://gitlab.com/profclems/ksoft/",
+			want:      "profclems/ksoft",
 			wantErr:   nil,
 		},
 		{
-			remoteURL: "https://gitlab.com/profclems/glab.git/",
-			want:      "profclems/glab",
+			remoteURL: "https://gitlab.com/profclems/ksoft.git/",
+			want:      "profclems/ksoft",
 			wantErr:   nil,
 		},
 		{
@@ -460,22 +460,22 @@ func Test_NewWitHost(t *testing.T) {
 	}{
 		{
 			name:          "Simple",
-			input:         []string{"profclems", "glab", "gitlab.com"},
+			input:         []string{"profclems", "ksoft", "gitlab.com"},
 			wantHostname:  "gitlab.com",
 			wantNamespace: "profclems",
 			wantOwner:     "profclems",
-			wantName:      "glab",
-			wantFullname:  "profclems/glab",
+			wantName:      "ksoft",
+			wantFullname:  "profclems/ksoft",
 		},
 		{
 			name:          "group",
-			input:         []string{"company/profclems", "glab", "gitlab.com"},
+			input:         []string{"company/profclems", "ksoft", "gitlab.com"},
 			wantHostname:  "gitlab.com",
 			wantNamespace: "profclems",
 			wantOwner:     "company/profclems",
 			wantGroup:     "company",
-			wantName:      "glab",
-			wantFullname:  "company/profclems/glab",
+			wantName:      "ksoft",
+			wantFullname:  "company/profclems/ksoft",
 		},
 	}
 	for _, tC := range testCases {

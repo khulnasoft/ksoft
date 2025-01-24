@@ -5,17 +5,17 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	issuableView "gitlab.com/gitlab-org/cli/commands/issuable/view"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	issuableView "gitlab.com/khulnasoft-org/cli/commands/issuable/view"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 type ViewOpts struct {
@@ -63,7 +63,7 @@ func NewCmdView(f *cmdutils.Factory) *cobra.Command {
 			// Optional: check for approval state of the MR (if the project supports it). In the event of a failure
 			// for this step, move forward assuming MR approvals are not supported. See below.
 			//
-			// NOTE: the API documentation says that project details have `approvals_before_merge` for GitLab Premium
+			// NOTE: the API documentation says that project details have `approvals_before_merge` for KhulnaSoft Premium
 			// https://docs.gitlab.com/ee/api/projects.html#get-single-project. Unfortunately, the API client used
 			// does not provide the necessary ability to determine if this value was present or not in the response JSON
 			// since Project.ApprovalsBeforeMerge is a non-pointer type. Because of this, this step will either succeed
@@ -205,7 +205,7 @@ func printTTYMRPreview(opts *ViewOpts, mr *gitlab.MergeRequest, mrApprovals *git
 		default:
 			status = c.Gray(s)
 		}
-		fmt.Fprintf(out, "%s (View pipeline with `%s`)\n", status, c.Bold("glab ci view "+mr.SourceBranch))
+		fmt.Fprintf(out, "%s (View pipeline with `%s`)\n", status, c.Bold("ksoft ci view "+mr.SourceBranch))
 
 		if mr.MergeWhenPipelineSucceeds && mr.Pipeline.Status != "success" {
 			fmt.Fprintf(out, "%s Requires pipeline to succeed before merging.\n", c.WarnIcon())
@@ -255,7 +255,7 @@ func printTTYMRPreview(opts *ViewOpts, mr *gitlab.MergeRequest, mrApprovals *git
 	}
 
 	fmt.Fprintln(out)
-	fmt.Fprintf(out, c.Gray("View this merge request on GitLab: %s\n"), mr.WebURL)
+	fmt.Fprintf(out, c.Gray("View this merge request on KhulnaSoft: %s\n"), mr.WebURL)
 
 	return nil
 }

@@ -8,21 +8,21 @@ import (
 	"strconv"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/issue/issueutils"
-	"gitlab.com/gitlab-org/cli/internal/recovery"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/issue/issueutils"
+	"gitlab.com/khulnasoft-org/cli/internal/recovery"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 )
 
 type CreateOpts struct {
@@ -72,11 +72,11 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"new"},
 		Example: heredoc.Doc(`
-			glab issue create
-			glab issue new
-			glab issue create -m release-2.0.0 -t "we need this feature" --label important
-			glab issue new -t "Fix CVE-YYYY-XXXX" -l security --linked-mr 123
-			glab issue create -m release-1.0.1 -t "security fix" --label security --web --recover
+			ksoft issue create
+			ksoft issue new
+			ksoft issue create -m release-2.0.0 -t "we need this feature" --label important
+			ksoft issue new -t "Fix CVE-YYYY-XXXX" -l security --linked-mr 123
+			ksoft issue create -m release-1.0.1 -t "security fix" --label security --web --recover
 		`),
 		Args: cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -208,7 +208,7 @@ var createRun = func(opts *CreateOpts) error {
 				templateResponse := struct {
 					Index int
 				}{}
-				templateNames, err := cmdutils.ListGitLabTemplates(cmdutils.IssueTemplate)
+				templateNames, err := cmdutils.ListKhulnaSoftTemplates(cmdutils.IssueTemplate)
 				if err != nil {
 					return fmt.Errorf("error getting templates: %w", err)
 				}
@@ -230,7 +230,7 @@ var createRun = func(opts *CreateOpts) error {
 				}
 				if templateResponse.Index != len(templateNames) {
 					templateName = templateNames[templateResponse.Index]
-					templateContents, err = cmdutils.LoadGitLabTemplate(cmdutils.IssueTemplate, templateName)
+					templateContents, err = cmdutils.LoadKhulnaSoftTemplate(cmdutils.IssueTemplate, templateName)
 					if err != nil {
 						return fmt.Errorf("failed to get template contents: %w", err)
 					}
@@ -459,7 +459,7 @@ func generateIssueWebURL(opts *CreateOpts) (string, error) {
 	if len(opts.Labels) > 0 {
 		// this uses the slash commands to add labels to the description
 		// See https://docs.gitlab.com/ee/user/project/quick_actions.html
-		// See also https://gitlab.com/gitlab-org/gitlab-foss/-/issues/19731#note_32550046
+		// See also https://gitlab.com/khulnasoft-org/gitlab-foss/-/issues/19731#note_32550046
 		description += "\n/label"
 		for _, label := range opts.Labels {
 			description += fmt.Sprintf(" ~%q", label)

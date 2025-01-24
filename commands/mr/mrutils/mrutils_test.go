@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 )
 
 func Test_DisplayMR(t *testing.T) {
@@ -29,9 +29,9 @@ func Test_DisplayMR(t *testing.T) {
 				State:        "opened",
 				Title:        "This is open",
 				SourceBranch: "main",
-				WebURL:       "https://gitlab.com/gitlab-org/cli/-/merge_requests/1",
+				WebURL:       "https://gitlab.com/khulnasoft-org/cli/-/merge_requests/1",
 			},
-			output:      "!1 This is open (main)\n https://gitlab.com/gitlab-org/cli/-/merge_requests/1\n",
+			output:      "!1 This is open (main)\n https://gitlab.com/khulnasoft-org/cli/-/merge_requests/1\n",
 			outputToTTY: true,
 		},
 		{
@@ -41,9 +41,9 @@ func Test_DisplayMR(t *testing.T) {
 				State:        "merged",
 				Title:        "This is merged",
 				SourceBranch: "main",
-				WebURL:       "https://gitlab.com/gitlab-org/cli/-/merge_requests/2",
+				WebURL:       "https://gitlab.com/khulnasoft-org/cli/-/merge_requests/2",
 			},
-			output:      "!2 This is merged (main)\n https://gitlab.com/gitlab-org/cli/-/merge_requests/2\n",
+			output:      "!2 This is merged (main)\n https://gitlab.com/khulnasoft-org/cli/-/merge_requests/2\n",
 			outputToTTY: true,
 		},
 		{
@@ -53,9 +53,9 @@ func Test_DisplayMR(t *testing.T) {
 				State:        "closed",
 				Title:        "This is closed",
 				SourceBranch: "main",
-				WebURL:       "https://gitlab.com/gitlab-org/cli/-/merge_requests/3",
+				WebURL:       "https://gitlab.com/khulnasoft-org/cli/-/merge_requests/3",
 			},
-			output:      "!3 This is closed (main)\n https://gitlab.com/gitlab-org/cli/-/merge_requests/3\n",
+			output:      "!3 This is closed (main)\n https://gitlab.com/khulnasoft-org/cli/-/merge_requests/3\n",
 			outputToTTY: true,
 		},
 		{
@@ -65,9 +65,9 @@ func Test_DisplayMR(t *testing.T) {
 				State:        "open",
 				Title:        "This shouldn't be visible",
 				SourceBranch: "main",
-				WebURL:       "https://gitlab.com/gitlab-org/cli/-/merge_requests/4",
+				WebURL:       "https://gitlab.com/khulnasoft-org/cli/-/merge_requests/4",
 			},
-			output:      "https://gitlab.com/gitlab-org/cli/-/merge_requests/4",
+			output:      "https://gitlab.com/khulnasoft-org/cli/-/merge_requests/4",
 			outputToTTY: false,
 		},
 	}
@@ -96,7 +96,7 @@ func Test_MRCheckErrors(t *testing.T) {
 			errOpts: MRCheckErrOptions{
 				WorkInProgress: true,
 			},
-			output: "this merge request is still a draft. Run `glab mr update 1 --ready` to mark it as ready for review.",
+			output: "this merge request is still a draft. Run `ksoft mr update 1 --ready` to mark it as ready for review.",
 		},
 		{
 			name: "pipeline",

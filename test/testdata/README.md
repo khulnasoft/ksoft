@@ -1,3 +1,3 @@
 # test
 
-Repo for testing [glab](https://github.com/profclems/glab)
+Repo for testing [ksoft](https://github.com/profclems/ksoft)

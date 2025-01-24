@@ -13,13 +13,13 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils/upload"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils/upload"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type DownloadOpts struct {
@@ -42,8 +42,8 @@ func NewCmdDownload(f *cmdutils.Factory, runE func(opts *DownloadOpts) error) *c
 
 	cmd := &cobra.Command{
 		Use:   "download <tag>",
-		Short: "Download asset files from a GitLab release.",
-		Long: heredoc.Docf(`Download asset files from a GitLab release.
+		Short: "Download asset files from a KhulnaSoft release.",
+		Long: heredoc.Docf(`Download asset files from a KhulnaSoft release.
 
 			If no tag is specified, downloads assets from the latest release.
 			To specify a file name to download from the release assets, use %[1]s--asset-name%[1]s.
@@ -52,13 +52,13 @@ func NewCmdDownload(f *cmdutils.Factory, runE func(opts *DownloadOpts) error) *c
 		Args: cobra.MaximumNArgs(1),
 		Example: heredoc.Doc(`
 			# Download all assets from the latest release
-			$ glab release download
+			$ ksoft release download
 
 			# Download all assets from the specified release tag
-			$ glab release download v1.1.0
+			$ ksoft release download v1.1.0
 
 			# Download assets with names matching the glob pattern
-			$ glab release download v1.10.1 --asset-name="*.tar.gz"
+			$ ksoft release download v1.10.1 --asset-name="*.tar.gz"
 `),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			opts.HTTPClient = f.HttpClient

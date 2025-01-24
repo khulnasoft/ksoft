@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
 )
 
 func Test_StackRemoveRef(t *testing.T) {
@@ -250,7 +250,7 @@ func Test_StackRemoveBranch(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			InitGitRepoWithCommit(t)
 
-			gitAddRemote := GitCommand("remote", "add", "origin", "http://gitlab.com/gitlab-org/cli.git")
+			gitAddRemote := GitCommand("remote", "add", "origin", "http://gitlab.com/khulnasoft-org/cli.git")
 			_, err := run.PrepareCmd(gitAddRemote).Output()
 			require.Nil(t, err)
 

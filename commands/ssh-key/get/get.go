@@ -7,13 +7,13 @@ import (
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 type GetOpts struct {
@@ -37,13 +37,13 @@ func NewCmdGet(f *cmdutils.Factory, runE func(*GetOpts) error) *cobra.Command {
 		Example: heredoc.Doc(
 			`
 		# Get ssh key with ID as argument
-		$ glab ssh-key get 7750633
+		$ ksoft ssh-key get 7750633
 
 		# Interactive
-		$ glab ssh-key get
+		$ ksoft ssh-key get
 
 		# Interactive, with pagination
-		$ glab ssh-key get -P 50 -p 2
+		$ ksoft ssh-key get -P 50 -p 2
 		`,
 		),
 		Args: cobra.MaximumNArgs(1),

@@ -7,10 +7,10 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 )
 
 type AddOpts struct {
@@ -31,7 +31,7 @@ func NewCmdAdd(f *cmdutils.Factory, runE func(*AddOpts) error) *cobra.Command {
 	}
 	cmd := &cobra.Command{
 		Use:   "add [key-file]",
-		Short: "Add an SSH key to your GitLab account.",
+		Short: "Add an SSH key to your KhulnaSoft account.",
 		Long: heredoc.Doc(`
 		Creates a new SSH key owned by the currently authenticated user.
 
@@ -39,10 +39,10 @@ func NewCmdAdd(f *cmdutils.Factory, runE func(*AddOpts) error) *cobra.Command {
 		`),
 		Example: heredoc.Doc(`
 		# Read ssh key from stdin and upload.
-		$ glab ssh-key add -t "my title"
+		$ ksoft ssh-key add -t "my title"
 
 		# Read ssh key from specified key file and upload.
-		$ glab ssh-key add ~/.ssh/id_ed25519.pub -t "my title"
+		$ ksoft ssh-key add ~/.ssh/id_ed25519.pub -t "my title"
 		`),
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {

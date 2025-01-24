@@ -6,12 +6,12 @@ import (
 	"time"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/api"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 func NewCmdGenerate(f *cmdutils.Factory) *cobra.Command {
@@ -20,7 +20,7 @@ func NewCmdGenerate(f *cmdutils.Factory) *cobra.Command {
 		Short: `Generate a changelog for the repository or project.`,
 		Long:  ``,
 		Example: heredoc.Doc(`
-			glab changelog generate
+			ksoft changelog generate
 		`),
 		Args: cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {

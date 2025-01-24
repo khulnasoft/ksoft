@@ -5,17 +5,17 @@ import (
 	"strings"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/google/shlex"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
 	"github.com/acarl005/stripansi"
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
 )
 
 // TODO: test by mocking the appropriate api function
@@ -99,7 +99,7 @@ hosts:
 		},
 		{
 			name:    "delete on different repo",
-			args:    []string{"1", "-R", "profclems/glab"},
+			args:    []string{"1", "-R", "profclems/ksoft"},
 			wantErr: false,
 			assertFunc: func(t *testing.T, out, outErr string, err error) {
 				assert.Contains(t, out, "- Deleting merge request !1.\n")

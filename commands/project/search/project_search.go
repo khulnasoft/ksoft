@@ -4,27 +4,27 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/pkg/tableprinter"
+	"gitlab.com/khulnasoft-org/cli/pkg/tableprinter"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdSearch(f *cmdutils.Factory) *cobra.Command {
 	projectSearchCmd := &cobra.Command{
 		Use:     "search [flags]",
-		Short:   `Search for GitLab repositories and projects by name.`,
+		Short:   `Search for KhulnaSoft repositories and projects by name.`,
 		Long:    ``,
 		Args:    cobra.ExactArgs(0),
 		Aliases: []string{"find", "lookup"},
 		Example: heredoc.Doc(`
-			glab project search title
-			glab repo search title
-			glab project find title
-			glab project lookup title
+			ksoft project search title
+			ksoft repo search title
+			ksoft project find title
+			ksoft project lookup title
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error

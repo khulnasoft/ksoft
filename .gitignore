@@ -7,9 +7,9 @@
 # changelog file generated during release
 /CHANGELOG.md
 
-# GLab local config dir
-.glab-cli
-/test/testdata/.glab-cli
+# KSoft local config dir
+.ksoft-cli
+/test/testdata/.ksoft-cli
 
 # Test binary, built with `go test -c`
 *.test
@@ -46,7 +46,7 @@ test/testdata-*
 
 coverage*
 vendor
-log.txt.glab-cli
+log.txt.ksoft-cli
 .git
 gl-*-report.json
 

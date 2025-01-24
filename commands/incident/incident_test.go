@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func TestIncidentCmd(t *testing.T) {
@@ -18,5 +18,5 @@ func TestIncidentCmd(t *testing.T) {
 
 	out := test.ReturnBuffer(old, r, w)
 
-	assert.Contains(t, out, "Work with GitLab incidents.\n")
+	assert.Contains(t, out, "Work with KhulnaSoft incidents.\n")
 }

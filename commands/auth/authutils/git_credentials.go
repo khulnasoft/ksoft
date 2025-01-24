@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/MakeNowJust/heredoc/v2"
@@ -29,7 +29,7 @@ func (gc *GitCredentialFlow) Prompt(hostname, protocol string) error {
 	}
 
 	err := prompt.AskOne(&survey.Confirm{
-		Message: "Authenticate Git with your GitLab credentials?",
+		Message: "Authenticate Git with your KhulnaSoft credentials?",
 		Default: true,
 	}, &gc.shouldSetup)
 	if err != nil {
@@ -55,7 +55,7 @@ func (gc *GitCredentialFlow) gitCredentialSetup(hostname, protocol, username, pa
 			return err
 		}
 
-		// use glab as a credential helper (for this host only)
+		// use ksoft as a credential helper (for this host only)
 		configureCmd := git.GitCommand(
 			"config", "--global", "--add",
 			gitCredentialHelperKey(hostname, protocol),
@@ -117,7 +117,7 @@ func isOurCredentialHelper(cmd string) bool {
 		return false
 	}
 
-	return strings.TrimSuffix(filepath.Base(args[0]), ".exe") == "glab"
+	return strings.TrimSuffix(filepath.Base(args[0]), ".exe") == "ksoft"
 }
 
 func shellQuote(s string) string {

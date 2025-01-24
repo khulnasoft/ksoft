@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 )
@@ -30,7 +30,7 @@ func Test_helperRun(t *testing.T) {
 				Operation: "get",
 				Config: func() (configExt, error) {
 					return tinyConfig{
-						"_source":           "/Users/monalisa/.config/glab/config.yml",
+						"_source":           "/Users/monalisa/.config/ksoft/config.yml",
 						"example.com:user":  "monalisa",
 						"example.com:token": "OTOKEN",
 					}, nil
@@ -55,7 +55,7 @@ func Test_helperRun(t *testing.T) {
 				Operation: "get",
 				Config: func() (configExt, error) {
 					return tinyConfig{
-						"_source":           "/Users/monalisa/.config/glab/config.yml",
+						"_source":           "/Users/monalisa/.config/ksoft/config.yml",
 						"example.com:user":  "monalisa",
 						"example.com:token": "OTOKEN",
 					}, nil
@@ -81,7 +81,7 @@ func Test_helperRun(t *testing.T) {
 				Operation: "get",
 				Config: func() (configExt, error) {
 					return tinyConfig{
-						"_source":           "/Users/monalisa/.config/glab/config.yml",
+						"_source":           "/Users/monalisa/.config/ksoft/config.yml",
 						"example.com:user":  "monalisa",
 						"example.com:token": "OTOKEN",
 					}, nil
@@ -105,7 +105,7 @@ func Test_helperRun(t *testing.T) {
 				Operation: "get",
 				Config: func() (configExt, error) {
 					return tinyConfig{
-						"_source":          "/Users/monalisa/.config/glab/config.yml",
+						"_source":          "/Users/monalisa/.config/ksoft/config.yml",
 						"example.com:user": "monalisa",
 					}, nil
 				},
@@ -124,7 +124,7 @@ func Test_helperRun(t *testing.T) {
 				Operation: "get",
 				Config: func() (configExt, error) {
 					return tinyConfig{
-						"_source":           "GITLAB_TOKEN",
+						"_source":           "KHULNASOFT_TOKEN",
 						"example.com:token": "OTOKEN",
 					}, nil
 				},

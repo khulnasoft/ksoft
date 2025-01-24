@@ -14,23 +14,23 @@ import (
 	"strings"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/google/shlex"
 	"github.com/otiai10/copy"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/test"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 var (
 	ProjectPath       string
-	GlabBinaryPath    string
+	KsoftBinaryPath    string
 	CachedTestFactory *cmdutils.Factory
 )
 
@@ -54,19 +54,19 @@ func init() {
 }
 
 func InitTest(m *testing.M, suffix string) {
-	// Build a glab binary with test symbols. If the parent test binary was run
+	// Build a ksoft binary with test symbols. If the parent test binary was run
 	// with coverage enabled, enable coverage on the child binary, too.
 	var err error
-	GlabBinaryPath, err = filepath.Abs(os.ExpandEnv(ProjectPath + "testdata/glab.test"))
+	KsoftBinaryPath, err = filepath.Abs(os.ExpandEnv(ProjectPath + "testdata/ksoft.test"))
 	if err != nil {
 		log.Fatal(err)
 	}
-	testCmd := []string{"test", "-tags=test", "-c", "-o", GlabBinaryPath, ProjectPath + "cmd/glab"}
+	testCmd := []string{"test", "-tags=test", "-c", "-o", KsoftBinaryPath, ProjectPath + "cmd/ksoft"}
 	if coverMode := testing.CoverMode(); coverMode != "" {
 		testCmd = append(testCmd, "-covermode", coverMode, "-coverpkg", "./...")
 	}
 	if out, err := exec.Command("go", testCmd...).CombinedOutput(); err != nil {
-		log.Fatalf("Error building glab test binary: %s (%s)", string(out), err)
+		log.Fatalf("Error building ksoft test binary: %s (%s)", string(out), err)
 	}
 
 	originalWd, err := os.Getwd()
@@ -207,9 +207,9 @@ func CopyTestRepo(log fatalLogger, name string) string {
 			log.Fatal(err)
 		}
 	}
-	// Move the test.glab-cli dir into the expected path at .glab-cli
-	if !config.CheckPathExists(dest + "/.glab-cli") {
-		if err := os.Rename(dest+"/test.glab-cli", dest+"/.glab-cli"); err != nil {
+	// Move the test.ksoft-cli dir into the expected path at .ksoft-cli
+	if !config.CheckPathExists(dest + "/.ksoft-cli") {
+		if err := os.Rename(dest+"/test.ksoft-cli", dest+"/.ksoft-cli"); err != nil {
 			log.Fatal(err)
 		}
 	}

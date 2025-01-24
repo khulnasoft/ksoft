@@ -7,13 +7,13 @@ import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/briandowns/spinner"
 
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
 
 	"github.com/spf13/cobra"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 func NewCmdAmendStack(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor) *cobra.Command {
@@ -22,9 +22,9 @@ func NewCmdAmendStack(f *cmdutils.Factory, getText cmdutils.GetTextUsingEditor) 
 		Short: `Save more changes to a stacked diff. (EXPERIMENTAL.)`,
 		Long: `Add more changes to an existing stacked diff.
 ` + text.ExperimentalString,
-		Example: heredoc.Doc(`glab stack amend modifiedfile
-			glab stack amend . -m "fixed a function"
-			glab stack amend newfile -d "forgot to add this"`),
+		Example: heredoc.Doc(`ksoft stack amend modifiedfile
+			ksoft stack amend . -m "fixed a function"
+			ksoft stack amend newfile -d "forgot to add this"`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			output, err := amendFunc(f, args, getText, description)
 			if err != nil {

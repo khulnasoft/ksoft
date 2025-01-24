@@ -17,12 +17,12 @@ var (
 	protocolOverride string
 )
 
-// Default returns the host name of the default GitLab instance
+// Default returns the host name of the default KhulnaSoft instance
 func Default() string {
 	return defaultHostname
 }
 
-// DefaultProtocol returns the protocol of the default GitLab instance
+// DefaultProtocol returns the protocol of the default KhulnaSoft instance
 func DefaultProtocol() string {
 	return defaultProtocol
 }
@@ -31,7 +31,7 @@ func DefaultClientID() string {
 	return defaultClientId
 }
 
-// OverridableDefault is like Default, except it is overridable by the GITLAB_HOST environment variable
+// OverridableDefault is like Default, except it is overridable by the KHULNASOFT_HOST environment variable
 func OverridableDefault() string {
 	if hostnameOverride != "" {
 		return hostnameOverride
@@ -40,7 +40,7 @@ func OverridableDefault() string {
 }
 
 // OverridableDefaultProtocol is like DefaultProtocol, except it is overridable by the protocol found in
-// the value of the GITLAB_HOST environment variable if a fully qualified URL is given as value
+// the value of the KHULNASOFT_HOST environment variable if a fully qualified URL is given as value
 func OverridableDefaultProtocol() string {
 	if protocolOverride != "" {
 		return protocolOverride
@@ -60,14 +60,14 @@ func OverrideDefaultProtocol(newProtocol string) {
 	protocolOverride = newProtocol
 }
 
-// IsSelfHosted reports whether a non-normalized host name looks like a Self-hosted GitLab instance
+// IsSelfHosted reports whether a non-normalized host name looks like a Self-hosted KhulnaSoft instance
 // staging.gitlab.com is considered self-hosted
 func IsSelfHosted(h string) bool {
 	return NormalizeHostname(h) != Default()
 }
 
-// NormalizeHostname returns the canonical host name of a GitLab instance
-// Note: GitLab does not allow subdomains on gitlab.com https://gitlab.com/gitlab-org/gitlab/-/issues/26703
+// NormalizeHostname returns the canonical host name of a KhulnaSoft instance
+// Note: KhulnaSoft does not allow subdomains on gitlab.com https://gitlab.com/khulnasoft-org/gitlab/-/issues/26703
 func NormalizeHostname(h string) string {
 	return strings.ToLower(h)
 }
@@ -85,7 +85,7 @@ func StripHostProtocol(h string) (hostname, protocol string) {
 	return
 }
 
-// APIEndpoint returns the REST API endpoint prefix for a GitLab instance :)
+// APIEndpoint returns the REST API endpoint prefix for a KhulnaSoft instance :)
 func APIEndpoint(hostname, protocol string) string {
 	if protocol == "" {
 		protocol = OverridableDefaultProtocol()
@@ -96,7 +96,7 @@ func APIEndpoint(hostname, protocol string) string {
 	return "https://gitlab.com/api/v4/"
 }
 
-// GraphQLEndpoint returns the GraphQL API endpoint prefix for a GitLab instance :)
+// GraphQLEndpoint returns the GraphQL API endpoint prefix for a KhulnaSoft instance :)
 func GraphQLEndpoint(hostname, protocol string) string {
 	if protocol == "" {
 		protocol = "https"

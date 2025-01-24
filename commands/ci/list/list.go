@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"time"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/ci/ciutils"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/ci/ciutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdList(f *cmdutils.Factory) *cobra.Command {
@@ -20,8 +20,8 @@ func NewCmdList(f *cmdutils.Factory) *cobra.Command {
 		Use:   "list [flags]",
 		Short: `Get the list of CI/CD pipelines.`,
 		Example: heredoc.Doc(`
-	glab ci list
-	glab ci list --status=failed
+	ksoft ci list
+	ksoft ci list --status=failed
 	`),
 		Long: ``,
 		Args: cobra.ExactArgs(0),

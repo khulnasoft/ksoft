@@ -6,14 +6,14 @@ import (
 
 	"golang.org/x/exp/slices"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
 )
 
 type StatusOpts struct {
@@ -37,7 +37,7 @@ func NewCmdStatus(f *cmdutils.Factory, runE func(*StatusOpts) error) *cobra.Comm
 		Short: "View authentication status.",
 		Long: heredoc.Doc(`Verifies and displays information about your authentication state.
 
-		This command tests the authentication states of all known GitLab instances in the configuration file and reports issues, if any.
+		This command tests the authentication states of all known KhulnaSoft instances in the configuration file and reports issues, if any.
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if runE != nil {
@@ -67,11 +67,11 @@ func statusRun(opts *StatusOpts) error {
 
 	instances, err := cfg.Hosts()
 	if len(instances) == 0 || err != nil {
-		return fmt.Errorf("No GitLab instances have been authenticated with glab. Run `%s` to authenticate.\n", c.Bold("glab auth login"))
+		return fmt.Errorf("No KhulnaSoft instances have been authenticated with ksoft. Run `%s` to authenticate.\n", c.Bold("ksoft auth login"))
 	}
 
 	if opts.Hostname != "" && !slices.Contains(instances, opts.Hostname) {
-		return fmt.Errorf("%s %s has not been authenticated with glab. Run `%s %s` to authenticate.", c.FailedIcon(), opts.Hostname, c.Bold("glab auth login --hostname"), c.Bold(opts.Hostname))
+		return fmt.Errorf("%s %s has not been authenticated with ksoft. Run `%s %s` to authenticate.", c.FailedIcon(), opts.Hostname, c.Bold("ksoft auth login --hostname"), c.Bold(opts.Hostname))
 	}
 
 	failedAuth := false
@@ -152,7 +152,7 @@ func statusRun(opts *StatusOpts) error {
 	}
 
 	if failedAuth {
-		return fmt.Errorf("\n%s could not authenticate to one or more of the configured GitLab instances.", c.FailedIcon())
+		return fmt.Errorf("\n%s could not authenticate to one or more of the configured KhulnaSoft instances.", c.FailedIcon())
 	} else {
 		return nil
 	}

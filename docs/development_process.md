@@ -13,11 +13,11 @@ read [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 **Anyone** can make changes. If you are planning larger changes that affect the
 CLI architecture or dependencies,
-[create an issue first](https://gitlab.com/gitlab-org/cli/-/issues/new?issuable_template=Feature%20Request).
+[create an issue first](https://gitlab.com/khulnasoft-org/cli/-/issues/new?issuable_template=Feature%20Request).
 
 ## Who reviews the changes?
 
-The CLI project has [reviewer roulette](https://gitlab.com/gitlab-org/cli/-/merge_requests/1093).
+The CLI project has [reviewer roulette](https://gitlab.com/khulnasoft-org/cli/-/merge_requests/1093).
 Each merge request receives a comment including a suggested reviewer and maintainer.
 Assign the reviewer first.
 
@@ -29,5 +29,5 @@ The rules for merging:
 
 ## Who releases the changes?
 
-Only [project maintainers](https://gitlab.com/gitlab-org/cli/-/project_members?sort=access_level_desc)
+Only [project maintainers](https://gitlab.com/khulnasoft-org/cli/-/project_members?sort=access_level_desc)
 can tag a release. Follow the [release process](release_process.md).

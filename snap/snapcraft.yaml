@@ -1,21 +1,21 @@
-name: glab
-summary: A GitLab CLI
+name: ksoft
+summary: A KhulnaSoft CLI
 description: |
-  https://gitlab.com/gitlab-org/cli
-  **`glab` - A GitLab CLI tool**
-  `glab` is an open source Gitlab Cli tool written in Go (golang) to help work seamlessly with Gitlab from the command line. 
+  https://gitlab.com/khulnasoft-org/cli
+  **`ksoft` - A KhulnaSoft CLI tool**
+  `ksoft` is an open source Gitlab Cli tool written in Go (golang) to help work seamlessly with Gitlab from the command line. 
   Work with issues, merge requests, watch running pipelines directly from your CLI among other features.
   _Usage_
-  - `glab mr [list, view, checkout, create,...]`
-  - `glab issue [list, view, create,...]`
-  - `glab help`
-adopt-info: glab
+  - `ksoft mr [list, view, checkout, create,...]`
+  - `ksoft issue [list, view, create,...]`
+  - `ksoft help`
+adopt-info: ksoft
 grade: stable
 confinement: strict  # classic
 base: core18
 license: MIT
 parts:
-  glab:
+  ksoft:
     plugin: make
     source: .
     build-snaps:
@@ -33,11 +33,11 @@ parts:
       snapcraftctl set-version `(git describe --tags) 2>/dev/null`
     override-build: |
       LDFLAGS='' make -j2
-      cp bin/glab $SNAPCRAFT_PART_INSTALL/
-      bin/glab completion -s bash > $SNAPCRAFT_PART_INSTALL/completion.sh
+      cp bin/ksoft $SNAPCRAFT_PART_INSTALL/
+      bin/ksoft completion -s bash > $SNAPCRAFT_PART_INSTALL/completion.sh
 apps:
-  glab:
-    command: glab
+  ksoft:
+    command: ksoft
     plugs:
     - home
     - network

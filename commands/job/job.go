@@ -1,8 +1,8 @@
 package job
 
 import (
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/job/artifact"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/job/artifact"
 
 	"github.com/spf13/cobra"
 )
@@ -10,7 +10,7 @@ import (
 func NewCmdJob(f *cmdutils.Factory) *cobra.Command {
 	jobCmd := &cobra.Command{
 		Use:   "job <command> [flags]",
-		Short: `Work with GitLab CI/CD jobs.`,
+		Short: `Work with KhulnaSoft CI/CD jobs.`,
 		Long:  ``,
 	}
 

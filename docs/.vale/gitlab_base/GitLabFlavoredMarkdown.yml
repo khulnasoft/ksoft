@@ -1,7 +1,7 @@
 ---
-# Warning: gitlab_base.GitLabFlavoredMarkdown
+# Warning: gitlab_base.KhulnaSoftFlavoredMarkdown
 #
-# Checks for unclear use of GLFM or GLM instead of GitLab/GitHub Flavored Markdown
+# Checks for unclear use of GLFM or GLM instead of KhulnaSoft/GitHub Flavored Markdown
 #
 # For a list of all options, see https://vale.sh/docs/topics/styles/
 extends: substitution
@@ -10,5 +10,5 @@ link: https://docs.gitlab.com/ee/development/documentation/styleguide/word_list.
 level: warning
 ignorecase: true
 swap:
-  GLFM: "GitLab Flavored Markdown"
-  GFM: "GitLab Flavored Markdown' or 'GitHub Flavored Markdown"
+  GLFM: "KhulnaSoft Flavored Markdown"
+  GFM: "KhulnaSoft Flavored Markdown' or 'GitHub Flavored Markdown"

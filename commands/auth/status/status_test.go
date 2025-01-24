@@ -6,13 +6,13 @@ import (
 	"net/http"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
 	"github.com/google/shlex"
 	"github.com/stretchr/testify/assert"
@@ -142,7 +142,7 @@ hosts:
 				Hostname: "invalid.instance",
 			},
 			wantErr: true,
-			stderr:  "x invalid.instance has not been authenticated with glab. Run `glab auth login --hostname invalid.instance` to authenticate.",
+			stderr:  "x invalid.instance has not been authenticated with ksoft. Run `ksoft auth login --hostname invalid.instance` to authenticate.",
 		},
 		{
 			name: "with token set in env variable",
@@ -159,7 +159,7 @@ hosts:
   ✓ GraphQL Endpoint: https://gitlab.env.bar/api/graphql/
   ✓ Token: **************************
 
-! One of GITLAB_TOKEN, GITLAB_ACCESS_TOKEN, OAUTH_TOKEN environment variables is set. It will be used for all authentication.
+! One of KHULNASOFT_TOKEN, KHULNASOFT_ACCESS_TOKEN, OAUTH_TOKEN environment variables is set. It will be used for all authentication.
 `, cfgFile),
 		},
 	}
@@ -200,9 +200,9 @@ hosts:
 		tt.opts.HttpClientOverride = client
 		t.Run(tt.name, func(t *testing.T) {
 			if tt.envVar {
-				t.Setenv("GITLAB_TOKEN", "foo")
+				t.Setenv("KHULNASOFT_TOKEN", "foo")
 			} else {
-				t.Setenv("GITLAB_TOKEN", "")
+				t.Setenv("KHULNASOFT_TOKEN", "")
 			}
 
 			err := statusRun(tt.opts)
@@ -285,7 +285,7 @@ gl.io
   ! No token provided in configuration file.
 `, cfgFile)
 
-	t.Setenv("GITLAB_TOKEN", "")
+	t.Setenv("KHULNASOFT_TOKEN", "")
 	configs, err := config.ParseConfig("config.yml")
 	assert.Nil(t, err)
 	io, _, stdout, stderr := iostreams.Test()
@@ -305,7 +305,7 @@ gl.io
 	}
 
 	err = statusRun(opts)
-	assert.Equal(t, "\nx could not authenticate to one or more of the configured GitLab instances.", err.Error())
+	assert.Equal(t, "\nx could not authenticate to one or more of the configured KhulnaSoft instances.", err.Error())
 	assert.Empty(t, stdout.String())
 	assert.Equal(t, expectedOutput, stderr.String())
 }
@@ -327,7 +327,7 @@ git_protocol: ssh
 	}
 	t.Run("no instance authenticated", func(t *testing.T) {
 		err := statusRun(opts)
-		assert.Equal(t, "No GitLab instances have been authenticated with glab. Run `glab auth login` to authenticate.\n", err.Error())
+		assert.Equal(t, "No KhulnaSoft instances have been authenticated with ksoft. Run `ksoft auth login` to authenticate.\n", err.Error())
 		assert.Empty(t, stdout.String())
 	})
 }

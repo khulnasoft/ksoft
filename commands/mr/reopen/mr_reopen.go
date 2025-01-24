@@ -4,12 +4,12 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
 )
 
 func NewCmdReopen(f *cmdutils.Factory) *cobra.Command {
@@ -17,12 +17,12 @@ func NewCmdReopen(f *cmdutils.Factory) *cobra.Command {
 		Use:   "reopen [<id>... | <branch>...]",
 		Short: `Reopen a merge request.`,
 		Example: heredoc.Doc(`
-			$ glab mr reopen 123
-			$ glab mr reopen 123 456 789
-			$ glab mr reopen branch-1 branch-2
+			$ ksoft mr reopen 123
+			$ ksoft mr reopen 123 456 789
+			$ ksoft mr reopen branch-1 branch-2
 
 			# Uses the checked-out branch
-			$ glab mr reopen
+			$ ksoft mr reopen
 		`),
 		Aliases: []string{"open"},
 		RunE: func(cmd *cobra.Command, args []string) error {

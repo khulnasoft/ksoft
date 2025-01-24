@@ -1,12 +1,12 @@
-# GLab
+# KSoft
 
-![GLab](docs/assets/glab-logo.png)
+![KSoft](docs/assets/ksoft-logo.png)
 
-GLab is an open source GitLab CLI tool bringing GitLab to your terminal next to where you are already working with `git` and your code without switching between windows and browser tabs. Work with issues, merge requests, **watch running pipelines directly from your CLI** among other features.
+KSoft is an open source KhulnaSoft CLI tool bringing KhulnaSoft to your terminal next to where you are already working with `git` and your code without switching between windows and browser tabs. Work with issues, merge requests, **watch running pipelines directly from your CLI** among other features.
 
-`glab` is available for repositories hosted on GitLab.com and self-managed GitLab instances. `glab` supports multiple authenticated GitLab instances and automatically detects the authenticated hostname from the remotes available in the working Git directory.
+`ksoft` is available for repositories hosted on KhulnaSoft.com and self-managed KhulnaSoft instances. `ksoft` supports multiple authenticated KhulnaSoft instances and automatically detects the authenticated hostname from the remotes available in the working Git directory.
 
-![command example](docs/assets/glabgettingstarted.gif)
+![command example](docs/assets/ksoftgettingstarted.gif)
 
 ## Table of contents
 
@@ -29,18 +29,18 @@ GLab is an open source GitLab CLI tool bringing GitLab to your terminal next to 
 
 ## Requirements
 
-`glab` officially supports GitLab versions 16.0 and later. Certain commands might require
-more recent versions. While many commands might work properly in GitLab versions
+`ksoft` officially supports KhulnaSoft versions 16.0 and later. Certain commands might require
+more recent versions. While many commands might work properly in KhulnaSoft versions
 15.x and earlier, no support is provided for these versions.
 
 ## Usage
 
-To get started with `glab`:
+To get started with `ksoft`:
 
 1. Follow the [installation instructions](#installation) appropriate for your operating system.
-1. [Authenticate](#authentication) into your instance of GitLab.
-1. Optional. Configure `glab` further to meet your needs:
-   - 1Password users can configure it to [authenticate to `glab`](https://developer.1password.com/docs/cli/shell-plugins/gitlab/).
+1. [Authenticate](#authentication) into your instance of KhulnaSoft.
+1. Optional. Configure `ksoft` further to meet your needs:
+   - 1Password users can configure it to [authenticate to `ksoft`](https://developer.1password.com/docs/cli/shell-plugins/gitlab/).
    - Set any needed global, per-project, or per-host [configuration](#configuration).
    - Set any needed [environment variables](#environment-variables).
 
@@ -48,51 +48,51 @@ You're ready!
 
 ### Core commands
 
-Run `glab --help` to view a list of core commands in your terminal.
+Run `ksoft --help` to view a list of core commands in your terminal.
 
-- [`glab alias`](docs/source/alias)
-- [`glab api`](docs/source/api)
-- [`glab auth`](docs/source/auth)
-- [`glab changelog`](docs/source/changelog)
-- [`glab check-update`](docs/source/check-update)
-- [`glab ci`](docs/source/ci)
-- [`glab cluster`](docs/source/cluster)
-- [`glab completion`](docs/source/completion)
-- [`glab config`](docs/source/config)
-- [`glab duo`](docs/source/duo)
-- [`glab incident`](docs/source/incident)
-- [`glab issue`](docs/source/issue)
-- [`glab label`](docs/source/label)
-- [`glab mr`](docs/source/mr)
-- [`glab release`](docs/source/release)
-- [`glab repo`](docs/source/repo)
-- [`glab schedule`](docs/source/schedule)
-- [`glab snippet`](docs/source/snippet)
-- [`glab ssh-key`](docs/source/ssh-key)
-- [`glab stack`](docs/source/stack)
-- [`glab user`](docs/source/user)
-- [`glab variable`](docs/source/variable)
+- [`ksoft alias`](docs/source/alias)
+- [`ksoft api`](docs/source/api)
+- [`ksoft auth`](docs/source/auth)
+- [`ksoft changelog`](docs/source/changelog)
+- [`ksoft check-update`](docs/source/check-update)
+- [`ksoft ci`](docs/source/ci)
+- [`ksoft cluster`](docs/source/cluster)
+- [`ksoft completion`](docs/source/completion)
+- [`ksoft config`](docs/source/config)
+- [`ksoft duo`](docs/source/duo)
+- [`ksoft incident`](docs/source/incident)
+- [`ksoft issue`](docs/source/issue)
+- [`ksoft label`](docs/source/label)
+- [`ksoft mr`](docs/source/mr)
+- [`ksoft release`](docs/source/release)
+- [`ksoft repo`](docs/source/repo)
+- [`ksoft schedule`](docs/source/schedule)
+- [`ksoft snippet`](docs/source/snippet)
+- [`ksoft ssh-key`](docs/source/ssh-key)
+- [`ksoft stack`](docs/source/stack)
+- [`ksoft user`](docs/source/user)
+- [`ksoft variable`](docs/source/variable)
 
 Commands follow this pattern:
 
 ```shell
-glab <command> <subcommand> [flags]
+ksoft <command> <subcommand> [flags]
 ```
 
 Many core commands also have sub-commands. Some examples:
 
-- List merge requests assigned to you: `glab mr list --assignee=@me`
-- List review requests for you: `glab mr list --reviewer=@me`
-- Approve a merge request: `glab mr approve 235`
-- Create an issue, and add milestone, title, and label: `glab issue create -m release-2.0.0 -t "My title here" --label important`
+- List merge requests assigned to you: `ksoft mr list --assignee=@me`
+- List review requests for you: `ksoft mr list --reviewer=@me`
+- Approve a merge request: `ksoft mr approve 235`
+- Create an issue, and add milestone, title, and label: `ksoft issue create -m release-2.0.0 -t "My title here" --label important`
 
-### GitLab Duo for the CLI
+### KhulnaSoft Duo for the CLI
 
-The GitLab CLI also provides support for GitLab Duo AI/ML powered features. These include:
+The KhulnaSoft CLI also provides support for KhulnaSoft Duo AI/ML powered features. These include:
 
-- [`glab duo ask`](docs/source/duo/ask.md)
+- [`ksoft duo ask`](docs/source/duo/ask.md)
 
-Use `glab duo ask` to ask questions about `git` commands. It can help you remember a
+Use `ksoft duo ask` to ask questions about `git` commands. It can help you remember a
 command you forgot, or provide suggestions on how to run commands to perform other tasks.
 
 ## Demo
@@ -101,11 +101,11 @@ command you forgot, or provide suggestions on how to run commands to perform oth
 
 ## Documentation
 
-Read the [documentation](docs/source/index.md) for usage instructions or check out `glab help`.
+Read the [documentation](docs/source/index.md) for usage instructions or check out `ksoft help`.
 
 ## Installation
 
-Download a binary suitable for your OS at the [releases page](https://gitlab.com/gitlab-org/cli/-/releases).
+Download a binary suitable for your OS at the [releases page](https://gitlab.com/khulnasoft-org/cli/-/releases).
 Other installation methods depend on your operating system.
 
 ### Homebrew
@@ -113,16 +113,16 @@ Other installation methods depend on your operating system.
 Homebrew is the officially supported package manager for macOS, Linux, and Windows (through [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install))
 
 - Homebrew
-  - Install with: `brew install glab`
-  - Update with: `brew upgrade glab`
+  - Install with: `brew install ksoft`
+  - Update with: `brew upgrade ksoft`
 
 ### Other installation methods
 
-Other options to install the GitLab CLI that may not be officially supported or are maintained by the community are [also available](docs/installation_options.md).
+Other options to install the KhulnaSoft CLI that may not be officially supported or are maintained by the community are [also available](docs/installation_options.md).
 
 ### Building from source
 
-If a supported binary for your OS is not found at the [releases page](https://gitlab.com/gitlab-org/cli/-/releases), you can build from source:
+If a supported binary for your OS is not found at the [releases page](https://gitlab.com/khulnasoft-org/cli/-/releases), you can build from source:
 
 #### Prerequisites for building from source
 
@@ -133,22 +133,22 @@ To build from source:
 
 1. Run the command `go version` to verify that Go version 1.22 or later is installed.
    If `go` is not installed, follow instructions on [the Go website](https://go.dev/doc/install).
-1. Run the `go install gitlab.com/gitlab-org/cli/cmd/glab@main` to install `glab` cmd in `$GOPATH/bin`.
-1. The sources of `glab` will be in `$GOPATH/src/gitlab.com/gitlab-org/cli`.
+1. Run the `go install gitlab.com/khulnasoft-org/cli/cmd/ksoft@main` to install `ksoft` cmd in `$GOPATH/bin`.
+1. The sources of `ksoft` will be in `$GOPATH/src/gitlab.com/khulnasoft-org/cli`.
 1. If you do not have `$GOPATH/bin` or `$GOBIN` in your `$PATH`, run `export PATH=$PWD/bin:$PATH`
    to update your PATH with the newly compiled project.
-1. Run `glab version` to confirm that it worked.
+1. Run `ksoft version` to confirm that it worked.
 
 ## Authentication
 
-### OAuth (GitLab.com)
+### OAuth (KhulnaSoft.com)
 
-To authenticate your installation of `glab` with an OAuth application connected to GitLab.com:
+To authenticate your installation of `ksoft` with an OAuth application connected to KhulnaSoft.com:
 
-1. Start interactive setup with `glab auth login`.
-1. For the GitLab instance you want to sign in to, select **GitLab.com**.
+1. Start interactive setup with `ksoft auth login`.
+1. For the KhulnaSoft instance you want to sign in to, select **KhulnaSoft.com**.
 1. For the login method, select **Web**. This selection launches your web browser
-   to request authorization for the GitLab CLI to use your GitLab.com account.
+   to request authorization for the KhulnaSoft CLI to use your KhulnaSoft.com account.
 1. Select **Authorize**.
 1. Complete the authentication process in your terminal, selecting the appropriate options for your needs.
 
@@ -157,135 +157,135 @@ To authenticate your installation of `glab` with an OAuth application connected 
 Prerequisites:
 
 - You've created an OAuth application at the user, group, or instance level, and you
-  have its application ID. For instructions, see how to configure GitLab
+  have its application ID. For instructions, see how to configure KhulnaSoft
   [as an OAuth 2.0 authentication identity provider](https://docs.gitlab.com/ee/integration/oauth_provider.html)
-  in the GitLab documentation.
+  in the KhulnaSoft documentation.
 - Your OAuth application is configured with these parameters:
   - **Redirect URI** is `http://localhost:7171/auth/redirect`.
   - **Confidential** is not selected.
   - **Scopes** are `openid`, `profile`, `read_user`, `write_repository`, and `api`.
 
-To authenticate your installation of `glab` with an OAuth application connected
+To authenticate your installation of `ksoft` with an OAuth application connected
 to your self-managed instance:
 
-1. Store the application ID with `glab config set client_id <CLIENT_ID> --host <HOSTNAME>`.
+1. Store the application ID with `ksoft config set client_id <CLIENT_ID> --host <HOSTNAME>`.
    For `<CLIENT_ID>`, provide your application ID.
-1. Start interactive setup with `glab auth login --hostname <HOSTNAME>`.
+1. Start interactive setup with `ksoft auth login --hostname <HOSTNAME>`.
 1. For the login method, select **Web**. This selection launches your web browser
-   to request authorization for the GitLab CLI to use your self-managed account.
+   to request authorization for the KhulnaSoft CLI to use your self-managed account.
 1. Select **Authorize**.
 1. Complete the authentication process in your terminal, selecting the appropriate options for your needs.
 
 ### Personal access token
 
-To authenticate your installation of `glab` with a personal access token:
+To authenticate your installation of `ksoft` with a personal access token:
 
-1. Get a GitLab personal access token with at least the `api`
+1. Get a KhulnaSoft personal access token with at least the `api`
    and `write_repository` scopes. Use the method appropriate for your instance:
-   - For GitLab.com, create one at the [personal access tokens](https://gitlab.com/-/user_settings/personal_access_tokens?scopes=api%2Cwrite_repository) page.
+   - For KhulnaSoft.com, create one at the [personal access tokens](https://gitlab.com/-/user_settings/personal_access_tokens?scopes=api%2Cwrite_repository) page.
    - For self-managed instances, visit `https://gitlab.example.com/-/user_settings/personal_access_tokens?scopes=api,write_repository`,
      modifying `gitlab.example.com` to match the domain name of your instance.
-1. Start interactive setup: `glab auth login`
-1. Authenticate with the method appropriate for your GitLab instance:
-   - For GitLab SaaS, authenticate against `gitlab.com` by reading the token
-     from a file: `glab auth login --stdin < myaccesstoken.txt`
+1. Start interactive setup: `ksoft auth login`
+1. Authenticate with the method appropriate for your KhulnaSoft instance:
+   - For KhulnaSoft SaaS, authenticate against `gitlab.com` by reading the token
+     from a file: `ksoft auth login --stdin < myaccesstoken.txt`
    - For self-managed instances, authenticate by reading from a file:
-     `glab auth login --hostname gitlab.example.com --stdin < myaccesstoken.txt`. This will allow you to perform
-     authenticated `glab` commands against a self-managed instance when you are in a Git repository with a remote
-     matching your self-managed instance's host. Alternatively set `GITLAB_HOST` to direct your command to your self-managed instance.
-   - Authenticate with token and hostname: `glab auth login --hostname gitlab.example.org --token xxxxx`
+     `ksoft auth login --hostname gitlab.example.com --stdin < myaccesstoken.txt`. This will allow you to perform
+     authenticated `ksoft` commands against a self-managed instance when you are in a Git repository with a remote
+     matching your self-managed instance's host. Alternatively set `KHULNASOFT_HOST` to direct your command to your self-managed instance.
+   - Authenticate with token and hostname: `ksoft auth login --hostname gitlab.example.org --token xxxxx`
      Not recommended for shared environments.
    - Credentials are stored in the global configuration file.
 
 ### CI Job Token
 
-To authenticate your installation of `glab` with a CI job token, the `glab` command must be run in a GitLab CI job.
-The token is automatically provided by the GitLab Runner via the `CI_JOB_TOKEN` environment variable.
+To authenticate your installation of `ksoft` with a CI job token, the `ksoft` command must be run in a KhulnaSoft CI job.
+The token is automatically provided by the KhulnaSoft Runner via the `CI_JOB_TOKEN` environment variable.
 
 Example:
 
 ```shell
-glab auth login --job-token $CI_JOB_TOKEN --hostname $CI_SERVER_HOST --api-protocol $CI_SERVER_PROTOCOL
-GITLAB_HOST=$CI_SERVER_URL glab release list -R $CI_PROJECT_PATH
+ksoft auth login --job-token $CI_JOB_TOKEN --hostname $CI_SERVER_HOST --api-protocol $CI_SERVER_PROTOCOL
+KHULNASOFT_HOST=$CI_SERVER_URL ksoft release list -R $CI_PROJECT_PATH
 ```
 
 Endpoints allowing the use of the CI job token are listed in the
-[GitLab documentation](https://docs.gitlab.com/ee/ci/jobs/ci_job_token.html#job-token-feature-access).
+[KhulnaSoft documentation](https://docs.gitlab.com/ee/ci/jobs/ci_job_token.html#job-token-feature-access).
 
 ## Configuration
 
-By default, `glab` follows the
+By default, `ksoft` follows the
 [XDG Base Directory Spec](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html).
 Configure it globally, locally, or per host:
 
-- **Globally**: run `glab config set --global editor vim`.
-  - The global configuration file is available at `~/.config/glab-cli/config.yml`.
-  - To override this location, set the `GLAB_CONFIG_DIR` environment variable.
-- **The current repository**: run `glab config set editor vim` in any folder in a Git repository.
-  - The local configuration file is available at `.git/glab-cli/config.yml` in the current working Git directory.
-- **Per host**: run `glab config set editor vim --host gitlab.example.org`, changing
+- **Globally**: run `ksoft config set --global editor vim`.
+  - The global configuration file is available at `~/.config/ksoft-cli/config.yml`.
+  - To override this location, set the `KSOFT_CONFIG_DIR` environment variable.
+- **The current repository**: run `ksoft config set editor vim` in any folder in a Git repository.
+  - The local configuration file is available at `.git/ksoft-cli/config.yml` in the current working Git directory.
+- **Per host**: run `ksoft config set editor vim --host gitlab.example.org`, changing
   the `--host` parameter to meet your needs.
   - Per-host configuration info is always stored in the global configuration file, with or without the `global` flag.
 
-### Configure `glab` to use your self-managed instance
+### Configure `ksoft` to use your self-managed instance
 
-When outside a Git repository, `glab` uses `gitlab.com` by default. For `glab` to default
+When outside a Git repository, `ksoft` uses `gitlab.com` by default. For `ksoft` to default
 to your self-managed instance when you are not in a Git repository, change the host
 configuration settings. Use this command, changing `gitlab.example.com` to the domain name
 of your instance:
 
 ```shell
-glab config set -g host gitlab.example.com
+ksoft config set -g host gitlab.example.com
 ```
 
 Setting this configuration enables you to perform commands outside a Git repository while
 using your self-managed instance. For example:
 
-- `glab repo clone group/project`
-- `glab issue list -R group/project`
+- `ksoft repo clone group/project`
+- `ksoft issue list -R group/project`
 
 If you don't set a default domain name, you can declare one for the current command with
-the `GITLAB_HOST` environment variable, like this:
+the `KHULNASOFT_HOST` environment variable, like this:
 
-- `GITLAB_HOST=gitlab.example.com glab repo clone group/project`
-- `GITLAB_HOST=gitlab.example.com glab issue list -R group/project`
+- `KHULNASOFT_HOST=gitlab.example.com ksoft repo clone group/project`
+- `KHULNASOFT_HOST=gitlab.example.com ksoft issue list -R group/project`
 
-When inside a Git repository `glab` will use that repository's GitLab host by default. For example `glab issue list`
+When inside a Git repository `ksoft` will use that repository's KhulnaSoft host by default. For example `ksoft issue list`
 will list all issues of the current directory's Git repository.
 
-### Configure `glab` to use self-signed certificates for self-managed instances
+### Configure `ksoft` to use self-signed certificates for self-managed instances
 
-The GitLab CLI can be configured to support self-managed instances using self-signed certificate authorities by making either of the following changes:
+The KhulnaSoft CLI can be configured to support self-managed instances using self-signed certificate authorities by making either of the following changes:
 
 You can disable TLS verification with:
 
 ```shell
-glab config set skip_tls_verify true --host gitlab.example.com
+ksoft config set skip_tls_verify true --host gitlab.example.com
 ```
 
 Or add the path to the self signed CA:
 
 ```shell
-glab config set ca_cert /path/to/server.pem --host gitlab.example.com
+ksoft config set ca_cert /path/to/server.pem --host gitlab.example.com
 ```
 
 ## Environment variables
 
-- `GITLAB_TOKEN`: an authentication token for API requests. Setting this avoids being
+- `KHULNASOFT_TOKEN`: an authentication token for API requests. Setting this avoids being
   prompted to authenticate and overrides any previously stored credentials.
-  Can be set in the config with `glab config set token xxxxxx`
-- `GITLAB_URI` or `GITLAB_HOST`: specify the URL of the GitLab server if self-managed (eg: `https://gitlab.example.com`). Default is `https://gitlab.com`.
-- `GITLAB_API_HOST`: specify the host where the API endpoint is found. Useful when there are separate (sub)domains or hosts for Git and the API endpoint: defaults to the hostname found in the Git URL
-- `GITLAB_CLIENT_ID`: a custom Client-ID generated by the GitLab OAuth 2.0 application. Defaults to the Client-ID for GitLab.com.
-- `GITLAB_REPO`: Default GitLab repository used for commands accepting the `--repo` option. Only used if no `--repo` option is given.
-- `GITLAB_GROUP`: Default GitLab group used for listing merge requests, issues and variables. Only used if no `--group` option is given.
-- `REMOTE_ALIAS` or `GIT_REMOTE_URL_VAR`: `git remote` variable or alias that contains the GitLab URL.
-- `GLAB_CONFIG_DIR`: Directory where glab's global configuration file is located. Defaults to `~/.config/glab-cli/` if not set.
-  Can be set in the config with `glab config set remote_alias origin`
+  Can be set in the config with `ksoft config set token xxxxxx`
+- `KHULNASOFT_URI` or `KHULNASOFT_HOST`: specify the URL of the KhulnaSoft server if self-managed (eg: `https://gitlab.example.com`). Default is `https://gitlab.com`.
+- `KHULNASOFT_API_HOST`: specify the host where the API endpoint is found. Useful when there are separate (sub)domains or hosts for Git and the API endpoint: defaults to the hostname found in the Git URL
+- `KHULNASOFT_CLIENT_ID`: a custom Client-ID generated by the KhulnaSoft OAuth 2.0 application. Defaults to the Client-ID for KhulnaSoft.com.
+- `KHULNASOFT_REPO`: Default KhulnaSoft repository used for commands accepting the `--repo` option. Only used if no `--repo` option is given.
+- `KHULNASOFT_GROUP`: Default KhulnaSoft group used for listing merge requests, issues and variables. Only used if no `--group` option is given.
+- `REMOTE_ALIAS` or `GIT_REMOTE_URL_VAR`: `git remote` variable or alias that contains the KhulnaSoft URL.
+- `KSOFT_CONFIG_DIR`: Directory where ksoft's global configuration file is located. Defaults to `~/.config/ksoft-cli/` if not set.
+  Can be set in the config with `ksoft config set remote_alias origin`
 - `VISUAL`, `EDITOR` (in order of precedence): the editor tool to use for authoring text.
-  Can be set in the config with `glab config set editor vim`
+  Can be set in the config with `ksoft config set editor vim`
 - `BROWSER`: the web browser to use for opening links.
-   Can be set in the configuration with `glab config set browser mybrowser`
+   Can be set in the configuration with `ksoft config set browser mybrowser`
 - `GLAMOUR_STYLE`: environment variable to set your desired Markdown renderer style
   Available options are (`dark`|`light`|`notty`) or set a [custom style](https://github.com/charmbracelet/glamour#styles)
 - `NO_COLOR`: set to any value to avoid printing ANSI escape sequences for color output.
@@ -294,14 +294,14 @@ glab config set ca_cert /path/to/server.pem --host gitlab.example.com
 
 ### Token and environment variable precedence
 
-GLab uses tokens in this order:
+KSoft uses tokens in this order:
 
-1. Environment variable (`GITLAB_TOKEN`).
-1. Configuration file (`$HOME/.config/glab-cli/config.yml`).
+1. Environment variable (`KHULNASOFT_TOKEN`).
+1. Configuration file (`$HOME/.config/ksoft-cli/config.yml`).
 
 ### Debugging
 
-When the `DEBUG` environment variable is set to `1` or `true`, `glab` outputs more logging information, including:
+When the `DEBUG` environment variable is set to `1` or `true`, `ksoft` outputs more logging information, including:
 
 - Underlying Git commands.
 - Expanded aliases.
@@ -309,11 +309,11 @@ When the `DEBUG` environment variable is set to `1` or `true`, `glab` outputs mo
 
 ## Issues
 
-If you have an issue: report it on the [issue tracker](https://gitlab.com/gitlab-org/cli/-/issues)
+If you have an issue: report it on the [issue tracker](https://gitlab.com/khulnasoft-org/cli/-/issues)
 
 ## Contributing
 
-Feel like contributing? That's awesome! We have a [contributing guide](https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md) and [Code of conduct](https://gitlab.com/gitlab-org/cli/-/blob/main/CODE_OF_CONDUCT.md) to help guide you.
+Feel like contributing? That's awesome! We have a [contributing guide](https://gitlab.com/khulnasoft-org/cli/-/blob/main/CONTRIBUTING.md) and [Code of conduct](https://gitlab.com/khulnasoft-org/cli/-/blob/main/CODE_OF_CONDUCT.md) to help guide you.
 
 ### Versioning
 
@@ -339,7 +339,7 @@ a breaking change in a `MINOR` or `PATCH` version. Some of situations where we m
   on how it should work. In such cases, we may refine the specification
   to remove the ambiguity, and introduce a breaking change that aligns with the
   refined specification. For an example of this, see
-  [merge request 1382](https://gitlab.com/gitlab-org/cli/-/merge_requests/1382#note_1686888887).
+  [merge request 1382](https://gitlab.com/khulnasoft-org/cli/-/merge_requests/1382#note_1686888887).
 - Experimental features are not guaranteed to be stable, and can be modified or
   removed without a breaking change.
 
@@ -347,6 +347,6 @@ Breaking changes are a last resort, and we try our best to only introduce them w
 
 ## Inspiration
 
-The GitLab CLI was adopted from [Clement Sam](https://gitlab.com/profclems) in 2022 to serve as the official CLI of GitLab. Over the years the project has been inspired by both the [GitHub CLI](https://github.com/cli/cli) and [Zaq? Wiedmann's](https://gitlab.com/zaquestion) [lab](https://github.com/zaquestion/lab).
+The KhulnaSoft CLI was adopted from [Clement Sam](https://gitlab.com/profclems) in 2022 to serve as the official CLI of KhulnaSoft. Over the years the project has been inspired by both the [GitHub CLI](https://github.com/cli/cli) and [Zaq? Wiedmann's](https://gitlab.com/zaquestion) [lab](https://github.com/zaquestion/lab).
 
-Lab has served as the foundation for many of the GitLab CI/CD commands including `ci view` and `ci trace`.
+Lab has served as the foundation for many of the KhulnaSoft CI/CD commands including `ci view` and `ci trace`.

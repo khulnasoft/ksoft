@@ -6,13 +6,13 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/release/releaseutils/upload"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/release/releaseutils/upload"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 )
 
 type DeleteOpts struct {
@@ -37,21 +37,21 @@ func NewCmdDelete(f *cmdutils.Factory) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "delete <tag>",
-		Short: "Delete a GitLab release.",
-		Long: heredoc.Docf(`Delete release assets to GitLab release. Requires the Maintainer role or higher.
+		Short: "Delete a KhulnaSoft release.",
+		Long: heredoc.Docf(`Delete release assets to KhulnaSoft release. Requires the Maintainer role or higher.
 
 			Deleting a release does not delete the associated tag, unless you specify %[1]s--with-tag%[1]s.
 		`, "`"),
 		Args: cmdutils.MinimumArgs(1, "no tag name provided"),
 		Example: heredoc.Doc(`
 			# Delete a release (with a confirmation prompt)
-			$ glab release delete v1.1.0'
+			$ ksoft release delete v1.1.0'
 
 			# Skip the confirmation prompt and force delete
-			$ glab release delete v1.0.1 -y
+			$ ksoft release delete v1.0.1 -y
 
 			# Delete release and associated tag
-			$ glab release delete v1.0.1 --with-tag
+			$ ksoft release delete v1.0.1 --with-tag
 `),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			opts.HTTPClient = f.HttpClient

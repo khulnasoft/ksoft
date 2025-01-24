@@ -9,15 +9,15 @@ import (
 	"os"
 	"testing"
 
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 
 	"github.com/google/shlex"
 	"github.com/stretchr/testify/assert"
@@ -297,7 +297,7 @@ func Test_apiRun(t *testing.T) {
 			},
 			err:    cmdutils.SilentError,
 			stdout: `{"message": "THIS IS FINE"}`,
-			stderr: "glab: THIS IS FINE (HTTP 400)\n",
+			stderr: "ksoft: THIS IS FINE (HTTP 400)\n",
 		},
 		{
 			name: "REST string errors",
@@ -308,7 +308,7 @@ func Test_apiRun(t *testing.T) {
 			},
 			err:    cmdutils.SilentError,
 			stdout: `{"errors": ["ALSO", "FINE"]}`,
-			stderr: "glab: ALSO\nFINE\n",
+			stderr: "ksoft: ALSO\nFINE\n",
 		},
 		{
 			name: "GraphQL error",
@@ -322,7 +322,7 @@ func Test_apiRun(t *testing.T) {
 			},
 			err:    cmdutils.SilentError,
 			stdout: `{"errors": [{"message":"AGAIN"}, {"message":"FINE"}]}`,
-			stderr: "glab: AGAIN\nFINE\n",
+			stderr: "ksoft: AGAIN\nFINE\n",
 		},
 		{
 			name: "failure",
@@ -332,7 +332,7 @@ func Test_apiRun(t *testing.T) {
 			},
 			err:    cmdutils.SilentError,
 			stdout: `gateway timeout`,
-			stderr: "glab: HTTP 502\n",
+			stderr: "ksoft: HTTP 502\n",
 		},
 		{
 			name: "silent",
@@ -811,17 +811,17 @@ func Test_fillPlaceholders(t *testing.T) {
 		{
 			name: "has branch placeholder",
 			args: args{
-				value: "projects/glab-cli%2Ftest/branches/:branch/.../.../",
+				value: "projects/ksoft-cli%2Ftest/branches/:branch/.../.../",
 				opts: &ApiOptions{
 					BaseRepo: func() (glrepo.Interface, error) {
-						return glrepo.New("glab-cli", "test"), nil
+						return glrepo.New("ksoft-cli", "test"), nil
 					},
 					Branch: func() (string, error) {
 						return "master", nil
 					},
 				},
 			},
-			want:    "projects/glab-cli%2Ftest/branches/master/.../.../",
+			want:    "projects/ksoft-cli%2Ftest/branches/master/.../.../",
 			wantErr: false,
 		},
 		{
@@ -830,7 +830,7 @@ func Test_fillPlaceholders(t *testing.T) {
 				value: "projects/:fullpath/branches/:branch",
 				opts: &ApiOptions{
 					BaseRepo: func() (glrepo.Interface, error) {
-						return glrepo.New("glab-cli", "test"), nil
+						return glrepo.New("ksoft-cli", "test"), nil
 					},
 					Branch: func() (string, error) {
 						return "", git.ErrNotOnAnyBranch

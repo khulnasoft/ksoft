@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 )
 
 func Test_issueMetadataFromURL(t *testing.T) {

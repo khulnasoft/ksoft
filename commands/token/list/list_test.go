@@ -6,9 +6,9 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/stretchr/testify/assert"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/pkg/httpmock"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/pkg/httpmock"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func runCommand(rt http.RoundTripper, cli string) (*test.CmdOut, error) {
@@ -149,7 +149,7 @@ var personalAccessTokenResponse = heredoc.Doc(`
 			  },
 			  {
 			    "id": 9860076,
-			    "name": "glab",
+			    "name": "ksoft",
 			    "revoked": false,
 			    "created_at": "2024-05-29T07:34:14.044Z",
 			    "scopes": [
@@ -246,7 +246,7 @@ func TestListPersonalAccessTokenAsText(t *testing.T) {
 	assert.Equal(t, heredoc.Doc(`
 		ID       NAME   ACCESS_LEVEL ACTIVE  REVOKED  CREATED_AT           EXPIRES_AT LAST_USED_AT         SCOPES 
 		9860015  awsssm -            false   false    2024-05-29T07:25:56Z 2024-06-28 -                    api    
-		9860076  glab   -            false   false    2024-05-29T07:34:14Z 2024-06-28 2024-06-05T17:32:34Z api    
+		9860076  ksoft   -            false   false    2024-05-29T07:34:14Z 2024-06-28 2024-06-05T17:32:34Z api    
 		10171440 api    -            true    false    2024-07-05T10:02:37Z 2024-08-04 2024-07-07T20:02:49Z api    
 	`), out)
 	assert.Empty(t, output.Stderr())

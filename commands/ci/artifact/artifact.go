@@ -3,8 +3,8 @@ package artifact
 import (
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	jobArtifact "gitlab.com/gitlab-org/cli/commands/job/artifact"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	jobArtifact "gitlab.com/khulnasoft-org/cli/commands/job/artifact"
 )
 
 func NewCmdRun(f *cmdutils.Factory) *cobra.Command {
@@ -13,8 +13,8 @@ func NewCmdRun(f *cmdutils.Factory) *cobra.Command {
 		Short:   `Download all artifacts from the last pipeline.`,
 		Aliases: []string{"push"},
 		Example: heredoc.Doc(`
-	glab ci artifact main build
-	glab ci artifact main deploy --path="artifacts/"
+	ksoft ci artifact main build
+	ksoft ci artifact main deploy --path="artifacts/"
 	`),
 		Long: ``,
 		Args: cobra.ExactArgs(2),
@@ -34,7 +34,7 @@ func NewCmdRun(f *cmdutils.Factory) *cobra.Command {
 
 			return jobArtifact.DownloadArtifacts(apiClient, repo, path, args[0], args[1])
 		},
-		Deprecated: "use 'glab job artifact' instead.",
+		Deprecated: "use 'ksoft job artifact' instead.",
 	}
 	jobArtifactCmd.Flags().StringP("path", "p", "./", "Path to download the artifact files.")
 

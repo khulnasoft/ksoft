@@ -6,14 +6,14 @@ import (
 	"time"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
-	"gitlab.com/gitlab-org/cli/pkg/text"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/text"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 
 	"github.com/briandowns/spinner"
 	"github.com/spf13/cobra"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
 )
 
 var longString = `Create a new stacked diff. Adds metadata to your "./.git/stacked" directory.
@@ -26,8 +26,8 @@ func NewCmdCreateStack(f *cmdutils.Factory) *cobra.Command {
 		Long:    strings.Replace(longString, "\"./.git/stacked\"", "`./.git/stacked`", 1),
 		Aliases: []string{"new"},
 		Example: heredoc.Doc(`
-			glab stack create cool-new-feature
-			glab stack new cool-new-feature
+			ksoft stack create cool-new-feature
+			ksoft stack new cool-new-feature
 		`),
 		Args: cobra.MaximumNArgs(10),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -54,7 +54,7 @@ func NewCmdCreateStack(f *cmdutils.Factory) *cobra.Command {
 					color.Blue(title))
 			}
 
-			err := git.SetLocalConfig("glab.currentstack", title)
+			err := git.SetLocalConfig("ksoft.currentstack", title)
 			if err != nil {
 				return fmt.Errorf("error setting local Git config: %v", err)
 			}

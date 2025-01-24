@@ -12,13 +12,13 @@ import (
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/gitlab-org/cli/commands/cmdtest"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/config"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
-	"gitlab.com/gitlab-org/cli/test"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdtest"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/test"
 )
 
 func setupTestFactory(rt http.RoundTripper, isTTY bool) (ios *iostreams.IOStreams, stdout *bytes.Buffer, stderr *bytes.Buffer, factory *cmdutils.Factory) {
@@ -85,7 +85,7 @@ func TestSaveNewStack(t *testing.T) {
 			desc:     "Test with no message and noTTY",
 			args:     []string{"."},
 			files:    []string{"testfile"},
-			expected: "glab stack save without `-m` and without a TTY should throw an error.",
+			expected: "ksoft stack save without `-m` and without a TTY should throw an error.",
 			wantErr:  true,
 			noTTY:    true,
 		},
@@ -100,7 +100,7 @@ func TestSaveNewStack(t *testing.T) {
 			}
 
 			dir := git.InitGitRepoWithCommit(t)
-			err := git.SetLocalConfig("glab.currentstack", "cool-test-feature")
+			err := git.SetLocalConfig("ksoft.currentstack", "cool-test-feature")
 			require.Nil(t, err)
 
 			createTemporaryFiles(t, dir, tc.files)
@@ -145,7 +145,7 @@ func Test_addFiles(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.desc, func(t *testing.T) {
 			dir := git.InitGitRepoWithCommit(t)
-			err := git.SetLocalConfig("glab.currentstack", "cool-test-feature")
+			err := git.SetLocalConfig("ksoft.currentstack", "cool-test-feature")
 			require.Nil(t, err)
 
 			createTemporaryFiles(t, dir, tc.expected)
@@ -191,7 +191,7 @@ func Test_checkForChanges(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.desc, func(t *testing.T) {
 			dir := git.InitGitRepoWithCommit(t)
-			err := git.SetLocalConfig("glab.currentstack", "cool-test-feature")
+			err := git.SetLocalConfig("ksoft.currentstack", "cool-test-feature")
 			require.Nil(t, err)
 
 			createTemporaryFiles(t, dir, tc.args)

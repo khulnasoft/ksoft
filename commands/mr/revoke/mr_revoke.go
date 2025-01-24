@@ -4,9 +4,9 @@ import (
 	"fmt"
 
 	"github.com/MakeNowJust/heredoc/v2"
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/commands/mr/mrutils"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/commands/mr/mrutils"
 
 	"github.com/spf13/cobra"
 )
@@ -18,14 +18,14 @@ func NewCmdRevoke(f *cmdutils.Factory) *cobra.Command {
 		Long:    ``,
 		Aliases: []string{"unapprove"},
 		Example: heredoc.Doc(`
-			$ glab mr revoke 123
-			$ glab mr unapprove 123
-			$ glab mr revoke branch
+			$ ksoft mr revoke 123
+			$ ksoft mr unapprove 123
+			$ ksoft mr revoke branch
 
 			# Uses the checked-out branch
-			$ glab mr revoke
+			$ ksoft mr revoke
 
-			$ glab mr revoke 123 branch 456
+			$ ksoft mr revoke 123 branch 456
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var err error

@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/pkg/iostreams"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/pkg/iostreams"
 
 	"github.com/spf13/cobra"
 )
@@ -58,7 +58,7 @@ func helperRun(opts *CredentialOptions) error {
 	}
 
 	if opts.Operation != "get" {
-		return fmt.Errorf("glab auth git-credential: %q is an invalid operation.", opts.Operation)
+		return fmt.Errorf("ksoft auth git-credential: %q is an invalid operation.", opts.Operation)
 	}
 
 	expectedParams := map[string]string{}

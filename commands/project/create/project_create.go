@@ -7,23 +7,23 @@ import (
 	"path"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/pkg/prompt"
+	"gitlab.com/khulnasoft-org/cli/pkg/prompt"
 
-	"gitlab.com/gitlab-org/cli/api"
-	"gitlab.com/gitlab-org/cli/internal/glrepo"
+	"gitlab.com/khulnasoft-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/internal/glrepo"
 
 	"github.com/MakeNowJust/heredoc/v2"
 	"github.com/spf13/cobra"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/commands/cmdutils"
-	"gitlab.com/gitlab-org/cli/internal/run"
-	"gitlab.com/gitlab-org/cli/pkg/git"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/commands/cmdutils"
+	"gitlab.com/khulnasoft-org/cli/internal/run"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
 )
 
 func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 	projectCreateCmd := &cobra.Command{
 		Use:   "create [path] [flags]",
-		Short: `Create a new GitLab project/repository.`,
+		Short: `Create a new KhulnaSoft project/repository.`,
 		Long:  ``,
 		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -31,16 +31,16 @@ func NewCmdCreate(f *cmdutils.Factory) *cobra.Command {
 		},
 		Example: heredoc.Doc(`
 			# Create a repository under your account using the current directory name.
-			$ glab repo create
+			$ ksoft repo create
 
 			# Create a repository under a group using the current directory name.
-			$ glab repo create --group glab-cli
+			$ ksoft repo create --group ksoft-cli
 
 			# Create a repository with a specific name.
-			$ glab repo create my-project
+			$ ksoft repo create my-project
 
 			# Create a repository for a group.
-			$ glab repo create glab-cli/my-project
+			$ ksoft repo create ksoft-cli/my-project
 	  `),
 	}
 
@@ -173,7 +173,7 @@ func runCreateProject(cmd *cobra.Command, args []string, f *cmdutils.Factory) er
 	greenCheck := c.Green("✓")
 
 	if err == nil {
-		fmt.Fprintf(f.IO.StdOut, "%s Created repository %s on GitLab: %s\n", greenCheck, project.NameWithNamespace, project.WebURL)
+		fmt.Fprintf(f.IO.StdOut, "%s Created repository %s on KhulnaSoft: %s\n", greenCheck, project.NameWithNamespace, project.WebURL)
 		if isPath {
 			cfg, _ := f.Config()
 			webURL, _ := url.Parse(project.WebURL)

@@ -6,14 +6,14 @@ import (
 	"net/url"
 	"strings"
 
-	"gitlab.com/gitlab-org/cli/api"
+	"gitlab.com/khulnasoft-org/cli/api"
 
-	"gitlab.com/gitlab-org/cli/internal/config"
+	"gitlab.com/khulnasoft-org/cli/internal/config"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
-	"gitlab.com/gitlab-org/cli/pkg/git"
-	"gitlab.com/gitlab-org/cli/pkg/glinstance"
-	"gitlab.com/gitlab-org/cli/pkg/utils"
+	gitlab "gitlab.com/khulnasoft-org/api/client-go"
+	"gitlab.com/khulnasoft-org/cli/pkg/git"
+	"gitlab.com/khulnasoft-org/cli/pkg/glinstance"
+	"gitlab.com/khulnasoft-org/cli/pkg/utils"
 )
 
 // RemoteURL returns correct git clone URL of a repo
@@ -25,7 +25,7 @@ func RemoteURL(project *gitlab.Project, protocol string) string {
 	return project.HTTPURLToRepo
 }
 
-// FullName returns the the repo with its namespace (like profclems/glab). Respects group and subgroups names
+// FullName returns the the repo with its namespace (like profclems/ksoft). Respects group and subgroups names
 func FullNameFromURL(remoteURL string) (string, error) {
 	parts := strings.Split(remoteURL, "//")
 
@@ -50,7 +50,7 @@ func FullNameFromURL(remoteURL string) (string, error) {
 	return repo, nil
 }
 
-// Interface describes an object that represents a GitLab repository
+// Interface describes an object that represents a KhulnaSoft repository
 // Contains methods for these methods representing these placeholders for a
 // project path with :host/:group/:namespace/:repo
 // RepoHost = :host, RepoOwner = :group/:namespace, RepoNamespace = :namespace,
@@ -65,12 +65,12 @@ type Interface interface {
 	Project(*gitlab.Client) (*gitlab.Project, error)
 }
 
-// New instantiates a GitLab repository from owner and repo name arguments
+// New instantiates a KhulnaSoft repository from owner and repo name arguments
 func New(owner, repo string) Interface {
 	return NewWithHost(owner, repo, glinstance.OverridableDefault())
 }
 
-// NewWithGroup instantiates a GitLab repository from group, namespace and repo name arguments
+// NewWithGroup instantiates a KhulnaSoft repository from group, namespace and repo name arguments
 func NewWithGroup(group, namespace, repo, hostname string) Interface {
 	owner := fmt.Sprintf("%s/%s", group, namespace)
 	if hostname == "" {
@@ -96,7 +96,7 @@ func NewWithHost(owner, repo, hostname string) Interface {
 	return rp
 }
 
-// FromFullName extracts the GitLab repository information from the following
+// FromFullName extracts the KhulnaSoft repository information from the following
 // formats: "OWNER/REPO", "HOST/OWNER/REPO", "HOST/GROUP/NAMESPACE/REPO", and a full URL.
 func FromFullName(nwo string) (Interface, error) {
 	nwo = strings.TrimSpace(nwo)
@@ -129,11 +129,11 @@ func FromFullName(nwo string) (Interface, error) {
 	switch len(parts) {
 	case 2: // GROUP/NAMESPACE/REPO or HOST/OWNER/REPO or //HOST/GROUP/NAMESPACE/REPO
 		// First, checks if the first part matches the default instance host (i.e. gitlab.com) or the
-		// overridden default host (mostly from the GITLAB_HOST env variable)
+		// overridden default host (mostly from the KHULNASOFT_HOST env variable)
 		if parts[0] == glinstance.Default() || parts[0] == glinstance.OverridableDefault() {
 			return NewWithHost(parts[1], repo, normalizeHostname(parts[0])), nil
 		}
-		// Dots (.) are allowed in group names by GitLab.
+		// Dots (.) are allowed in group names by KhulnaSoft.
 		// So we check if the first part contains a dot.
 		// However, it could be that the user is specifying a hostname but we can't be sure of that
 		// So we check in the list of authenticated hosts and see if it matches any
@@ -165,7 +165,7 @@ func FromFullName(nwo string) (Interface, error) {
 	}
 }
 
-// FromURL extracts the GitLab repository information from a git remote URL
+// FromURL extracts the KhulnaSoft repository information from a git remote URL
 func FromURL(u *url.URL) (Interface, error) {
 	if u.Hostname() == "" {
 		return nil, fmt.Errorf("no hostname detected")
@@ -218,7 +218,7 @@ func normalizeHostname(h string) string {
 	return strings.ToLower(strings.TrimPrefix(h, "www."))
 }
 
-// IsSame compares two GitLab repositories
+// IsSame compares two KhulnaSoft repositories
 func IsSame(a, b Interface) bool {
 	if a == nil || b == nil {
 		return false
