@@ -17,17 +17,48 @@ var (
 	variablesToCreate []string
 	variablesToUpdate []string
 	variablesToDelete []string
+
+	variablePairsToCreate [][2]string
+	variablePairsToUpdate [][2]string
 )
 
 func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
 	scheduleUpdateCmd := &cobra.Command{
-		Use:   "update [flags]",
+		Use:   "update <id> [flags]",
 		Short: `Update a pipeline schedule.`,
 		Example: heredoc.Doc(`
 			glab schedule update 10 --cron "0 * * * *" --description "Describe your pipeline here" --ref "main" --create-variable "foo:bar" --update-variable "baz:baz" --delete-variable "qux"
 		`),
 		Long: ``,
 		Args: cobra.ExactArgs(1),
+		PreRunE: func(cmd *cobra.Command, args []string) error {
+			variablesToCreate, _ = cmd.Flags().GetStringSlice("create-variable")
+			variablesToUpdate, _ = cmd.Flags().GetStringSlice("update-variable")
+			variablesToDelete, _ = cmd.Flags().GetStringSlice("delete-variable")
+
+			variablePairsToCreate = [][2]string{}
+			variablePairsToUpdate = [][2]string{}
+
+			for _, v := range variablesToCreate {
+				split := strings.SplitN(v, ":", 2)
+				if len(split) != 2 {
+					return fmt.Errorf("Invalid format for --create-variable: %s", v)
+				}
+
+				variablePairsToCreate = append(variablePairsToCreate, [2]string{split[0], split[1]})
+			}
+
+			for _, v := range variablesToUpdate {
+				split := strings.SplitN(v, ":", 2)
+				if len(split) != 2 {
+					return fmt.Errorf("Invalid format for --update-variable: %s", v)
+				}
+
+				variablePairsToUpdate = append(variablePairsToUpdate, [2]string{split[0], split[1]})
+			}
+
+			return nil
+		},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			apiClient, err := f.HttpClient()
 			if err != nil {
@@ -53,9 +84,6 @@ func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
 			cron, _ := cmd.Flags().GetString("cron")
 			cronTimeZone, _ := cmd.Flags().GetString("cronTimeZone")
 			active, _ := cmd.Flags().GetBool("active")
-			variablesToCreate, _ = cmd.Flags().GetStringSlice("create-variable")
-			variablesToUpdate, _ = cmd.Flags().GetStringSlice("update-variable")
-			variablesToDelete, _ = cmd.Flags().GetStringSlice("delete-variable")
 
 			if cmd.Flags().Lookup("active").Changed {
 				opts.Active = &active
@@ -86,14 +114,10 @@ func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
 			}
 
 			// create variables
-			for _, v := range variablesToCreate {
-				split := strings.SplitN(v, ":", 2)
-				if len(split) != 2 {
-					return fmt.Errorf("Invalid format for --create-variable: %s", v)
-				}
+			for _, v := range variablePairsToCreate {
 				err = api.CreateScheduleVariable(apiClient, repo.FullName(), scheduleId, &gitlab.CreatePipelineScheduleVariableOptions{
-					Key:   &split[0],
-					Value: &split[1],
+					Key:   &v[0],
+					Value: &v[1],
 				})
 				if err != nil {
 					return err
@@ -101,13 +125,9 @@ func NewCmdUpdate(f *cmdutils.Factory) *cobra.Command {
 			}
 
 			// update variables
-			for _, v := range variablesToUpdate {
-				split := strings.SplitN(v, ":", 2)
-				if len(split) != 2 {
-					return fmt.Errorf("Invalid format for --update-variable: %s", v)
-				}
-				err = api.EditScheduleVariable(apiClient, repo.FullName(), scheduleId, split[0], &gitlab.EditPipelineScheduleVariableOptions{
-					Value: &split[1],
+			for _, v := range variablePairsToUpdate {
+				err = api.EditScheduleVariable(apiClient, repo.FullName(), scheduleId, v[0], &gitlab.EditPipelineScheduleVariableOptions{
+					Value: &v[1],
 				})
 				if err != nil {
 					return err

@@ -98,6 +98,20 @@ func Test_ScheduleEdit(t *testing.T) {
 			},
 		},
 		{
+			Name:       "Schedule updated with invalid variable format - create",
+			cli:        "1 --create-variable 'foo:bar' --create-variable 'foo'",
+			wantErr:    true,
+			wantStderr: `Invalid format for --create-variable: foo`,
+			httpMocks:  []httpMock{},
+		},
+		{
+			Name:       "Schedule updated with invalid variable format - update",
+			cli:        "1 --update-variable 'foo:bar' --update-variable 'foo'",
+			wantErr:    true,
+			wantStderr: `Invalid format for --update-variable: foo`,
+			httpMocks:  []httpMock{},
+		},
+		{
 			Name:        "Schedule not changed if no flags are set",
 			ExpectedMsg: []string{"Updated schedule with ID 1"},
 			cli:         "1",
